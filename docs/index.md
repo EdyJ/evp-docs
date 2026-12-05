@@ -4,7 +4,7 @@
 ---
 
 [Edy’s Vehicle Physics](https://www.assetstore.unity3d.com/en/#!/content/403) brings realistic and
-fun vehicles to your games in [Unity 3D](http://unity3d.com)! Designed for gameplay, ease of use,
+fun vehicles to your games in [Unity 3D](https://unity.com)! Designed for gameplay, ease of use,
 and realistic behavior.
 
 Stay tuned! Follow **[@VehiclePhysics](https://twitter.com/VehiclePhysics)** on Twitter for the

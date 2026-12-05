@@ -25,7 +25,7 @@ on how to control the vehicle with custom code.
 
 The order of events for creating vehicles at runtime is:
 
-1. Create the root GameObject and disable it ([GameObject.SetActive](http://docs.unity3d.com/ScriptReference/GameObject.SetActive.html)(false))
+1. Create the root GameObject and disable it ([GameObject.SetActive](https://docs.unity3d.com/ScriptReference/GameObject.SetActive.html)(false))
 2. Build the hierarchy with child GameObjects and components
 3. Configure all the components and references. In particular, ensure that the _wheels_ list in
 	the VehicleController component is populated properly.
@@ -71,7 +71,7 @@ the vehicle you want to resemble. Then carefully configure its parameters in ord
 handling and behavior.
 
 &fa-info-circle:lg; If you need to match the specifications of real cars accurately then take a look
-at [Vehicle Physics Pro](http://vehiclephysics.com). VPP is specifically designed to use real-world
+at [Vehicle Physics Pro](https://vehiclephysics.com). VPP is specifically designed to use real-world
 specifications and simulate the actual behaviors of the cars based on their realistic setup.
 {: .alert .alert-success }
 

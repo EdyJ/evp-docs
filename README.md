@@ -1,6 +1,6 @@
 # evp-docs
 
-Sources for the [documentation of Edy's Vehicle Physics](http://evp.vehiclephysics.com). This
+Sources for the [documentation of Edy's Vehicle Physics](https://evp.vehiclephysics.com). This
 repository contains the sources for the documentation site only.
 
 Follow [@VehiclePhysics](https://twitter.com/VehiclePhysics) for latest news and updates on the
@@ -18,7 +18,7 @@ editor. Previewing the HTML result requires building the docs.
 
 This is optional. Documentation sources are plain text files using the Markdown format.
 
-The HTML documentation is built out of the md files using [MkDocs](http://www.mkdocs.org):
+The HTML documentation is built out of the md files using [MkDocs](https://www.mkdocs.org):
 
 1. Ensure Python and pip are installed
 2. Install MkDocs: `pip install mkdocs`
