@@ -1,15 +1,29 @@
+# Edy's Vehicle Physics
 
-## Edy's Vehicle Physics
+Documentation for Edy's Vehicle Physics (EVP), an easy to use vehicle physics package for Unity.
 
----
+!!! note "Work in progress"
 
-[Edy’s Vehicle Physics](https://www.assetstore.unity3d.com/en/#!/content/403) brings realistic and
-fun vehicles to your games in [Unity 3D](https://unity.com)! Designed for gameplay, ease of use,
-and realistic behavior.
+    The documentation for EVP 6 is being written. This page is a placeholder.
 
-Stay tuned! Follow **[@VehiclePhysics](https://twitter.com/VehiclePhysics)** on Twitter for the
-latest news and announcements.
+```mermaid
+graph LR
+  Input[Vehicle input] --> Controller[Vehicle Controller]
+  Controller --> Wheels[Wheel Colliders]
+  Wheels --> Rigidbody
+```
 
----
+```cs
+using UnityEngine;
+using EVP;
 
-Use the Search function in the top menu for quickly finding topics of your interest.
+public class Example : MonoBehaviour
+{
+    public VehicleController vehicle;
+
+    void Update ()
+    {
+        Debug.Log(vehicle.speed);
+    }
+}
+```

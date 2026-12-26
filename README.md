@@ -11,22 +11,25 @@ project.
 Feedback, improvements and corrections to the docs are welcome, specially typo and grammar fixes.
 Feel free to submit your contributions via comments and/or pull requests.
 
-Documents are plain markdown files. You don't need any special procedure for editing, just a text
-editor. Previewing the HTML result requires building the docs.
+Documents are plain markdown files under `docs/`. You don't need any special procedure for editing,
+just a text editor. Previewing the HTML result requires building the docs.
 
 ## Building & previewing the docs
 
-This is optional. Documentation sources are plain text files using the Markdown format.
+The HTML documentation is built out of the md files using [Zensical](https://zensical.org), which
+requires Python 3.11 or later.
 
-The HTML documentation is built out of the md files using [MkDocs](https://www.mkdocs.org):
+1. Clone the repository and open a console at its folder.
+2. Create a virtual environment: `python -m venv .venv`
+3. Activate it: `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` elsewhere.
+4. Install the requirements: `pip install -r requirements.txt`
+5. Type `zensical serve` and navigate to `http://localhost:8000` in your browser.
 
-1. Ensure Python and pip are installed
-2. Install MkDocs: `pip install mkdocs`
-3. Install the extensions [markdown-icons](https://github.com/MadLittleMods/markdown-icons) and
-	[mathjax](https://github.com/mayoff/python-markdown-mathjax) in the markdown extensions folder
-4. Clone the repository from GitHub
-5. Open a console at the repository folder, they type `mkdocs serve`
-6. Navigate to `http://127.0.0.1:8000` in your browser
+The preview reloads whenever you modify the source files. `zensical build` writes the static site to
+`site/`.
 
-Now you should see the documentation live in your browser. Reload the pages whenever you modify the
-source files for viewing the changes.
+## Deployment
+
+The `Dockerfile` builds the site and packages it in a static web server image listening on port
+3001. The `Docker image` GitHub workflow publishes it to `ghcr.io` on pushes to `master` and `v*`
+tags.
