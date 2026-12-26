@@ -12,8 +12,8 @@ nav = [
 
 [project.theme]
 language = "en"
-logo = "assets/logo.png"
-favicon = "assets/favicon.png"
+logo = "assets/evp-icon.png"
+favicon = "assets/evp-icon.png"
 features = [
   "navigation.tabs",
   "navigation.sections",

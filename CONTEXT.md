@@ -12,8 +12,7 @@ The site is being rewritten for EVP 6. The home page is a placeholder until the 
 
 | Item | Detail |
 |------|--------|
-| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) |
-| Config | `zensical.toml` at repo root, settings under `[project]` |
+| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) || Config | `zensical.toml` at repo root, settings under `[project]` |
 | Python | 3.11 or later; packages pinned in `requirements.txt` |
 | Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`) plus sidebar sections (`navigation.sections`) |
 | Plugins | `search`, `glightbox` (click-to-zoom images) |
@@ -38,7 +37,7 @@ zensical build --clean
 zensical.toml           # Site config, nav, theme, plugins, extensions
 docs/                   # All page content and images
   index.md              # Home
-  assets/               # Logo and favicon
+  assets/               # evp-icon.png (icon only: header logo, favicon); evp-logo.png (wide, not yet used)
 requirements.txt        # Pinned Python packages
 Dockerfile              # Site build and static web server image
 .dockerignore           # Limits the build context to the paths the Dockerfile copies
