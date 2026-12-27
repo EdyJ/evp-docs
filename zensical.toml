@@ -2,13 +2,121 @@
 site_name = "Edy's Vehicle Physics"
 site_description = "Documentation for Edy's Vehicle Physics (EVP), an easy to use vehicle physics package for Unity"
 site_url = "https://evp.vehiclephysics.com/"
-copyright = "&copy; Edy's Vehicle Physics"
 docs_dir = "docs"
 site_dir = "site"
 
 nav = [
-  { "Home" = "index.md" },
+  { "About" = [
+    { "Features" = "about/features.md" },
+    { "Live demo" = "about/demo.md" },
+    { "EVP and VPP" = "about/evp-and-vpp.md" },
+    { "Changelog" = "about/changelog.md" },
+    { "Support" = "about/support.md" },
+  ] },
+  { "Get started" = [
+    { "Setup" = [
+      { "Installation" = "get-started/installation.md" },
+    ] },
+    { "First scenes" = [
+      { "Demo scenes and controls" = "get-started/demo-scenes.md" },
+      { "Add a vehicle to a scene" = "get-started/add-vehicle.md" },
+      { "Several vehicles" = "get-started/multiple-vehicles.md" },
+    ] },
+    { "Tools" = [
+      { "AI Skills" = "get-started/ai-skills.md" },
+    ] },
+  ] },
+  { "Guides" = [
+    { "Vehicles" = [
+      { "Create a vehicle from a 3D model" = "guides/vehicles/create-vehicle.md" },
+      { "Trucks and trailers" = "guides/vehicles/trailers.md" },
+    ] },
+    { "Handling" = [
+      { "Tuning basics" = "guides/handling/tuning-basics.md" },
+      { "Reference setups" = "guides/handling/reference-setups.md" },
+      { "Speed and acceleration" = "guides/handling/speed-acceleration.md" },
+      { "Grip and balance" = "guides/handling/grip-balance.md" },
+      { "Drift" = "guides/handling/drift.md" },
+      { "Brakes and driving aids" = "guides/handling/brakes-aids.md" },
+      { "Suspension and weight transfer" = "guides/handling/suspension.md" },
+    ] },
+    { "Input" = [
+      { "Player input options" = "guides/input/player-input.md" },
+      { "Bindings, gamepads and steering wheels" = "guides/input/bindings.md" },
+      { "Touch controls" = "guides/input/touch-controls.md" },
+    ] },
+    { "Camera" = [
+      { "Camera modes" = "guides/camera/camera-modes.md" },
+      { "Per-vehicle views" = "guides/camera/vehicle-views.md" },
+    ] },
+    { "Effects and surfaces" = [
+      { "Ground materials" = "guides/effects/ground-materials.md" },
+      { "Tire marks and smoke" = "guides/effects/tire-marks-smoke.md" },
+      { "Vehicle audio" = "guides/effects/audio.md" },
+      { "Damage and repair" = "guides/effects/damage.md" },
+      { "Brake lights, steering wheel and nitro" = "guides/effects/lights-steering-nitro.md" },
+    ] },
+  ] },
+  { "Components" = [
+    { "Overview" = [
+      { "Component overview" = "components/index.md" },
+    ] },
+    { "Vehicle" = [
+      { "VehicleController" = "components/vehicle-controller.md" },
+      { "VehicleInput" = "components/vehicle-input.md" },
+      { "VehicleAudio" = "components/vehicle-audio.md" },
+      { "VehicleDamage" = "components/vehicle-damage.md" },
+      { "VehicleTireEffects" = "components/vehicle-tire-effects.md" },
+      { "VehicleVisualEffects" = "components/vehicle-visual-effects.md" },
+      { "VehicleCameraSetup" = "components/vehicle-camera-setup.md" },
+      { "VehicleTelemetry" = "components/vehicle-telemetry.md" },
+      { "VehicleRandomInput" = "components/vehicle-random-input.md" },
+    ] },
+    { "Scene" = [
+      { "VehicleCameraController" = "components/vehicle-camera-controller.md" },
+      { "VehicleManager" = "components/vehicle-manager.md" },
+    ] },
+    { "Ground materials" = [
+      { "GroundMaterialManager" = "components/ground-material-manager.md" },
+      { "TireMarksRenderer" = "components/tire-marks-renderer.md" },
+      { "TireParticleEmitter" = "components/tire-particle-emitter.md" },
+    ] },
+    { "Extra" = [
+      { "VehicleNitro" = "components/vehicle-nitro.md" },
+      { "CustomGravity" = "components/custom-gravity.md" },
+      { "FollowHeading" = "components/follow-heading.md" },
+      { "RigidbodyPause" = "components/rigidbody-pause.md" },
+      { "RigidbodyImpulse" = "components/rigidbody-impulse.md" },
+    ] },
+  ] },
+  { "Scripting" = [
+    { "Basics" = [
+      { "Scripting overview" = "scripting/index.md" },
+      { "Drive a vehicle from code" = "scripting/drive-from-code.md" },
+      { "Read the vehicle state" = "scripting/read-state.md" },
+      { "Impacts, damage and vehicle health" = "scripting/impacts-damage.md" },
+      { "Reset, respawn and pause" = "scripting/reset-pause.md" },
+      { "Create vehicles at runtime" = "scripting/runtime-vehicles.md" },
+      { "Control the camera from code" = "scripting/camera-from-code.md" },
+      { "Custom gravity and moving platforms" = "scripting/gravity-platforms.md" },
+    ] },
+    { "Recipes" = [
+      { "Simulate a manual gearbox" = "scripting/recipes/manual-gearbox.md" },
+      { "Differential presets" = "scripting/recipes/differential.md" },
+      { "Static burnout" = "scripting/recipes/static-burnout.md" },
+      { "AI drivers and path following" = "scripting/recipes/ai-drivers.md" },
+      { "Networked multiplayer" = "scripting/recipes/networking.md" },
+      { "Many vehicles and performance" = "scripting/recipes/performance.md" },
+    ] },
+  ] },
+  { "FAQ" = [
+    { "FAQ" = "faq/index.md" },
+    { "Troubleshooting" = "faq/troubleshooting.md" },
+  ] },
 ]
+
+extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
 language = "en"
@@ -42,10 +150,20 @@ toggle.name = "Switch to light mode"
 
 [project.plugins.glightbox]
 
+[project.plugins.redirects.redirect_maps]
+"user-guide/getting-started.md" = "get-started/installation.md"
+"user-guide/building-scenes.md" = "get-started/add-vehicle.md"
+"user-guide/rigging-vehicles.md" = "guides/vehicles/create-vehicle.md"
+"components/vehicle.md" = "components/vehicle-controller.md"
+"components/camera.md" = "components/vehicle-camera-controller.md"
+"components/ground-materials.md" = "components/ground-material-manager.md"
+"components/other.md" = "components/index.md"
+
 [project.markdown_extensions]
 abbr = {}
 admonition = {}
 attr_list = {}
+def_list = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true

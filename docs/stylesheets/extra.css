@@ -1,0 +1,11 @@
+.md-tabs__item--active {
+  border-bottom-color: var(--md-accent-fg-color);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-accent-fg-color);
+}
+
+.md-footer {
+  display: none;
+}

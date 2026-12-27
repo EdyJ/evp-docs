@@ -6,19 +6,24 @@ Hand-written documentation site for **Edy's Vehicle Physics (EVP)**: an easy to 
 
 This repository holds **documentation sources only**, not the EVP product code or Unity package.
 
-The site is being rewritten for EVP 6. The home page is a placeholder until the pages are written. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
+The site is being rewritten for EVP 6. Every page of the layout exists as a stub holding its brief until it is written. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
+
+Authoring standards: `CODING_STANDARDS.md`.
 
 ## Toolchain
 
 | Item | Detail |
 |------|--------|
-| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) || Config | `zensical.toml` at repo root, settings under `[project]` |
+| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) |
+| Config | `zensical.toml` at repo root, settings under `[project]` |
 | Python | 3.11 or later; packages pinned in `requirements.txt` |
 | Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`) plus sidebar sections (`navigation.sections`) |
-| Plugins | `search`, `glightbox` (click-to-zoom images) |
-| Markdown extensions | `admonition`, `pymdownx.details`, `attr_list`, `md_in_html`, `tables`, `abbr`, `toc` with permalinks |
-| Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C# |
+| Plugins | `search`, `glightbox` (click-to-zoom images), `redirects` (built-in) |
+| Markdown extensions | `admonition`, `pymdownx.details`, `attr_list`, `def_list`, `md_in_html`, `tables`, `abbr`, `toc` with permalinks |
+| Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
+| Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, and hides the footer; the JS turns the header site name into a link to Home. The Demo page adds its run button here |
 | Palette | Light and dark schemes, following the system preference, with a header toggle |
 | Analytics | None |
 
@@ -26,18 +31,29 @@ The site is being rewritten for EVP 6. The home page is a placeholder until the 
 
 ```bash
 zensical serve
-zensical build --clean
+zensical build --clean --strict
 ```
 
 `zensical serve` previews at `http://localhost:8000`. Output directory `site/` and the `.cache/` folder are gitignored.
 
+**Link validation:** Zensical validates internal links and their anchors by default. A link to a missing page, or to a missing anchor in an existing page, is reported as an issue; `--strict` makes the build fail on it (verified on Zensical 0.1.8). Without `--strict` the build reports the issue and succeeds.
+
 ## Repository layout
 
 ```
-zensical.toml           # Site config, nav, theme, plugins, extensions
+zensical.toml           # Site config, nav, theme, plugins, extensions, redirects
+CODING_STANDARDS.md     # Documentation authoring standards
 docs/                   # All page content and images
-  index.md              # Home
+  index.md              # Home, not in the nav
+  about/                # About tab
+  get-started/          # Get started tab
+  guides/               # Guides tab: vehicles/, handling/, input/, camera/, effects/
+  components/           # Components tab: index.md (overview) and one page per component
+  scripting/            # Scripting tab: index.md (overview), basics pages, recipes/
+  faq/                  # FAQ tab: index.md (FAQ), troubleshooting.md
   assets/               # evp-icon.png (icon only: header logo, favicon); evp-logo.png (wide, not yet used)
+  stylesheets/extra.css # Custom CSS
+  javascripts/extra.js  # Custom JS
 requirements.txt        # Pinned Python packages
 Dockerfile              # Site build and static web server image
 .dockerignore           # Limits the build context to the paths the Dockerfile copies
@@ -45,12 +61,49 @@ Dockerfile              # Site build and static web server image
 README.md               # Contributor note and build instructions
 ```
 
+## Information architecture
+
+Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**, **Scripting**, **FAQ**. The layout was approved on ticket #58 (EVP issue tracker).
+
+| Tab | Sidebar |
+|-----|---------|
+| About | Features, Live demo, EVP and VPP, Changelog, Support |
+| Get started | Setup · First scenes · Tools |
+| Guides | Vehicles · Handling · Input · Camera · Effects and surfaces |
+| Components | Overview · Vehicle · Scene · Ground materials · Extra; one page per runtime component in `Assets/EVP6/Scripts` outside `Tools/` and `Editor/` |
+| Scripting | Basics · Recipes |
+| FAQ | FAQ, Troubleshooting |
+
+- Home (`index.md`) is not in the nav. The header logo and site name link to it.
+- There are no separate API pages: each component page ends with an **API** section, and the Scripting pages link to it.
+- The FAQ entry "Upgrading from EVP 5" has the anchor `faq/#upgrading-from-evp-5`. Home, Installation, Changelog and Troubleshooting link to it, and the edy.es upgrade notes redirect to it.
+- `/faq/` must keep resolving: the package readme links `https://evp.vehiclephysics.com/faq`.
+
 ## Content pipeline
 
 - **All documentation pages are hand-written Markdown** under `docs/`.
-- No API extraction from C# sources in this repo.
-- Images are static files under `docs/`.
+- A page that isn't written yet is a stub: its H1 and an HTML comment holding its **brief** (type, summary, sources, visuals, reuse verdicts of the old content, the FAQ and Troubleshooting entries that link to it, and the API members of component pages). The brief is gathered from the approved layout. A page that is written loses its brief comment.
+- Briefs are HTML comments: they don't render, aren't indexed by search, but remain in the published HTML source.
+- Image placeholders are `!!! example "Image: …"` admonitions; searching for `"Image:` lists them all.
+- Complete C# samples and their scenes live in the EVP development repository, under `Assets/EVP6 Docs Samples/`. Pages show them verbatim.
+- `about/changelog.md` is a copy of the package changelog (`Assets/EVP6/Edy's Vehicle Physics - Changelog.md` in the EVP development repository). It is updated on each package release.
 - Zensical does not run MkDocs plugins and silently ignores the configuration of unsupported ones. Check the Zensical compatibility list before adding a plugin.
+
+## Redirects
+
+The `redirects` plugin maps the paths of the previous site to their new pages:
+
+| Old path | New page |
+|---|---|
+| `/user-guide/getting-started/` | `/get-started/installation/` |
+| `/user-guide/building-scenes/` | `/get-started/add-vehicle/` |
+| `/user-guide/rigging-vehicles/` | `/guides/vehicles/create-vehicle/` |
+| `/components/vehicle/` | `/components/vehicle-controller/` |
+| `/components/camera/` | `/components/vehicle-camera-controller/` |
+| `/components/ground-materials/` | `/components/ground-material-manager/` |
+| `/components/other/` | `/components/` |
+
+`/` and `/faq/` keep their paths. The edy.es redirects (user guide, features, upgrade notes) are WordPress 301s, outside this repository.
 
 ## Deployment
 
@@ -66,4 +119,4 @@ README.md               # Contributor note and build instructions
 
 ## Known gaps for agents
 
-- EVP C# product source is **not** in this repository; code samples in docs are illustrative snippets only.
+- EVP C# product source is **not** in this repository. It is in the EVP development repository, `D:\Vehicle Physics\Development\Edy's Vehicle Physics`; `Assets/EVP6/Scripts` is the authority for every claim.

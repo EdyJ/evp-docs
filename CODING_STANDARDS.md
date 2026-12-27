@@ -1,0 +1,162 @@
+# CODING_STANDARDS.md — Documentation authoring
+
+Standards for content and markup in this Zensical site. Follow existing pages of the same type when unsure.
+
+## Scope
+
+- EVP 6 only. EVP 5 appears only in the FAQ entry "Upgrading from EVP 5".
+- `Scripts/Tools/` and the editor scripts in `Scripts/Editor/` are not documented. Their Inspector effects (custom inspectors, Info messages, buttons) are.
+- The update policy is not mentioned anywhere on the site.
+
+## Writing style
+
+- **Brief and concise**, for a reader with little time and patience. No introductions, fillers or recaps.
+- Several elements go in a bulleted or numbered list, not a paragraph.
+- Second person for procedures ("Add a `VehicleInput` component…"), present tense, direct and technical.
+- American spelling ("behavior", "center").
+- Units: SI (m, kg, N, m/s). Speeds may add km/h in parentheses.
+- Spell out acronyms on first use on a page (center of mass (CoM), traction control (TC)).
+- No hype outside Home and About.
+
+## Verification
+
+- Every claim is verified against the source in `D:\Vehicle Physics\Development\Edy's Vehicle Physics\Assets\EVP6\Scripts`: fields, `[Header]` groups, tooltips, and the custom inspectors in `Scripts/Editor/`.
+- The other sources (readme, changelog, AI Skills, community findings, the old docs) are inputs, not authority.
+- Inspector labels are written as the Inspector shows them, in bold: **Max Speed Forward**. Code names go in backticks: `maxSpeedForward`.
+- Do not invent APIs. A member is documented only if it exists in the source.
+
+## Page briefs
+
+- A stub page holds its H1 and an HTML comment with its brief: type, summary, sources, visuals, reuse verdicts, the FAQ and Troubleshooting entries that link to it, and for component pages the API members it covers.
+- Paths in briefs starting with `Assets/` are in the EVP development repository, `D:\Vehicle Physics\Development\Edy's Vehicle Physics`. "Draft" is this repository at commit `c217d99`. `#NN` are tickets in the EVP issue tracker.
+- A page that is written loses its brief comment.
+
+## Page anatomy
+
+- One H1 (`# Title`) per file, matching the nav label. `##` for sections, `###` for subsections. Sentence case, except names (`VehicleController`, **Auto Reverse**).
+- Entries other pages link to are headings, so they get a permalink anchor.
+
+### How-to
+
+Goal, then numbered steps, then results and links.
+
+- Menu paths and Inspector labels exact and bold: **GameObject > Create Empty**.
+- Keys as `<kbd>F1</kbd>`.
+
+### Component reference
+
+1. What the component does and where it goes (vehicle root, scene object, camera).
+2. One `##` block per Inspector group, as the inspector draws it (`[Header]` groups, foldouts of the custom inspector), in the same order. Parameters are a definition list: the Inspector label in bold, then the unit, range and effect, each only where it applies:
+
+    ```markdown
+    **Max Speed Forward**
+    :   m/s. Top speed in forward gears.
+
+    **Intensity**
+    :   0 – 2. Opacity multiplier of the tire marks.
+    ```
+
+    Continuation lines of a definition are indented 4 spaces.
+
+3. Links to the guides that use the component.
+4. `## API`: the public members the Inspector doesn't show (properties, methods, events, nested types and enums). Each member has its own `###` heading, the member name in backticks, so it gets its own anchor. Members of a nested type go under `####` headings below the type.
+
+### Scripting
+
+Links to the members in the component pages' API sections, without repeating their descriptions.
+
+### FAQ
+
+Each entry is a heading with a permalink: a short answer, then a link to the page holding the detail.
+
+### Troubleshooting
+
+Each entry is a heading, then symptom, cause and fix.
+
+### Product info
+
+Home and About pages: feature lists, external store, demo and social links.
+
+- Home uses grid cards (`<div class="grid cards" markdown>`) for its entry links.
+- `about/changelog.md` is a copy of the package changelog, `Assets/EVP6/Edy's Vehicle Physics - Changelog.md`. It is updated on each package release.
+
+## File and folder naming
+
+- Pages: kebab-case `.md` under the folder of their tab: `about/`, `get-started/`, `guides/`, `components/`, `scripting/`, `faq/`. A section index page is `index.md`.
+- Images: kebab-case `.png` under `docs/img/<tab>/`, where `<tab>` is the tab's folder name. Home uses `docs/img/home/`.
+- Every page is in `nav` in `zensical.toml`. A new page adds its nav entry in the same change.
+
+## Markup
+
+### Links
+
+- Internal links are relative links to `.md` files, so the strict build validates them: `[Drift](../handling/drift.md)`, `[speed](../../components/vehicle-controller.md#speed)`.
+- Link text names the target page or control, not "click here".
+- External links are plain Markdown links.
+
+### Images
+
+Until the image exists, a page holds a visible placeholder:
+
+```markdown
+!!! example "Image: VehicleInput Inspector"
+
+    The VehicleInput Inspector with Auto Reverse and Brake Hold expanded.
+
+    `docs/img/components/vehicle-input-inspector.png`
+```
+
+- The title says what the image is; the body describes what it must show and gives its target path.
+- A later ticket replaces every placeholder. Searching for `"Image:` lists them all. Don't use the `example` admonition for anything else.
+- Published images: `![Alt text](../img/components/vehicle-input-inspector.png)`, with meaningful alt text. `glightbox` makes them click-to-zoom.
+
+### Diagrams
+
+Mermaid wherever a visual description helps understanding:
+
+````markdown
+```mermaid
+graph LR
+  Input[VehicleInput] --> Controller[VehicleController]
+```
+````
+
+### Admonitions
+
+- `note`, `tip`, `warning` for callouts; `example` is reserved for image placeholders.
+- Title in double quotes: `!!! warning "Built-In render pipeline"`.
+- `???` (collapsible) only for optional detail, never for FAQ or Troubleshooting entries.
+
+### Tables and lists
+
+- Definition lists for parameters; pipe tables for other structured reference: controls, comparisons.
+- Hyphen `-` for unordered lists; numbered lists for real sequences. Nested content indented with 4 spaces.
+
+## Code samples
+
+- Every complete C# script lives in the EVP development repository, in `Assets/EVP6 Docs Samples/Scripts/`. Every scene using one lives in `Assets/EVP6 Docs Samples/Scenes/`.
+- Samples are user-style scripts: `using EVP;`, no namespace, following that repository's `CODING_STANDARDS.md`. Scenes are built from the package prefabs.
+- A page shows a sample verbatim, in a `cs` code block whose title is the sample's file name:
+
+    ````markdown
+    ```cs title="VehicleSpeedometer.cs"
+    using UnityEngine;
+    using EVP;
+    ...
+    ```
+    ````
+
+- A change to the sample updates the page.
+- Fragments of up to 5 lines stay inline in the page, and use only members documented in the API section of a component page.
+- Inline code for identifiers, field names, asset and folder paths (`Assets/EVP6/Prefabs`).
+
+## Theme, CSS and JS
+
+- Stock Zensical theme; branding in `zensical.toml` only.
+- Custom CSS and JS go in `docs/stylesheets/extra.css` and `docs/javascripts/extra.js`, both registered in `zensical.toml`.
+
+## What not to do
+
+- Do not edit generated output under `site/`.
+- Do not disable strict mode or link validation. Fix what `zensical build --clean --strict` reports.
+- Do not put agent process rules here. This file is authoring standards only.
