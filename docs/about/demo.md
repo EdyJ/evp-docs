@@ -5,7 +5,7 @@ hide:
 
 # Live demo
 
-Drive the EVP vehicles in your browser. The demo downloads when you click **Run the demo**.
+Drive the EVP vehicles in your browser, in The City - Multiple vehicles, one of the [demo scenes](../get-started/demo-scenes.md) included in the package. The demo downloads when you click **Run the demo**.
 
 <div class="evp-demo" data-src="https://edy.es/unity/evp6-demo/index.html" data-width="920" data-height="600">
   <div class="evp-demo__screen">

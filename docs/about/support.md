@@ -7,7 +7,7 @@ hide:
 
 ## Questions
 
-1. Search this documentation and the [FAQ](../faq/index.md).
+1. Search this documentation, the [FAQ](../faq/index.md) and [Troubleshooting](../faq/troubleshooting.md).
 2. Ask in the [Questions and Answers](https://support.vehiclephysics.com/tag/evp) site.
 3. Otherwise, write to [info@vehiclephysics.com](mailto:info@vehiclephysics.com).
 
