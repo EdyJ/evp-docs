@@ -7,6 +7,7 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 - EVP 6 only. EVP 5 appears only in the FAQ entry "Upgrading from EVP 5".
 - `Scripts/Tools/` and the editor scripts in `Scripts/Editor/` are not documented. Their Inspector effects (custom inspectors, Info messages, buttons) are.
 - The update policy is not mentioned anywhere on the site.
+- Unity itself is not documented: state what EVP requires, not how the Editor, packages or Project Settings work. Settings the in-Editor readme checks are pointed to, not repeated.
 
 ## Writing style
 
