@@ -23,7 +23,7 @@ Authoring standards: `CODING_STANDARDS.md`.
 | Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
 | Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
-| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, and keeps the empty width of the table of contents on pages that hide the navigation (Home); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), and centers the Asset Store badge on Home (`evp-badge`); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
 | Palette | Light and dark schemes, following the system preference, with a header toggle |
 | Analytics | None |
 

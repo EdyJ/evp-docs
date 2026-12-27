@@ -21,6 +21,7 @@ Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease 
 - Full C# source code.
 
 [![Available on the Asset Store](assets/asset-store-badge.png){ .off-glb width="200" }](https://u3d.as/1Ba)
+{ .evp-badge }
 
 For realistic vehicle simulation, with every part of the vehicle modeled from real-world parameters, see [Vehicle Physics Pro](https://vehiclephysics.com) and [EVP and VPP](about/evp-and-vpp.md).
 

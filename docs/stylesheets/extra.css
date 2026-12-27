@@ -33,6 +33,10 @@
   background-color: var(--md-default-fg-color--lightest);
 }
 
+.md-typeset .evp-badge {
+  text-align: center;
+}
+
 .evp-demo__screen {
   display: flex;
   align-items: center;
