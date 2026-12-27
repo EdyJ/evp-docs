@@ -17,13 +17,13 @@ Authoring standards: `CODING_STANDARDS.md`.
 | Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) |
 | Config | `zensical.toml` at repo root, settings under `[project]` |
 | Python | 3.11 or later; packages pinned in `requirements.txt` |
-| Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`) plus sidebar sections (`navigation.sections`) |
+| Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`), sidebar sections (`navigation.sections`) and breadcrumbs (`navigation.path`). Pages hide a sidebar with `hide: [navigation]` or `hide: [toc]` in their front matter |
 | Plugins | `search`, `glightbox` (click-to-zoom images), `redirects` (built-in) |
 | Markdown extensions | `admonition`, `pymdownx.details`, `attr_list`, `def_list`, `md_in_html`, `tables`, `abbr`, `toc` with permalinks |
 | Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
 | Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
-| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, and hides the footer; the JS turns the header site name into a link to Home. The Demo page adds its run button here |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, and keeps the empty width of the table of contents on pages that hide the navigation (Home); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
 | Palette | Light and dark schemes, following the system preference, with a header toggle |
 | Analytics | None |
 
@@ -51,7 +51,7 @@ docs/                   # All page content and images
   components/           # Components tab: index.md (overview) and one page per component
   scripting/            # Scripting tab: index.md (overview), basics pages, recipes/
   faq/                  # FAQ tab: index.md (FAQ), troubleshooting.md
-  assets/               # evp-icon.png (icon only: header logo, favicon); evp-logo.png (wide, not yet used)
+  assets/               # evp-icon.png (icon only: header logo, favicon); evp-logo.png (wide, not yet used); asset-store-badge.png (Unity's official badge, linked from Home)
   stylesheets/extra.css # Custom CSS
   javascripts/extra.js  # Custom JS
 requirements.txt        # Pinned Python packages
@@ -67,7 +67,7 @@ Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**,
 
 | Tab | Sidebar |
 |-----|---------|
-| About | Features, Live demo, EVP and VPP, Changelog, Support |
+| About | Features, Live demo, Shipped games, EVP and VPP, Changelog, Support |
 | Get started | Setup · First scenes · Tools |
 | Guides | Vehicles · Handling · Input · Camera · Effects and surfaces |
 | Components | Overview · Vehicle · Scene · Ground materials · Extra; one page per runtime component in `Assets/EVP6/Scripts` outside `Tools/` and `Editor/` |

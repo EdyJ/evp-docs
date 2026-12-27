@@ -1,20 +1,75 @@
+---
+hide:
+  - navigation
+---
+
 # Edy's Vehicle Physics
 
-<!--
-Brief
-Type: product info. Not in the nav: the header logo and site name link here.
-Summary: Tagline; what EVP is and isn't as a short list (gameplay physics on `WheelCollider`; no drivetrain, no soft body → VPP). Asset Store link and social links (X, Instagram, TikTok). Entry links to Get started, Demo, Guides, Components, Scripting, FAQ, as grid cards. Admonition: "Upgrading from EVP 5? See the FAQ." linking to faq/index.md#upgrading-from-evp-5.
-Sources:
-- `Assets/EVP6/Edy's Vehicle Physics - Readme.md`: intro, links, "Follow us".
-- #55 comment, "Recurring problems / gaps", gap 2 (gearbox/engine expectations: state early that EVP has no drivetrain simulation) and gap 8 (what EVP is not: not a game, not soft-body, no ECS, not a realistic drivetrain sim → VPP).
-- #55 comment, "Product-page info worth carrying over", Landing (tagline, Asset Store link, @VehiclePhysics, pointer to VPP).
-- evp-docs draft at commit `c217d99`, `docs/index.md`.
-Visuals:
-- Image: hero screenshot of The City with several vehicles.
-Reuse:
-- Draft `docs/index.md`: rewrite → this page. EVP 6 pitch; Asset Store and social links from the readme (Twitter → X etc.).
-- Draft `docs/test/markdown-test.md`: drop, test page.
-- Gap 2 → FAQ "Does EVP simulate the engine, gearbox, clutch or differential?" and this page. Gap 8 → this page and FAQ group "What EVP is".
-Links out:
-- "Upgrading from EVP 5" FAQ entry, from the admonition.
--->
+Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease of use, and realistic behavior.
+
+!!! example "Image: The City with several vehicles"
+
+    Hero screenshot of The City with several of the package vehicles driving: sport coupes, pickups and the bus.
+
+    `docs/img/home/hero.png`
+
+## What EVP is
+
+- Vehicle physics designed for gameplay, built on Unity's `WheelCollider`.
+- Handling configured directly with gameplay parameters: top speed, drive force, tire friction, balance, driving aids.
+- A single `VehicleController` component for a working vehicle, plus optional components for input, audio, damage, tire effects and camera.
+- Full C# source code.
+
+[![Available on the Asset Store](assets/asset-store-badge.png){ .off-glb width="200" }](https://u3d.as/1Ba)
+
+For realistic vehicle simulation, with every part of the vehicle modeled from real-world parameters, see [Vehicle Physics Pro](https://vehiclephysics.com) and [EVP and VPP](about/evp-and-vpp.md).
+
+!!! note "Upgrading from EVP 5?"
+
+    See [Upgrading from EVP 5](faq/index.md#upgrading-from-evp-5) in the FAQ.
+
+## Start here
+
+<div class="grid cards" markdown>
+
+-   **[Get started](get-started/installation.md)**
+
+    ---
+
+    Install EVP, open the demo scenes and add a vehicle to your scene.
+
+-   **[Live demo](about/demo.md)**
+
+    ---
+
+    Drive the vehicles in your browser.
+
+-   **[Guides](guides/vehicles/create-vehicle.md)**
+
+    ---
+
+    Create vehicles, tune the handling, and set up input, camera and effects.
+
+-   **[Components](components/index.md)**
+
+    ---
+
+    Every component, its Inspector parameters and its API.
+
+-   **[Scripting](scripting/index.md)**
+
+    ---
+
+    Drive, read and control vehicles from your own scripts.
+
+-   **[FAQ](faq/index.md)**
+
+    ---
+
+    Frequent questions and troubleshooting.
+
+</div>
+
+## Follow us
+
+[X](https://x.com/VehiclePhysics) · [Instagram](https://www.instagram.com/vehiclephysics/) · [TikTok](https://www.tiktok.com/@vehiclephysics)

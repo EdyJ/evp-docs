@@ -9,6 +9,7 @@ nav = [
   { "About" = [
     { "Features" = "about/features.md" },
     { "Live demo" = "about/demo.md" },
+    { "Shipped games" = "about/shipped-games.md" },
     { "EVP and VPP" = "about/evp-and-vpp.md" },
     { "Changelog" = "about/changelog.md" },
     { "Support" = "about/support.md" },
@@ -125,6 +126,7 @@ favicon = "assets/evp-icon.png"
 features = [
   "navigation.tabs",
   "navigation.sections",
+  "navigation.path",
   "navigation.top",
   "search.highlight",
   "content.code.copy",

@@ -1,13 +1,30 @@
+---
+hide:
+  - toc
+---
+
 # Support
 
-<!--
-Brief
-Type: product info.
-Summary: Q&A site, email, Asset Store and review links, social links. Custom services available: vehicle tuning, custom developments.
-Sources:
-- `Assets/EVP6/Edy's Vehicle Physics - Readme.md`: links, "Support".
-- User feedback on the layout proposal (#58): custom services on this page.
-Visuals: none.
-Reuse:
-- Community finding 45, free updates (#55 comment): drop. The update policy is not mentioned anywhere on the site (user decision).
--->
+## Questions
+
+1. Search this documentation and the [FAQ](../faq/index.md).
+2. Ask in the [Questions and Answers](https://support.vehiclephysics.com/tag/evp) site.
+3. Otherwise, write to [info@vehiclephysics.com](mailto:info@vehiclephysics.com).
+
+## Custom services
+
+Paid services, not included with the package and quoted per project:
+
+- **Vehicle tuning:** handling configured for your vehicles and your game.
+- **Custom developments:** features and integrations built on EVP for your project.
+
+Write to [info@vehiclephysics.com](mailto:info@vehiclephysics.com) with a description of your project to ask for a quote.
+
+## Asset Store
+
+- [Edy's Vehicle Physics on the Asset Store](https://u3d.as/1Ba)
+- [Leave a review](https://assetstore.unity.com/packages/tools/physics/edy-s-vehicle-physics-403#reviews)
+
+## Follow us
+
+[X](https://x.com/VehiclePhysics) · [Instagram](https://www.instagram.com/vehiclephysics/) · [TikTok](https://www.tiktok.com/@vehiclephysics)
