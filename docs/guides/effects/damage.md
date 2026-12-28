@@ -77,7 +77,7 @@ For damage with no effect on the handling, leave **Colliders** and **Nodes** emp
 
 If the vehicle becomes undrivable after a few hits, lower **Node Damage Radius** and **Max Node Rotation**, or remove the wheel colliders from **Nodes**.
 
-The damage values `VehicleDamage` exposes to scripts are levels, not percentages. `meshDamage` and `nodeDamage` add up with each impact, with no upper limit. All of them return to 0 when the vehicle is repaired. To build vehicle health on top of them, see [Impacts, damage and vehicle health](../../scripting/impacts-damage.md).
+The damage values `VehicleDamage` exposes to scripts are levels, not percentages. `meshDamage` and `nodeDamage` add up with each impact, with no upper limit. All of them return to 0 when the vehicle is repaired. To build vehicle health on top of them, see [Impacts, damage and vehicle health](../../scripting/impacts-damage.md#vehicle-health).
 
 ## Repair
 

@@ -56,7 +56,7 @@ Yes. The full C# source is included, in the `EVP` namespace. Your components rea
 
 Yes. Vehicles are standard rigidbodies driven by four inputs, so any networking system can synchronize them. EVP includes no networking code. Client-side prediction with rollback isn't possible: the internal state of the `WheelCollider` can't be read or restored.
 
-→ [Networked multiplayer](../scripting/recipes/networking.md)
+→ [Networked multiplayer](../scripting/recipes/networking.md#client-side-prediction-and-rollback)
 
 ### Which platforms does it run on?
 
@@ -180,7 +180,7 @@ The damage values ([`meshDamage`](../components/vehicle-damage.md#meshdamage), [
 
 Subscribe to [`VehicleController.onImpact`](../components/vehicle-controller.md#onimpact) or read the damage levels of `VehicleDamage`, and disable `VehicleInput` when your health value runs out.
 
-→ [Impacts, damage and vehicle health](../scripting/impacts-damage.md)
+→ [Impacts, damage and vehicle health](../scripting/impacts-damage.md#vehicle-health)
 
 ### How do I make wheels that don't spin?
 

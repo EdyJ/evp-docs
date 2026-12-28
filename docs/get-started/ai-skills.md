@@ -15,10 +15,11 @@ Each skill is a folder in `EVP6/Agents/Skills` with a `SKILL.md`:
 | `evp-script-vehicle-control` | Driving and reading vehicles from code, AI drivers, impacts, reset, input options and bindings |
 | `evp-configure-camera` | Camera modes, onboard view, chase framing, camera collisions |
 | `evp-effects-and-surfaces` | Ground surfaces, tire marks and smoke, audio, damage, brake lights, nitro |
+| `evp-upgrade-from-evp5` | A project upgraded from EVP 5: script fixes for the breaking changes, input actions, telemetry font, camera values, tire effect shaders, project settings and checks |
 
 !!! example "Image: Skills in the Project window"
 
-    The Project window with `EVP6/Agents/Skills` expanded, showing the seven skill folders, one of them open with its `SKILL.md`, and the `AGENTS.md` and `CLAUDE.md` files of the `EVP6` folder.
+    The Project window with `EVP6/Agents/Skills` expanded, showing the eight skill folders, one of them open with its `SKILL.md`, and the `AGENTS.md` and `CLAUDE.md` files of the `EVP6` folder.
 
     `docs/img/get-started/ai-skills-project-window.png`
 

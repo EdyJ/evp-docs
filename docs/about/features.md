@@ -12,7 +12,7 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 - Brake Hold: the brake stays applied when it's released at low speed or the vehicle stops, until the throttle is pressed.
 - Smoothing rates for each input: steering, throttle, brake and handbrake.
 - [Custom gravity](../components/custom-gravity.md) per vehicle, in any direction and magnitude.
-- [Moving platforms](../scripting/gravity-platforms.md): speeds and tire slip are measured relative to the rigidbody the wheels rest on.
+- [Moving platforms](../scripting/gravity-platforms.md#moving-platforms): speeds and tire slip are measured relative to the rigidbody the wheels rest on.
 
 ## Vehicles
 
@@ -57,8 +57,8 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 
 - Full C# commented source code.
 - A single [`VehicleController`](../components/vehicle-controller.md) component provides fully working vehicle physics. Additional features are optional [components](../components/index.md).
-- Write your own components using the exposed properties and the [`onImpact`](../scripting/impacts-damage.md) delegate.
-- [Built-in pause](../scripting/reset-pause.md) for vehicles without setting `Time.timeScale` to zero, with single-step.
+- Write your own components using the exposed properties and the [`onImpact`](../scripting/impacts-damage.md#impacts) delegate.
+- [Built-in pause](../scripting/reset-pause.md#pause) for vehicles without setting `Time.timeScale` to zero, with single-step.
 - Assembly definitions: the scripts compile into the `EVP` and `EVP.Editor` assemblies.
 - No unnecessary runtime allocations.
 

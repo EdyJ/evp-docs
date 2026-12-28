@@ -6,7 +6,7 @@
 
 ## 6.0
 
-**Upgrading from 5.5.3 or earlier:** the package folder is now `EVP6`. Delete the old `EVP5` folder before importing this version. If you keep files of your own in `EVP5`, move them out first. References from your scenes and prefabs to the assets of the package are preserved, except where noted in Breaking changes.
+**Upgrading from 5.5.3 or earlier:** the package folder is now `EVP6`. Delete the old `EVP5` folder before importing this version. If you keep files of your own in `EVP5`, move them out first. References from your scenes and prefabs to the assets of the package are preserved, except where noted in Breaking changes. Then run the AI Skill `evp-upgrade-from-evp5` in your coding agent: it updates your scripts, scenes and prefabs for the Breaking changes.
 
 ### Features
 
@@ -30,7 +30,7 @@
 - `VehicleNitro`: new field `nitroInput` to control the nitro from scripts.
 - Every shader and material works in the Built-In, Universal and HD render pipelines. The vehicle and city materials use the new `EVP Lit` Shader Graphs instead of the Built-In Standard shader.
 - In-Editor readme: selected once per Editor session until it's dismissed for the current version. Its Project Settings section reports the settings that differ from the recommended ones, with a Fix for each.
-- AI Skills for your coding agent in `Agents/Skills`: project setup, adding and creating vehicles, handling, scripting, cameras, effects and surfaces. The files `AGENTS.md` and `CLAUDE.md` in the package folder direct the agents to them.
+- AI Skills for your coding agent in `Agents/Skills`: project setup, adding and creating vehicles, handling, scripting, cameras, effects and surfaces, and upgrading from EVP 5. The files `AGENTS.md` and `CLAUDE.md` in the package folder direct the agents to them.
 - Assembly definitions: the scripts compile into the assemblies `EVP` and `EVP.Editor`. Scripts in your own assembly definitions can use EVP by adding `EVP` to their references. Scripts outside assembly definitions see EVP as before.
 
 ### Improvements

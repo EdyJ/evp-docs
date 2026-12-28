@@ -106,7 +106,7 @@ Tire marks and smoke are the costliest part of a vehicle. On mobile and with man
 - Lower **Max Marks** of the renderers, and **Emission Rate** and **Max Lifetime** of the emitters.
 - Disable `VehicleTireEffects` on distant vehicles.
 
-See [Many vehicles and performance](../../scripting/recipes/performance.md).
+See [Many vehicles and performance](../../scripting/recipes/performance.md#tire-marks-and-smoke).
 
 !!! warning "Built-In render pipeline"
 

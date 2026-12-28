@@ -295,24 +295,24 @@ The fields from [`skidRatioChangeRate`](#skidratiochangerate) to [`wheelsRpmChan
 
 ### `Engine` { #engine-type }
 
-Serializable class of [Engine](#engine), the type of `engine`.
+Serializable class of [Engine](#engine), the type of `engine`: `audioSource`, `idleRpm`, `idlePitch`, `idleVolume`, `maxRpm`, `maxPitch`, `maxVolume`, `throttleRpmBoost`, `throttleVolumeBoost`, `wheelsToEngineRatio`, `gears`, `gearDownRpm`, `gearUpRpm`, `gearUpRpmRate`, `gearDownRpmRate`, `volumeChangeRateUp`, `volumeChangeRateDown`.
 
 ### `EngineExtras`
 
-Serializable class of [Engine Extras](#engine-extras), the type of `engineExtras`.
+Serializable class of [Engine Extras](#engine-extras), the type of `engineExtras`: `turboAudioSource`, `turboMinRpm`, `turboMaxRpm`, `turboMinPitch`, `turboMaxPitch`, `turboMaxVolume`, `turboRequiresThrottle`, `turboDumpClip`, `turboDumpMinRpm`, `turboDumpMinInterval`, `turboDumpMinThrottleTime`, `turboDumpVolume`, `transmissionAudioSource`, `transmissionMaxRatio`, `transmissionMinPitch`, `transmissionMaxPitch`, `transmissionMinVolume`, `transmissionMaxVolume`.
 
 ### `Wheels` { #wheels-type }
 
-Serializable class of [Wheels](#wheels), the type of `wheels`.
+Serializable class of [Wheels](#wheels), the type of `wheels`: `skidAudioSource`, `skidMinSlip`, `skidMaxSlip`, `skidMinPitch`, `skidMaxPitch`, `skidMaxVolume`, `offroadAudioSource`, `offroadMinSpeed`, `offroadMaxSpeed`, `offroadMinPitch`, `offroadMaxPitch`, `offroadMinVolume`, `offroadMaxVolume`, `bumpAudioClip`, `bumpMinForceDelta`, `bumpMaxForceDelta`, `bumpMinVolume`, `bumpMaxVolume`.
 
 ### `Impacts` { #impacts-type }
 
-Serializable class of [Impacts](#impacts), the type of `impacts`.
+Serializable class of [Impacts](#impacts), the type of `impacts`: `hardImpactAudioClip`, `softImpactAudioClip`, `minSpeed`, `maxSpeed`, `minPitch`, `maxPitch`, `randomPitch`, `minVolume`, `maxVolume`, `randomVolume`.
 
 ### `Drags` { #drags-type }
 
-Serializable class of [Drags](#drags), the type of `drags`.
+Serializable class of [Drags](#drags), the type of `drags`: `hardDragAudioSource`, `softDragAudioSource`, `minSpeed`, `maxSpeed`, `minPitch`, `maxPitch`, `minVolume`, `maxVolume`, `scratchAudioClip`, `scratchRandomThreshold`, `scratchMinSpeed`, `scratchMinInterval`, `scratchMinPitch`, `scratchMaxPitch`, `scratchMinVolume`, `scratchMaxVolume`.
 
 ### `Wind` { #wind-type }
 
-Serializable class of [Wind](#wind), the type of `wind`.
+Serializable class of [Wind](#wind), the type of `wind`: `windAudioSource`, `minSpeed`, `maxSpeed`, `minPitch`, `maxPitch`, `maxVolume`.

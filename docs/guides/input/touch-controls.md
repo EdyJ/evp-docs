@@ -40,7 +40,7 @@ The mouse presses one control at a time. Steering while holding Throttle needs t
 
 ## Write the inputs from UI code
 
-For controls that aren't Input System devices (sliders, a steering wheel image, tilt), skip `VehicleInput`: disable it and write the four inputs of the `VehicleController` from your UI code. See [Drive a vehicle from code](../../scripting/drive-from-code.md).
+For controls that aren't Input System devices (sliders, a steering wheel image, tilt), skip `VehicleInput`: disable it and write the four inputs of the `VehicleController` from your UI code. See [Drive a vehicle from code](../../scripting/drive-from-code.md#write-the-inputs).
 
 ## See also
 
