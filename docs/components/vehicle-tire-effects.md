@@ -30,7 +30,7 @@ Draws tire marks and emits tire particles (smoke, dust) from the wheels. Goes on
 
 ## Smoke
 
-Applies to the particle emitters in [`PressureAndSkid`](tire-particle-emitter.md#pressureandskid) mode. Each tire accumulates a skid time while it slips, faster with more slip and load, and loses it at 1 s per second while it doesn't. The emission ramps up with that time.
+Applies to the particle emitters in [`PressureAndSkid`](tire-particle-emitter.md#mode) mode. Each tire accumulates a skid time while it slips, faster with more slip and load, and loses it at 1 s per second while it doesn't. The emission ramps up with that time.
 
 **Min Intensity Time** (`minIntensityTime`)
 :   s. Skid time where the smoke starts.
