@@ -35,7 +35,7 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 ## Page anatomy
 
 - One H1 (`# Title`) per file, matching the nav label. `##` for sections, `###` for subsections. Sentence case, except names (`VehicleController`, **Auto Reverse**).
-- Entries other pages link to are headings, so they get a permalink anchor.
+- Entries other pages link to are headings, so they get a permalink anchor, or definition terms with an explicit id.
 
 ### How-to
 
@@ -47,20 +47,36 @@ Goal, then numbered steps, then results and links.
 ### Component reference
 
 1. What the component does and where it goes (vehicle root, scene object, camera).
-2. One `##` block per Inspector group, as the inspector draws it (`[Header]` groups, foldouts of the custom inspector), in the same order. Parameters are a definition list: the Inspector label in bold, then the unit, range and effect, each only where it applies:
+2. One `##` block per Inspector group, as the inspector draws it (`[Header]` groups, foldouts of the custom inspector), in the same order. Parameters are a definition list: the Inspector label in bold and its field names in backticks, then the unit, range and effect, each only where it applies. Default values are not stated:
 
     ```markdown
-    **Max Speed Forward**
+    **Max Speed Forward** (`maxSpeedForward`)
     :   m/s. Top speed in forward gears.
 
-    **Intensity**
-    :   0 – 2. Opacity multiplier of the tire marks.
+    **Traction Control** (`tractionControl`, `tractionControlRatio`)
+    :   Limits the slip of the drive wheels under throttle.
     ```
 
     Continuation lines of a definition are indented 4 spaces.
 
 3. Links to the guides that use the component.
-4. `## API`: the public members the Inspector doesn't show (properties, methods, events, nested types and enums). Each member has its own `###` heading, the member name in backticks, so it gets its own anchor. Members of a nested type go under `####` headings below the type.
+4. `## API`: the public members the Inspector doesn't show (properties, methods, events, nested types and enums), as a definition list. The term is the member name in backticks with an explicit id, the lowercase name; the definition starts with the type or signature:
+
+    ```markdown
+    `speed` { #speed }
+    :   `float`, read-only. m/s. Speed along the vehicle's forward direction.
+
+    `ResetVehicle()` { #resetvehicle }
+    :   `void ResetVehicle()`. Puts the vehicle upright.
+    ```
+
+    - Enums and delegates are terms. The values of an enum are a bulleted list in its definition.
+    - A nested class or struct gets a `###` heading after the definition list, with its members as a definition list below. Their ids are prefixed with the type name: `{ #wheeldata-grounded }`.
+    - A heading whose anchor would clash with a member id gets the id `<type>-type`: `` ### `WheelData` { #wheeldata-type } ``.
+
+### Component overview
+
+`components/index.md` hides the right sidebar (`hide: - toc` in the front matter). The components are a definition list under one `##` per group of the nav (Vehicle, Scene…), in nav order. The term is the linked component name; one definition gives its purpose, a second one where it goes and whether it's required.
 
 ### Scripting
 
@@ -130,7 +146,7 @@ graph LR
 
 ### Tables and lists
 
-- Definition lists for parameters; pipe tables for other structured reference: controls, comparisons.
+- Definition lists for parameters, API members and component lists; pipe tables for other structured reference: controls, comparisons.
 - Hyphen `-` for unordered lists; numbered lists for real sequences. Nested content indented with 4 spaces.
 
 ## Code samples
