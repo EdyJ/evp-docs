@@ -46,7 +46,7 @@ Most parameters affect several aspects. The main ones:
 | Pitch on braking and launch | Center of mass **Height**, dampers, springs |
 | Coasting to a stop | **Rolling resistance**, ground drag, **Aerodynamic Drag** (small effect) |
 
-Ground drag is the **Drag** of the ground material, or **Default Ground Drag** of `VehicleController` on surfaces without one: see [Ground materials](../effects/ground-materials.md).
+Ground drag is the **Drag** of the ground material, or **Default Ground Drag** of `VehicleController` on surfaces without one: see [Ground materials](../effects/ground-materials.md#surface-entries).
 
 ## Symptoms
 

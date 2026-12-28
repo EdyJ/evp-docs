@@ -33,4 +33,4 @@ For the full values, see [Reference setups](reference-setups.md).
 - Center of mass **Position**: 0.55 – 0.6.
 - Rear-wheel drive also works: **Drive** on the rear wheels only.
 
-With a keyboard, the throttle and steering rates of `VehicleInput` set how fast the inputs build up in a drift: see [VehicleInput](../../components/vehicle-input.md).
+With a keyboard, the throttle and steering rates of `VehicleInput` set how fast the inputs build up in a drift: see [VehicleInput](../../components/vehicle-input.md#rates).

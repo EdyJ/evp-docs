@@ -20,7 +20,7 @@ graph TD
 - Z forward, Y up, real-world size in meters.
 - Each wheel is a separate object with its pivot at the wheel center. Wheels merged into the body mesh don't spin or steer.
 - Scale 1 on the root and on the `WheelCollider` objects, including their parents. See [Scaled vehicles](#scaled-vehicles).
-- Meshes deformed by `VehicleDamage` have **Read/Write** enabled in their import settings: the component reads and writes their vertices.
+- Meshes deformed by `VehicleDamage` have **Read/Write** enabled in their import settings: the component reads and writes their vertices. See [Read/Write](../effects/damage.md#readwrite).
 
 !!! example "Image: Wheel pivot"
 
@@ -101,7 +101,7 @@ Every frame, `VehicleController` replaces the rotation of each **Wheel Transform
 
 - The local X axis of the wheel object is the axle, and its rotation matches the vehicle's. Otherwise the wheels turn sideways when Play mode starts.
 - For an imported wheel with other axes, create an empty GameObject at the wheel center, aligned with the vehicle, make the wheel mesh its child, and assign the empty as **Wheel Transform**.
-- A wheel that spins backwards: set `invertVisualWheelSpinDirection` from a script. See the [VehicleController API](../../components/vehicle-controller.md).
+- A wheel that spins backwards: set [`invertVisualWheelSpinDirection`](../../components/vehicle-controller.md#invertvisualwheelspindirection) from a script.
 
 ## Center of mass
 
@@ -123,7 +123,7 @@ With Gizmos enabled, the Scene view draws the parametric center of mass as a whi
 ## Input and optional components
 
 1. Add `VehicleInput` to the root. If its Inspector shows "Some input actions are empty", click **Assign default actions**.
-2. Add a camera, as in [Add a vehicle to a scene](../../get-started/add-vehicle.md).
+2. Add a camera, as in [Add a vehicle to a scene](../../get-started/add-vehicle.md#add-the-vehicle).
 3. Add the optional components you need:
 
     | Component | Adds | Guide |

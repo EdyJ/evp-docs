@@ -45,7 +45,7 @@ drive force = Aerodynamic Drag × speed² + ground drag
 
 - **Max Speed Forward**: m/s. km/h ÷ 3.6, mph ÷ 2.237.
 - **Aerodynamic Drag**: N per (m/s)².
-- Ground drag: the **Drag** of the ground material, or **Default Ground Drag** on surfaces without one. It grows with the wheel load and the square of the speed: see [Ground materials](../effects/ground-materials.md).
+- Ground drag: the **Drag** of the ground material, or **Default Ground Drag** on surfaces without one. It grows with the wheel load and the square of the speed: see [Ground materials](../effects/ground-materials.md#surface-entries).
 
 To set the top speed:
 

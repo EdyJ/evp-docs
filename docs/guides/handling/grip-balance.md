@@ -8,7 +8,7 @@ Set how much the vehicle grips and which end slides first.
 
 **Aerodynamic Downforce** (0 – 2) pushes the vehicle down with a force of **Aerodynamic Downforce** × speed² (N, speed in m/s) while it moves forward. The extra load gives more grip at speed, and compresses the suspension.
 
-The ground grip comes from the ground material: see [Ground materials](../effects/ground-materials.md).
+The ground grip comes from the ground material: see [Ground materials](../effects/ground-materials.md#surface-entries).
 
 ## Balance
 
@@ -65,6 +65,6 @@ graph LR
 | Rear slides out or spins under power | Lower **Handling Bias** or the **Tire Friction** balance below 0.5. Enable **Traction Control**. Move **Drive Balance** toward the front |
 | Rear comes around when braking | Move **Brake Balance** toward the front. Enable **Brake Assist** |
 | Slides everywhere | Raise **Tire friction**. Raise **Aerodynamic Downforce** for grip at speed |
-| Twitchy at high speed with a keyboard | Enable **Steering Limit**. Lower the steer rates of `VehicleInput`: see [VehicleInput](../../components/vehicle-input.md) |
+| Twitchy at high speed with a keyboard | Enable **Steering Limit**. Lower the steer rates of `VehicleInput`: see [VehicleInput](../../components/vehicle-input.md#rates) |
 
 For the driving aids, see [Brakes and driving aids](brakes-aids.md). For drifting, see [Drift](drift.md).
