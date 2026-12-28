@@ -37,6 +37,11 @@
   text-align: center;
 }
 
+/* Three columns at the widest content; the theme's 16rem minimum fits only two. */
+.md-typeset .grid.evp-games {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
 .evp-demo__screen {
   display: flex;
   align-items: center;

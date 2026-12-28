@@ -7,7 +7,7 @@ hide:
 
 A selection of games made with Edy's Vehicle Physics, as examples of what you can build with it.
 
-<div class="grid cards" markdown>
+<div class="grid cards evp-games" markdown>
 
 -   ![Distance](../img/about/game-distance.png)
 
@@ -26,6 +26,12 @@ A selection of games made with Edy's Vehicle Physics, as examples of what you ca
     **[Savage Offroad](https://store.steampowered.com/app/748800/)**
 
     Backburner Games · Windows
+
+-   ![Tornado: Research and Rescue](../img/about/game-tornado-research-and-rescue.png)
+
+    **[Tornado: Research and Rescue](https://store.steampowered.com/app/2250550/)**
+
+    Sam Kennedy · Windows
 
 -   ![Drift Max](../img/about/game-drift-max.png)
 
