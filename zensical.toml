@@ -34,12 +34,12 @@ nav = [
     ] },
     { "Handling" = [
       { "Tuning basics" = "guides/handling/tuning-basics.md" },
-      { "Reference setups" = "guides/handling/reference-setups.md" },
       { "Speed and acceleration" = "guides/handling/speed-acceleration.md" },
       { "Grip and balance" = "guides/handling/grip-balance.md" },
       { "Drift" = "guides/handling/drift.md" },
       { "Brakes and driving aids" = "guides/handling/brakes-aids.md" },
       { "Suspension and weight transfer" = "guides/handling/suspension.md" },
+      { "Reference setups" = "guides/handling/reference-setups.md" },
     ] },
     { "Input" = [
       { "Player input options" = "guides/input/player-input.md" },

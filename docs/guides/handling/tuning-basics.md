@@ -1,22 +1,97 @@
 # Tuning basics
 
-<!--
-Brief
-Type: how-to.
-Summary: Start from the closest shipped vehicle, tune in Play mode, watch the telemetry. "Which parameters affect each aspect" table. Matching a real car's feel (and VPP for real specs). Arcade setups.
-Sources:
-- Draft (evp-docs at commit `c217d99`) `docs/faq.md`: "Which parameter(s) affect each vehicle aspect?", "How to match real-world cars", "Arcade cars".
-- AI Skill `evp-tune-handling` (`Assets/EVP6/Agents/Skills/evp-tune-handling/SKILL.md`), workflows "Read the current setup" and "Measure the result".
-- #55 comment, community finding 11 (best settings), gap 4 (tuning for a target feel: users don't realize drag limits speed; symptom → parameter table for understeer, oversteer, braking dive, launch bounce, sliding).
-Visuals:
-- Image: telemetry overlay, both modes.
-Reuse:
-- Draft "Arcade cars": rewrite → this page. The values (Tire Friction 3, Anti-roll 0.9, Force Curve Shape 0.99) are unverified and differ from every shipped vehicle.
-- Draft "How to match real-world cars": reuse → this page, with the VPP note as an admonition.
-- Draft "Which parameter(s) affect each vehicle aspect?": reuse → this page, in table form.
-- Community finding 11, best settings: reuse → this page, Reference setups; FAQ "What are the best settings for an arcade car?".
-- Gap 4 → this page, Grip and balance.
-Linked from:
-- FAQ "What are the best settings for an arcade car?"
-- FAQ "How do I match a real car?"
--->
+The handling of a vehicle comes from the `VehicleController` parameters, the **Mass** of its `Rigidbody` and the suspension of its `WheelCollider`s. There are no best settings: start from the closest shipped vehicle and adjust it while driving.
+
+## Workflow
+
+1. Pick the shipped vehicle closest to the feel you want: see [Reference setups](reference-setups.md).
+2. Work on a copy or a Prefab Variant outside `Assets/EVP6`. A package update overwrites the package prefabs.
+3. Enter Play mode, drive, and change the values in the Inspector. Changes take effect immediately.
+4. Change one parameter at a time, and watch the result in the telemetry.
+5. Note the values before leaving Play mode: Unity discards Play mode changes. Apply them in Edit mode.
+
+## Telemetry
+
+Add a `VehicleTelemetry` component to the vehicle, or to a scene object with the vehicle in **Target**. The demo scenes include one. <kbd>Y</kbd> shows or hides it; <kbd>Shift</kbd>+<kbd>Y</kbd> switches the mode.
+
+The first line shows the speed in m/s, km/h and mph, and the angle between the velocity and the vehicle's heading. Then one line per wheel: the wheel name (`×` after it while the wheel sleeps), its rpm, the input `I` (`Br` when braking) and the suspension compression `C` (0 extended, 1 compressed). Then, depending on the mode:
+
+| Mode | Columns |
+|---|---|
+| Tire slip and force | `F`: load, N. `Sx`, `Sy`: sideways and forward slip, m/s. `Fx`, `Fy`: sideways and forward tire force, N |
+| Ground material | `F`: load relative to an even share of the weight. `Slip`: combined slip, m/s. `Grip`, `Drag` and physics material of the ground |
+
+!!! example "Image: Telemetry overlay"
+
+    The telemetry overlay over the Game view, in both modes side by side: tire slip and force, and ground material.
+
+    `docs/img/guides/telemetry-modes.png`
+
+See [VehicleTelemetry](../../components/vehicle-telemetry.md) for its settings and force gizmos.
+
+## Which parameters affect each aspect
+
+Most parameters affect several aspects. The main ones:
+
+| Aspect | Parameters |
+|---|---|
+| Top speed | **Max Speed Forward**, **Aerodynamic Drag**, ground drag |
+| Acceleration | **Max Drive Force**, **Force Curve Shape**, **Mass**, **Tire friction** (grip to transmit the force), **Traction Control**, **Aerodynamic Drag**, ground drag |
+| Steering | **Max Steer Angle**, **Steering Limit** (less angle at speed), **Steering Assist** (counter-steers in slides), **Handling Bias** |
+| Wheelspin, power slides, drift | **Max Drive Force**, **Max Drive Slip**, **Drive Force To Max Slip**, **Drive Balance**, **Tire friction**, **Traction Control** off or low |
+| Braking power | **Max Brake Force**, **Tire friction**, **Brake Balance**, **Brake Assist** |
+| Wheel lock under braking | **Brake Mode** with **Max Brake Slip** or **Max Brake Ratio**, **Brake Force To Max Slip**, **Brake Balance**, **Brake Assist** off or low |
+| Understeer and oversteer | The **Vehicle Balance** group, center of mass **Position**, driving aids, **Anti-roll**, **Max Drive Slip**, **Drive Force To Max Slip** |
+| Body roll and rollover | **Anti-roll**, center of mass **Height**, springs |
+| Pitch on braking and launch | Center of mass **Height**, dampers, springs |
+| Coasting to a stop | **Rolling resistance**, ground drag, **Aerodynamic Drag** (small effect) |
+
+Ground drag is the **Drag** of the ground material, or **Default Ground Drag** of `VehicleController` on surfaces without one: see [Ground materials](../effects/ground-materials.md).
+
+## Symptoms
+
+| Symptom | Guide |
+|---|---|
+| Doesn't reach the expected top speed | [Speed and acceleration](speed-acceleration.md) |
+| Drive wheels spin without accelerating | [Speed and acceleration](speed-acceleration.md) |
+| Doesn't turn in, slides wide (understeer) | [Grip and balance](grip-balance.md) |
+| Rear slides out, spins (oversteer) | [Grip and balance](grip-balance.md) |
+| Slides everywhere | [Grip and balance](grip-balance.md) |
+| Wheels lock, or handbrake doesn't lock | [Brakes and driving aids](brakes-aids.md) |
+| Nose dives or rear lifts when braking | [Suspension and weight transfer](suspension.md) |
+| Rear bounces on launch | [Suspension and weight transfer](suspension.md) |
+| Rolls over in corners | [Suspension and weight transfer](suspension.md) |
+
+## Arcade setups
+
+For quick turns with little sliding, start from `Sport Coupe`: **Tire friction** 1.4, **Aerodynamic Downforce** 1.5, and all four driving aids on. Then:
+
+- Raise **Tire friction**, up to 3, for more grip.
+- Raise **Anti-roll** to keep the body flat in corners. 1 removes the body roll.
+- Raise **Force Curve Shape** above 0.5 to keep the drive force up to high speed.
+- Raise **Max Speed Forward** and lower **Aerodynamic Drag** for a higher top speed.
+
+## Matching a real car
+
+EVP parameters describe the vehicle's behavior, not real-world specifications. You can reproduce the feel of a real car, not simulate it accurately.
+
+!!! tip "Real-world specifications"
+
+    To simulate a car from its real specifications (engine, gearbox, tires, differentials), see [Vehicle Physics Pro](https://vehiclephysics.com). It simulates the actual behavior of a vehicle from its realistic setup.
+
+Start from the most similar shipped vehicle, then:
+
+Suspension and center of mass height
+:   Stiffer suspension, shorter **Suspension Distance** and a lower center of mass for sports cars. Softer suspension, longer travel and a higher center of mass for family cars and pickups.
+
+Drive force and curve
+:   More **Max Drive Force** and a higher **Force Curve Shape** for quick sports cars. Less force and lower curve shapes for regular street cars.
+
+Top speed
+:   **Max Speed Forward** and **Aerodynamic Drag** together set the top speed on a flat road.
+
+Vehicle Balance
+:   Distributes the parameters between the front and rear wheels. Use it to compensate or enforce behaviors, for example a rear **Brake Balance** for oversteer under braking.
+
+Center of mass position
+:   Has a great influence on the handling. Match the springs to the weight distribution: stiffer springs on the axle that carries more weight.
