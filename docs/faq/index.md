@@ -1,66 +1,203 @@
 # FAQ
 
-<!--
-Brief
-Type: FAQ.
-Summary: Grouped questions, each a heading with a permalink so other pages and the redirects can link to it. Entries are headings, not collapsible blocks, so anchors and search hits land on them. → = link to the page holding the detail.
-Sources:
-- #55 comment, community findings (all groups).
-- Draft (evp-docs at commit `c217d99`) `docs/faq.md`.
-- #57 conclusion: verified steps, Unity-upgrade items, Breaking-change table, and its follow-ups (Two Sided shadows, Built-In shadows).
-Visuals:
-- Mermaid, in the upgrade entry: upgrade sequence (delete EVP5 → Input System → import → fix scripts → Enable & Restart → readme Fix → assign actions, font, camera values).
-Entries:
-Installing and upgrading
-1. Which Unity versions and render pipelines does EVP 6 support? Community finding 3, with 2 merged: the Asset Store serves the version matching the Unity version. → Installation.
-2. Upgrading from EVP 5 (heading below, anchor `#upgrading-from-evp-5`). Sources: #57 conclusion; #54 "Next planning steps"; upgrade findings (#58 "Where") on empty action fields, Active Input Handling, Brake Hold, Two Sided shadows. Delete `EVP5` first; the key trap up front (until your scripts compile, the Input System and EVP 6 aren't loaded and the readme doesn't appear); Unity-upgrade items; Breaking-change table; **Assign default actions** (#59) for the action fields; font; camera values; Brake Hold; Two Sided shadows on configured copies (package vehicle prefabs and `The City` cast Two Sided shadows; configured copies of EVP 5 prefabs keep Cast Shadows On). Links to Troubleshooting "The vehicle ignores the keyboard or gamepad", "Built-In RP: tire marks have no shadows...", "My copied vehicles cast different shadows...".
-3. Do I keep Active Input Handling on Both? Upgrade finding: keep **Both** while the user's scripts use `UnityEngine.Input`; with New, `Input.GetKeyDown` throws `InvalidOperationException` every frame. → Installation.
-4. Where do I buy EVP? → Asset Store link.
-What EVP is
-5. Does EVP simulate the engine, gearbox, clutch or differential? Community findings 16, 15, gap 2. → Simulate a manual gearbox, Differential presets.
-6. Does EVP use the WheelCollider friction curves? Community finding 14.
-7. How is EVP different from Vehicle Physics Pro? Community finding 44. → EVP and VPP.
-8. Is the source code included? Can I write my own components? Community finding 47. → Scripting overview.
-9. Is EVP suitable for multiplayer? Community findings 36, 37. → Networked multiplayer.
-10. Which platforms does it run on? Community finding 39.
-11. Can I simulate soft bodies or realistic suspension geometry? Community finding 25. → EVP and VPP.
-12. Can I make motorcycles? Community finding 21.
-13. Can I make skid-steer or tank-like vehicles? Community finding 22: unanswered; deferred to the end of the writing work, needs research.
-14. How many wheels can a vehicle have? Community finding 23: 1 to 20, a PhysX limit on WheelColliders; confirmed by the user.
-15. Will there be an ECS / DOTS version? Community finding 46.
-Input and control
-16. How do I add touch controls for mobile? Community finding 4. → Touch controls.
-17. How do I use a steering wheel and pedals? Community finding 5. → Bindings, gamepads and steering wheels.
-18. How do I use a gamepad or change the bindings? Community finding 6. → Bindings, gamepads and steering wheels.
-19. How do I control a vehicle from a script or an AI? Community finding 7. → Drive a vehicle from code, AI drivers and path following.
-20. How do I stop fully before reversing? Community finding 8. → Player input options.
-21. Why does the vehicle stay braked after stopping? Upgrade finding: Brake Hold is on by default; disable `VehicleInput.brakeHold` for the EVP 5 behavior. → Player input options.
-22. How do I switch between several player vehicles? Community finding 9. → Several vehicles.
-Handling
-23. How do I get a higher top speed or faster acceleration? Community finding 10. → Speed and acceleration.
-24. What are the best settings for an arcade car? Community finding 11; draft `docs/faq.md` "Arcade cars". → Tuning basics, Reference setups.
-25. How do I make a car drift? Community finding 19. → Drift.
-26. How do I match a real car? Draft `docs/faq.md` "How to match real-world cars". → Tuning basics.
-27. How do I do a static burnout? Community finding 17. → Static burnout.
-Camera
-28. Can I use EVP with VR? Community finding 26. → Per-vehicle views.
-Effects, audio and damage
-29. How do I match the engine sound to my vehicle? Community finding 28. → Vehicle audio.
-30. What are Meshes, Colliders and Nodes in VehicleDamage? Community finding 30. → Damage and repair.
-31. How do I add vehicle health or disable a wrecked vehicle? Community finding 31. → Impacts, damage and vehicle health.
-32. How do I make wheels that don't spin? Community finding 24: `wheelUpdateRate = Disabled`. → VehicleController.
-33. How do I add brake lights? Community finding 35. → Brake lights, steering wheel and nitro.
-Performance
-34. How does EVP perform on mobile, and with many vehicles? Community finding 38. → Many vehicles and performance.
-Reuse:
-- Community findings reused or rewritten into the entries above: 2 (merge into entry 1), 3, 14, 21, 22 (placed, deferred), 23, 24, 25, 39, 44, 46, 47.
-- Community finding 34, EVP effects with other vehicle assets: drop. One ask, answer is "not directly"; nothing to document.
-- Community finding 48, third-party kits: drop. EVP 6 compatibility unknown for every kit named; entries 9 and 19 cover the general case (rigidbody + four inputs).
-- How-to candidate "Motorcycle on a 3–4 wheel base": drop as a page (a hint only, no procedure); entry 12 holds it.
-- #55 comment, gap 2 → entry 5 and Home. Gap 8 (what EVP is not) → Home and the "What EVP is" group. Gap 9 (unanswered asks) → entry 13, Troubleshooting "The car jumps or shakes at rest" and "The car slowly turns with no input", Reset, respawn and pause.
-- edy.es `/dev/vehicle-physics/upgrade-notes/`, "Upgrading projects from Unity 4" (import, vehicles table, WheelCollider spring/damper rule): drop, EVP 4 → 5, out of scope. "Old EVP4 resources": drop, dead EVP 4 links.
-"Upgrading from EVP 5" is linked from: the Home admonition, the Installation admonition, the Changelog top note, Troubleshooting entries 1, 4 and 5, and the redirect target of edy.es `/dev/vehicle-physics/upgrade-notes/`.
-Redirects: `/faq/` resolves as before; the package readme links `https://evp.vehiclephysics.com/faq`. edy.es `/dev/vehicle-physics/upgrade-notes/` → `/faq/#upgrading-from-evp-5` (WordPress 301, outside this repository).
--->
+## Installing and upgrading
 
-## Upgrading from EVP 5
+### Which Unity versions and render pipelines does EVP 6 support?
+
+Unity 6000.0 or later, in the Built-In, Universal and HD render pipelines. The Asset Store serves the EVP version that matches your Unity version.
+
+→ [Requirements](../get-started/installation.md#requirements)
+
+### Upgrading from EVP 5
+
+1. Upgrade the project to Unity 6000.0 or later.
+2. Install and enable the Input System package.
+3. Delete the `EVP5` folder.
+4. Import EVP 6.
+5. Ask your coding agent to upgrade the project from EVP 5 with the skill `evp-upgrade-from-evp5`.
+
+→ [AI Skills](../get-started/ai-skills.md)
+
+### Do I keep Active Input Handling on Both?
+
+Yes, while your scripts use `UnityEngine.Input`: **Input System Package (New)** disables it. EVP works with either.
+
+→ [Requirements](../get-started/installation.md#requirements)
+
+### Where do I buy EVP?
+
+On the [Unity Asset Store](https://assetstore.unity.com/packages/tools/physics/edy-s-vehicle-physics-403).
+
+## What EVP is
+
+### Does EVP simulate the engine, gearbox, clutch or differential?
+
+No. `VehicleController` applies a drive force that decreases with speed up to **Max Speed Forward**. The gear and engine rpm in `VehicleAudio` (`simulatedGear`, `simulatedEngineRpm`) are simulated for sound only. Scripts can imitate gears or differentials by changing the controller parameters at runtime.
+
+→ [Simulate a manual gearbox](../scripting/recipes/manual-gearbox.md), [Differential presets](../scripting/recipes/differential.md)
+
+### Does EVP use the WheelCollider friction curves?
+
+No. EVP sets the WheelCollider friction stiffness to zero and computes the tire forces itself, from **Tire friction**, the drive and brake slip parameters and the grip of the ground material. There is no tire formula such as Pacejka.
+
+### How is EVP different from Vehicle Physics Pro?
+
+They are separate products. EVP's parameters control the handling directly, for gameplay. Vehicle Physics Pro (VPP) simulates each part of the vehicle from real-world specifications.
+
+→ [Which one to use](../about/evp-and-vpp.md#which-one-to-use)
+
+### Is the source code included? Can I write my own components?
+
+Yes. The full C# source is included, in the `EVP` namespace. Your components read and write the public members of the EVP components, and can subscribe to events such as [`VehicleController.onImpact`](../components/vehicle-controller.md#onimpact). Scripts in your own assembly definitions add `EVP` to their references.
+
+→ [Scripting overview](../scripting/index.md)
+
+### Is EVP suitable for multiplayer?
+
+Yes. Vehicles are standard rigidbodies driven by four inputs, so any networking system can synchronize them. EVP includes no networking code. Client-side prediction with rollback isn't possible: the internal state of the `WheelCollider` can't be read or restored.
+
+→ [Networked multiplayer](../scripting/recipes/networking.md)
+
+### Which platforms does it run on?
+
+Every platform Unity supports, including WebGL.
+
+### Can I simulate soft bodies or realistic suspension geometry?
+
+No. EVP doesn't simulate soft bodies. Suspension is the `WheelCollider`'s, and EVP adjusts the force application points for gameplay. For realistic suspension, see Vehicle Physics Pro.
+
+→ [EVP and VPP](../about/evp-and-vpp.md)
+
+### Can I make motorcycles?
+
+Not directly, and no example is included. Put the motorcycle model on a vehicle with three or four wheels and animate the model from script.
+
+### How many wheels can a vehicle have?
+
+From 1 to 20. It's a PhysX limit on the WheelColliders of a rigidbody.
+
+### Will there be an ECS / DOTS version?
+
+There are no plans for one.
+
+## Input and control
+
+### How do I add touch controls for mobile?
+
+Either bind Input System on-screen controls to the gamepad paths of the default bindings, or write the `VehicleController` inputs from your UI code.
+
+→ [Touch controls](../guides/input/touch-controls.md)
+
+### How do I use a gamepad or change the bindings?
+
+The gamepad is bound by default: left stick steers, the triggers are throttle and brake, Button South is the handbrake. To change the bindings, edit a copy of `EVP6/Settings/EVP Input Actions` and assign its actions to the action fields of the components.
+
+→ [Edit the bindings](../guides/input/bindings.md#edit-the-bindings)
+
+### How do I control a vehicle from a script or an AI?
+
+Write the inputs of `VehicleController` from your script: `steerInput`, `throttleInput` (negative drives in reverse), `brakeInput` and `handbrakeInput`. Disable or remove `VehicleInput` on that vehicle, so it doesn't overwrite them.
+
+→ [Drive a vehicle from code](../scripting/drive-from-code.md), [AI drivers and path following](../scripting/recipes/ai-drivers.md)
+
+### How do I stop fully before reversing?
+
+Enable **Latch Stop** under **Auto Reverse** in `VehicleInput`: after braking to a stop, the brake must be released and pressed again to drive in reverse.
+
+→ [Stop fully before reversing](../guides/input/player-input.md#stop-fully-before-reversing)
+
+### Why does the vehicle stay braked after stopping?
+
+**Brake Hold** in `VehicleInput` is enabled by default: the brake stays applied when it's released at low speed or the vehicle stops, until the throttle releases it. Disable **Brake Hold** to release the brake with the pedal.
+
+→ [Brake Hold](../guides/input/player-input.md#brake-hold)
+
+### How do I switch between several player vehicles?
+
+Add the vehicles to a `VehicleManager`. It switches the player vehicle, and moves the input, the camera and the telemetry to it.
+
+→ [Switch between vehicles](../get-started/multiple-vehicles.md#switch-between-vehicles)
+
+## Handling
+
+### How do I get a higher top speed or faster acceleration?
+
+Raise **Max Speed Forward** (m/s) for the top speed, and **Max Drive Force** (N) and **Force Curve Shape** for the acceleration. **Aerodynamic Drag** limits the effective top speed: if raising **Max Speed Forward** makes no difference, lower the drag.
+
+→ [Speed and acceleration](../guides/handling/speed-acceleration.md)
+
+### What are the best settings for an arcade car?
+
+There are no best settings. Start from the shipped vehicle closest to the feel you want, and adjust it. Higher **Tire friction**, **Anti-roll** and **Force Curve Shape** give quicker turns and less sliding.
+
+→ [Arcade setups](../guides/handling/tuning-basics.md#arcade-setups), [Reference setups](../guides/handling/reference-setups.md)
+
+### How do I make a car drift?
+
+Start from the `Sport Coupe Drift` prefab, used in the scene `The City - Simple Scene - Drift`.
+
+→ [Drift](../guides/handling/drift.md)
+
+### How do I match a real car?
+
+EVP can resemble the feel of a real car, not simulate it accurately: its parameters control the behavior directly and have no real-world counterpart. Start from the shipped vehicle most similar to it, and tune from there.
+
+→ [Matching a real car](../guides/handling/tuning-basics.md#matching-a-real-car)
+
+### How do I do a static burnout?
+
+With an input script: on throttle and brake at a standstill, it marks the front wheels as handbrake wheels and sends the brake input to the handbrake.
+
+→ [Static burnout](../scripting/recipes/static-burnout.md)
+
+## Camera
+
+### Can I use EVP with VR?
+
+EVP has no VR camera. The **Onboard View** of `VehicleCameraSetup` sets the onboard camera position of each vehicle, which a VR rig can follow. This isn't tested.
+
+→ [Onboard view](../guides/camera/vehicle-views.md#onboard-view)
+
+## Effects, audio and damage
+
+### How do I match the engine sound to my vehicle?
+
+In `VehicleAudio`, set the pitch and rpm ranges, then **Gears**, **Gear Down Rpm** and **Gear Up Rpm**, then **Wheels To Engine Ratio**, so the top gear is reached before the top speed.
+
+→ [Match the engine sound to a vehicle](../guides/effects/audio.md#match-the-engine-sound-to-a-vehicle)
+
+### What are Meshes, Colliders and Nodes in VehicleDamage?
+
+- **Meshes:** the visual meshes deformed on impacts, such as the body. Not the wheels.
+- **Colliders:** the mesh colliders deformed on impacts, so later contacts use the dented shape.
+- **Nodes:** transforms moved and rotated by nearby impacts. Add the WheelCollider transforms to degrade the handling, or the steering wheel.
+
+The damage values ([`meshDamage`](../components/vehicle-damage.md#meshdamage), [`colliderDamage`](../components/vehicle-damage.md#colliderdamage), [`nodeDamage`](../components/vehicle-damage.md#nodedamage)) are levels, not percentages.
+
+→ [Meshes, Colliders and Nodes](../guides/effects/damage.md#meshes-colliders-and-nodes)
+
+### How do I add vehicle health or disable a wrecked vehicle?
+
+Subscribe to [`VehicleController.onImpact`](../components/vehicle-controller.md#onimpact) or read the damage levels of `VehicleDamage`, and disable `VehicleInput` when your health value runs out.
+
+→ [Impacts, damage and vehicle health](../scripting/impacts-damage.md)
+
+### How do I make wheels that don't spin?
+
+Set **Wheel Update Rate** to **Disabled** in `VehicleController`. The wheel meshes are then never moved: no spin, suspension or steering. Tire marks and smoke don't appear either.
+
+→ [Visual wheels](../components/vehicle-controller.md#visual-wheels)
+
+### How do I add brake lights?
+
+With `VehicleVisualEffects`: it swaps the material of the brake lights while braking.
+
+→ [Brake lights](../guides/effects/lights-steering-nitro.md#brake-lights)
+
+## Performance
+
+### How does EVP perform on mobile, and with many vehicles?
+
+The vehicle physics is lightweight. Tire marks and smoke cost the most: configure them for your platform. For distant vehicles, disable the add-ons (damage, audio, effects).
+
+→ [Tire marks and smoke performance](../guides/effects/tire-marks-smoke.md#performance), [Many vehicles and performance](../scripting/recipes/performance.md)
