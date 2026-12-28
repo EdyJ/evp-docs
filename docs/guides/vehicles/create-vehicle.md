@@ -13,7 +13,7 @@ graph TD
   Wheels --> W["One object per wheel,<br/>pivot at the wheel center"]
 ```
 
-<iframe src="https://www.youtube-nocookie.com/embed/8stasJIfx6I" title="Edy's Vehicle Physics for Unity - Asset store quick start tutorial" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe class="evp-video" src="https://www.youtube-nocookie.com/embed/8stasJIfx6I" title="Edy's Vehicle Physics for Unity - Asset store quick start tutorial" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 ## Model requirements
 

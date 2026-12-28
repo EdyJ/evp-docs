@@ -25,6 +25,7 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 - The other sources (readme, changelog, AI Skills, community findings, the old docs) are inputs, not authority.
 - Inspector labels are written as the Inspector shows them, in bold: **Max Speed Forward**. Code names go in backticks: `maxSpeedForward`.
 - Do not invent APIs. A member is documented only if it exists in the source.
+- Document the members user scripts are meant to use. Public types and members that are internal machinery are left out: the camera mode classes, `CameraContext`, `CameraLookAround`, the internal fields of `WheelData`. Unsupported extension points, such as custom camera modes, are not mentioned, not even to say they're unsupported.
 
 ## Page briefs
 
@@ -47,6 +48,9 @@ Goal, then numbered steps, then results and links.
 ### Component reference
 
 1. What the component does and where it goes (vehicle root, scene object, camera).
+
+    Fields outside any `[Header]` group or foldout follow the intro and the Inspector image placeholder, as a definition list with no heading. A `[Space]` gap is not a group.
+
 2. One `##` block per Inspector group, as the inspector draws it (`[Header]` groups, foldouts of the custom inspector), in the same order. Parameters are a definition list: the Inspector label in bold and its field names in backticks, then the unit, range and effect, each only where it applies. Default values are not stated:
 
     ```markdown
@@ -59,7 +63,17 @@ Goal, then numbered steps, then results and links.
 
     Continuation lines of a definition are indented 4 spaces.
 
-3. Links to the guides that use the component.
+    Fields of a nested class are written as their path: **Idle Rpm** (`engine.idleRpm`).
+
+    Default input actions and other default asset references are not stated either. The page states the Info message and the **Assign default actions** button: which fields it fills, from which actions of `Settings/EVP Input Actions.inputactions`. It links to the controls table on `get-started/demo-scenes.md` for the bindings:
+
+    ```markdown
+    While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Camera` map in `Settings/EVP Input Actions.inputactions`.
+
+    The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#camera).
+    ```
+
+3. `## Guides`, just before `## API`: links to the guides that use the component.
 4. `## API`: the public members the Inspector doesn't show (properties, methods, events, nested types and enums), as a definition list. The term is the member name in backticks with an explicit id, the lowercase name; the definition starts with the type or signature:
 
     ```markdown
@@ -71,8 +85,17 @@ Goal, then numbered steps, then results and links.
     ```
 
     - Enums and delegates are terms. The values of an enum are a bulleted list in its definition.
-    - A nested class or struct gets a `###` heading after the definition list, with its members as a definition list below. Their ids are prefixed with the type name: `{ #wheeldata-grounded }`.
+    - A class whose fields form an Inspector group (`VehicleAudio.Engine`, `VehicleCameraSetup.Settings`, `VehicleController.Wheel`, `VehicleInput.AxisRates`) gets a `###` heading after the definition list, with one sentence that links to the group, names the field it is the type of, and lists the class's fields. Its fields are not repeated as API members:
+
+        ```markdown
+        ### `Engine` { #engine-type }
+
+        Serializable class of [Engine](#engine), the type of `engine`: `audioSource`, `idleRpm`, `idlePitch`…
+        ```
+
+    - Any other nested class or struct, one the Inspector doesn't draw as a group (`WheelData`), gets a `###` heading after the definition list, with its members as a definition list below. Their ids are prefixed with the type name: `{ #wheeldata-grounded }`.
     - A heading whose anchor would clash with a member id gets the id `<type>-type`: `` ### `WheelData` { #wheeldata-type } ``.
+    - A component with no public members beyond its Inspector fields gets a one-line `## API` section saying so, so the Scripting pages have a target: "`VehicleTireEffects` has no public members other than its Inspector fields."
 
 ### Component overview
 
@@ -95,7 +118,7 @@ Each entry is a heading, then symptom, cause and fix.
 Home and About pages: feature lists, external store, demo and social links.
 
 - Home uses grid cards (`<div class="grid cards" markdown>`) for its entry links.
-- `about/changelog.md` is a copy of the package changelog, `Assets/EVP6/Edy's Vehicle Physics - Changelog.md`. It is updated on each package release.
+- `about/changelog.md` is a verbatim copy of the package changelog, `Assets/EVP6/Edy's Vehicle Physics - Changelog.md`, below the page's H1 and its note on upgrading from EVP 5. It is updated on each package release.
 
 ## File and folder naming
 
@@ -108,6 +131,7 @@ Home and About pages: feature lists, external store, demo and social links.
 ### Links
 
 - Internal links are relative links to `.md` files, so the strict build validates them: `[Drift](../handling/drift.md)`, `[speed](../../components/vehicle-controller.md#speed)`.
+- Link to the section or API member that holds the detail. Link to the page only when the whole page is the target.
 - Link text names the target page or control, not "click here".
 - External links are plain Markdown links.
 
@@ -137,6 +161,34 @@ graph LR
   Input[VehicleInput] --> Controller[VehicleController]
 ```
 ````
+
+Colors go in the diagram's front-matter `themeVariables`, so the chart reads in both the light and dark schemes. Charts are checked in both schemes:
+
+````markdown
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      backgroundColor: "transparent"
+      titleColor: "#888888"
+---
+xychart
+  ...
+```
+````
+
+### Formulas
+
+Plain text in the prose or a code block, followed by bullet lists and worked examples. No math extension, MathJax or KaTeX.
+
+### Videos
+
+A `youtube-nocookie.com` iframe with the class `evp-video` (full width, 16:9), only for videos that show EVP 6:
+
+```html
+<iframe class="evp-video" src="https://www.youtube-nocookie.com/embed/8stasJIfx6I" title="..." allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+```
 
 ### Admonitions
 

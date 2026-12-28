@@ -63,3 +63,9 @@
 .evp-demo__fullscreen[hidden] {
   display: none;
 }
+
+.md-typeset .evp-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}

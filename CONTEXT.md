@@ -23,7 +23,7 @@ Authoring standards: `CODING_STANDARDS.md`.
 | Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
 | Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
-| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), and fits three cards per row on Shipped games (`evp-games`); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), fits three cards per row on Shipped games (`evp-games`), and sizes video iframes full width at 16:9 (`evp-video`); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
 | Palette | Light and dark schemes, following the system preference, with a header toggle |
 | Analytics | None |
 
@@ -86,7 +86,7 @@ Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**,
 - Briefs are HTML comments: they don't render, aren't indexed by search, but remain in the published HTML source.
 - Image placeholders are `!!! example "Image: …"` admonitions; searching for `"Image:` lists them all.
 - Complete C# samples and their scenes live in the EVP development repository, under `Assets/EVP6 Docs Samples/`. Pages show them verbatim.
-- `about/changelog.md` is a copy of the package changelog (`Assets/EVP6/Edy's Vehicle Physics - Changelog.md` in the EVP development repository). It is updated on each package release.
+- `about/changelog.md` is a verbatim copy of the package changelog (`Assets/EVP6/Edy's Vehicle Physics - Changelog.md` in the EVP development repository). It is updated on each package release.
 - Zensical does not run MkDocs plugins and silently ignores the configuration of unsupported ones. Check the Zensical compatibility list before adding a plugin.
 
 ## Redirects
