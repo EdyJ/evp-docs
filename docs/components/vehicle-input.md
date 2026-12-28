@@ -12,8 +12,6 @@ Reads the player's input from Input System actions and writes it to the [Vehicle
 
     `docs/img/components/vehicle-input-inspector.png`
 
-## Options
-
 **Target** (`target`)
 :   The `VehicleController` to drive. Empty: the one in this GameObject, taken when the component is enabled. Changing it at runtime resets the [Auto Reverse](#auto-reverse) and [Brake Hold](#brake-hold) states.
 
@@ -129,20 +127,8 @@ The default bindings are listed in [Demo scenes and controls](../get-started/dem
 
 ### `AxisRates`
 
-Serializable class with the smoothing rates of an input from -1 to 1. Type of `steer`.
-
-`moveRate` { #axisrates-moverate }
-:   `float`. Units per second. Rate away from center.
-
-`centerRate` { #axisrates-centerrate }
-:   `float`. Units per second. Rate toward center.
+Serializable class of the steering rates in [Rates](#rates), the type of `steer`: `moveRate`, `centerRate`.
 
 ### `SliderRates`
 
-Serializable class with the smoothing rates of an input from 0 to 1. Type of `throttle`, `brake` and `handbrake`.
-
-`pressRate` { #sliderrates-pressrate }
-:   `float`. Units per second. Rate while the input increases.
-
-`releaseRate` { #sliderrates-releaserate }
-:   `float`. Units per second. Rate while the input decreases.
+Serializable class of the throttle, brake and handbrake rates in [Rates](#rates), the type of `throttle`, `brake` and `handbrake`: `pressRate`, `releaseRate`.
