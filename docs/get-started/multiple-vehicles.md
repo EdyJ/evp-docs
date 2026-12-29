@@ -1,6 +1,6 @@
 # Several vehicles
 
-Every vehicle prefab has its own enabled `VehicleInput`, so several vehicles in a scene respond to the same controls at once. A `VehicleManager` lets the player drive one at a time:
+Every player vehicle prefab has its own enabled `VehicleInput`, so several vehicles in a scene respond to the same controls at once. A `VehicleManager` lets the player drive one at a time:
 
 - It enables the input of the selected vehicle and keeps the others braked.
 - It moves the camera to the selected vehicle.
@@ -18,11 +18,11 @@ graph LR
   Telemetry --> Selected
 ```
 
-**The City - Multiple vehicles** in `EVP6/Scenes` is set up this way.
+`The City - Multiple vehicles` in `Assets/EVP6/Scenes` is set up this way.
 
 ## Switch between vehicles
 
-1. Add the vehicles and the Camera Controller, as in [Add a vehicle to a scene](add-vehicle.md).
+1. Add the vehicles and the `Camera Controller`, as in [Add a vehicle to a scene](add-vehicle.md).
 2. Create a GameObject with **GameObject > Create Empty**, name it `Vehicle Manager`, and add a `VehicleManager` component.
 3. In **Vehicles**, add the vehicles the player drives, in the order they are selected.
 4. Set **Default Vehicle** to the index selected at start, or `-1` to start with none.

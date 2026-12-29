@@ -1,14 +1,14 @@
 # Demo scenes and controls
 
-Open a scene in `EVP6/Scenes` and enter Play mode.
+Open a scene in `Assets/EVP6/Scenes` and enter Play mode.
 
 ## Scenes
 
 | Scene | Contents |
 |---|---|
-| **The City - Simple Scene** | The minimal working setup: the `L200-Red` pickup, the city, the camera rig and the ground materials. |
-| **The City - Simple Scene - Drift** | The same setup with the `Sport Coupe Drift`. |
-| **The City - Multiple vehicles** | Six vehicles with very different specifications and handling, and a pickup that drives itself at random. <kbd>Tab</kbd> or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> switch between them. |
+| `The City - Simple Scene` | The minimal working setup: the `L200-Red` pickup, the city, the `Camera Controller`, the ground materials and the telemetry. |
+| `The City - Simple Scene - Drift` | The same setup with the `Sport Coupe Drift`. |
+| `The City - Multiple vehicles` | Six vehicles with very different specifications and handling, and a pickup that drives itself at random. <kbd>Tab</kbd> or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> switch between them. |
 
 Any of these vehicles is a starting point to configure yours.
 
@@ -32,7 +32,7 @@ Any of these vehicles is a starting point to configure yours.
 
 ## Controls
 
-Default bindings of `EVP6/Settings/EVP Input Actions`. To change them, see [Bindings, gamepads and steering wheels](../guides/input/bindings.md).
+Default bindings of `Assets/EVP6/Settings/EVP Input Actions.inputactions`. To change them, see [Bindings, gamepads and steering wheels](../guides/input/bindings.md).
 
 ### Vehicle
 

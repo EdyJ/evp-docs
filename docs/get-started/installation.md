@@ -15,7 +15,7 @@
 
 1. Open your project in Unity 6000.0 or later, with the Input System installed and enabled.
 2. Import Edy's Vehicle Physics from the Unity Package Manager or the [Asset Store](https://assetstore.unity.com/packages/tools/physics/edy-s-vehicle-physics-403).
-3. The readme opens in the Inspector. If it doesn't, select **Edy's Vehicle Physics - Readme** in the `EVP6` folder. Check its **Project Settings** section to make sure the project settings are optimal.
+3. The readme opens in the Inspector. If it doesn't, select `Edy's Vehicle Physics - Readme` in `Assets/EVP6`. Check its **Project Settings** section to make sure the project settings are optimal.
 
 !!! example "Image: Readme Project Settings"
 

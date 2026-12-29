@@ -4,7 +4,7 @@ Put a drivable vehicle with a follow camera in any scene. The vehicle prefabs ar
 
 ## Choose a vehicle
 
-The prefabs are in `EVP6/Prefabs/Vehicles`:
+The prefabs are in `Assets/EVP6/Prefabs/Vehicles`:
 
 | Prefab | Character | Mass |
 |---|---|---|
@@ -22,12 +22,12 @@ The full values of each prefab are in [Reference setups](../guides/handling/refe
 
 The ground needs colliders: vehicles fall through geometry without them.
 
-1. Open your scene. For a test scene, create one with **File > New Scene** and drag `EVP6/Prefabs/Demo World/The City` into it.
+1. Open your scene. For a test scene, create one with **File > New Scene** and drag `Assets/EVP6/Prefabs/Demo World/The City` into it.
 2. Drag a vehicle prefab into the scene, about 0.5 m above the ground.
-3. Drag `EVP6/Prefabs/Camera Controller` into the scene.
-4. Disable the previous camera of the scene, such as `Main Camera`. The Camera Controller has its own Camera and Audio Listener.
+3. Drag `Assets/EVP6/Prefabs/Camera Controller` into the scene.
+4. Disable the previous camera of the scene, such as `Main Camera`. The `Camera Controller` has its own Camera and Audio Listener.
 5. Select `Camera Controller` and drag the vehicle into the **Target** field of `VehicleCameraController`.
-6. Drag `EVP6/Prefabs/Ground Materials` into the scene. See [Ground materials](#ground-materials).
+6. Drag `Assets/EVP6/Prefabs/Ground Materials` into the scene. See [Ground materials](#ground-materials).
 7. Enter Play mode.
 
 The vehicle settles on its suspension, responds to the [controls](demo-scenes.md#controls), and the camera follows it.
@@ -46,7 +46,7 @@ The vehicle settles on its suspension, responds to the [controls](demo-scenes.md
 
 !!! tip "Start from the simple scene"
 
-    **The City - Simple Scene** in `EVP6/Scenes` is this same setup, with the `L200-Red`. Open it and save a copy in your own folder with **File > Save As**: a package update overwrites the files in `EVP6`.
+    `The City - Simple Scene` in `Assets/EVP6/Scenes` is this same setup with the `L200-Red`, plus a telemetry overlay. Open it and save a copy in your own folder with **File > Save As**: a package update overwrites the files in `Assets/EVP6`.
 
 Keep the vehicle linked to its prefab: your changes are stored as overrides, and package updates to the prefab still reach it.
 

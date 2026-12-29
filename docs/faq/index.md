@@ -12,7 +12,7 @@ Unity 6000.0 or later, in the Built-In, Universal and HD render pipelines. The A
 
 1. Upgrade the project to Unity 6000.0 or later.
 2. Install and enable the Input System package.
-3. Delete the `EVP5` folder.
+3. Delete the `EVP5` folder. If you keep files of your own in `EVP5`, move them out first.
 4. Import EVP 6.
 5. Ask your coding agent to upgrade the project from EVP 5 with the skill `evp-upgrade-from-evp5`.
 
@@ -28,7 +28,7 @@ Yes, while your scripts use `UnityEngine.Input`: **Input System Package (New)** 
 
 On the [Unity Asset Store](https://assetstore.unity.com/packages/tools/physics/edy-s-vehicle-physics-403).
 
-## What EVP is
+## About EVP
 
 ### Does EVP simulate the engine, gearbox, clutch or differential?
 
@@ -39,6 +39,8 @@ No. `VehicleController` applies a drive force that decreases with speed up to **
 ### Does EVP use the WheelCollider friction curves?
 
 No. EVP sets the WheelCollider friction stiffness to zero and computes the tire forces itself, from **Tire friction**, the drive and brake slip parameters and the grip of the ground material. There is no tire formula such as Pacejka.
+
+→ [WheelCollider settings](../components/vehicle-controller.md#wheelcollider-settings)
 
 ### How is EVP different from Vehicle Physics Pro?
 
@@ -78,7 +80,7 @@ From 1 to 20. It's a PhysX limit on the WheelColliders of a rigidbody.
 
 ### Will there be an ECS / DOTS version?
 
-There are no plans for one.
+There are no plans for an Entity Component System (ECS) / Data-Oriented Technology Stack (DOTS) version.
 
 ## Input and control
 
@@ -90,7 +92,7 @@ Either bind Input System on-screen controls to the gamepad paths of the default 
 
 ### How do I use a gamepad or change the bindings?
 
-The gamepad is bound by default: left stick steers, the triggers are throttle and brake, Button South is the handbrake. To change the bindings, edit a copy of `EVP6/Settings/EVP Input Actions` and assign its actions to the action fields of the components.
+The gamepad is bound by default: left stick steers, the triggers are throttle and brake, Button South is the handbrake. To change the bindings, edit a copy of `Assets/EVP6/Settings/EVP Input Actions.inputactions` and assign its actions to the action fields of the components.
 
 → [Edit the bindings](../guides/input/bindings.md#edit-the-bindings)
 
@@ -128,7 +130,7 @@ Raise **Max Speed Forward** (m/s) for the top speed, and **Max Drive Force** (N)
 
 ### What are the best settings for an arcade car?
 
-There are no best settings. Start from the shipped vehicle closest to the feel you want, and adjust it. Higher **Tire friction**, **Anti-roll** and **Force Curve Shape** give quicker turns and less sliding.
+There are no best settings. Start from the shipped vehicle closest to the feel you want, and adjust it. Higher **Tire friction** gives more grip and less sliding, higher **Anti-roll** keeps the body flat in corners, and a higher **Force Curve Shape** keeps the drive force up to high speed.
 
 → [Arcade setups](../guides/handling/tuning-basics.md#arcade-setups), [Reference setups](../guides/handling/reference-setups.md)
 
@@ -154,9 +156,9 @@ With an input script: on throttle and brake at a standstill, it marks the front 
 
 ### Can I use EVP with VR?
 
-EVP has no VR camera. The **Onboard View** of `VehicleCameraSetup` sets the onboard camera position of each vehicle, which a VR rig can follow. This isn't tested.
+Yes. For virtual reality (VR), keep the `Camera` in a child GameObject of the camera controller, as in the `Camera Controller` prefab: head tracking then moves the camera inside the rig without fighting the controller.
 
-→ [Onboard view](../guides/camera/vehicle-views.md#onboard-view)
+→ [VehicleCameraController](../components/vehicle-camera-controller.md)
 
 ## Effects, audio and damage
 
@@ -186,7 +188,7 @@ Subscribe to [`VehicleController.onImpact`](../components/vehicle-controller.md#
 
 Set **Wheel Update Rate** to **Disabled** in `VehicleController`. The wheel meshes are then never moved: no spin, suspension or steering. Tire marks and smoke don't appear either.
 
-→ [Visual wheels](../components/vehicle-controller.md#visual-wheels)
+→ [Visual Wheels](../components/vehicle-controller.md#visual-wheels)
 
 ### How do I add brake lights?
 
@@ -198,6 +200,6 @@ With `VehicleVisualEffects`: it swaps the material of the brake lights while bra
 
 ### How does EVP perform on mobile, and with many vehicles?
 
-The vehicle physics is lightweight. Tire marks and smoke cost the most: configure them for your platform. For distant vehicles, disable the add-ons (damage, audio, effects).
+The vehicle physics is lightweight. Tire marks and smoke cost the most: configure them for your platform. For distant vehicles, disable the add-ons (audio, tire effects, visual effects).
 
-→ [Tire marks and smoke performance](../guides/effects/tire-marks-smoke.md#performance), [Many vehicles and performance](../scripting/recipes/performance.md)
+→ [Tire marks and smoke performance](../guides/effects/tire-marks-smoke.md#performance), [Add-ons of distant vehicles](../scripting/recipes/performance.md#add-ons-of-distant-vehicles)

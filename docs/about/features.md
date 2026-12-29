@@ -64,6 +64,6 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 
 ## Editor and tools
 
-- [In-Editor readme](../get-started/installation.md) that reports the project settings that differ from the recommended ones, with a **Fix** button for each.
+- [In-Editor readme](../get-started/installation.md#install-evp) that reports the project settings that differ from the recommended ones, with a **Fix** button for each.
 - [AI Skills](../get-started/ai-skills.md) for your coding agent: project setup, adding and creating vehicles, handling, scripting, cameras, effects and surfaces.
 - [Telemetry overlay](../components/vehicle-telemetry.md): tire slip and forces, or ground materials, for each wheel.

@@ -36,6 +36,8 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 ### The demo scenes look washed out or too dark
 
+**Symptom:** the colors and the lighting of the demo scenes look faded, or much darker than expected.
+
 **Cause:** the color space differs from the one the demo scenes are authored in.
 
 **Fix:** press **Fix** on the Color Space issue in the **Project Settings** section of the EVP readme.
@@ -64,6 +66,18 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 ### The car behaves erratically after impacts
 
+**Symptom:** the car drives normally until an impact, then pulls to a side or handles differently.
+
+**Cause:** the `WheelCollider` transforms are in **Nodes** of `VehicleDamage`, and the impact moved and rotated them. The handling changes with the wheel positions and angles.
+
+**Fix:** repair the vehicle (<kbd>R</kbd>) to restore the wheels. For less effect per impact, lower **Node Damage Radius** and **Node Rotation Rate**. For damage with no effect on the handling, remove the `WheelCollider` transforms from **Nodes**.
+
+→ [Amount of damage](../guides/effects/damage.md#amount-of-damage)
+
+### Impacts don't deform the vehicle
+
+**Symptom:** the vehicle has `VehicleDamage`, but impacts don't dent the body or its colliders.
+
 **Cause:** the models in **Meshes** or **Colliders** of `VehicleDamage` don't have **Read/Write** enabled.
 
 **Fix:** enable **Read/Write** in the import settings of those models.
@@ -71,6 +85,8 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 → [Read/Write](../guides/effects/damage.md#readwrite)
 
 ### Impacts cause a noticeable lag
+
+**Symptom:** the game stalls for a moment on each impact of a vehicle with `VehicleDamage`.
 
 **Cause:** deforming the colliders is expensive: the mesh colliders are recomputed on each impact.
 
@@ -80,6 +96,8 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 ### Scaled vehicles don't work
 
+**Symptom:** a vehicle scaled in the scene or the prefab behaves unpredictably, while the same vehicle at scale 1 drives well.
+
 **Cause:** scales other than 1 on the Rigidbody, the WheelColliders or their parent GameObjects aren't supported.
 
 **Fix:** scale only the mesh GameObjects, so the Rigidbody and the WheelColliders keep a final scale of 1. Then adjust the WheelColliders to the new wheel positions and sizes.
@@ -88,11 +106,15 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 ### The handbrake doesn't lock the wheels
 
+**Symptom:** with the handbrake applied, the wheels keep turning and the vehicle barely slows down.
+
 **Cause:** **Handbrake Mode** is Slip, so the wheels keep turning at speed. A high **Brake Balance** also leaves little force at the rear, and only the wheels marked **Handbrake** in **Wheels** brake with the handbrake.
 
 **Fix:** set **Handbrake Mode** to Ratio and **Max Handbrake Ratio** to 1. Lower **Brake Balance**, and check the **Handbrake** flags in **Wheels**.
 
 ### The car is hard to turn at high speed
+
+**Symptom:** at high speed the car runs wide in corners, and more steering doesn't tighten the turn.
 
 **Cause:** understeer at speed: the front wheels lose grip before the rear ones.
 
@@ -103,6 +125,8 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 ## Effects
 
 ### Tire marks don't show, or hide under road meshes
+
+**Symptom:** the wheels skid but leave no tire marks, or the marks show only in places.
 
 **Cause:** one of these:
 
