@@ -1,6 +1,6 @@
 # Speed and acceleration
 
-Set the top speed and how hard the vehicle accelerates, in the `VehicleController` parameters of the **Motor** group and **Max Speed Forward**.
+Set the top speed and how hard the vehicle accelerates, in the `VehicleController` parameters of the [Motor](../../components/vehicle-controller.md#motor) and [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup) groups.
 
 ## How the drive force works
 
@@ -40,19 +40,20 @@ Example, `L200-Red` from rest: 4 drive wheels × 1000 N ÷ 1000 kg = 4 m/s². Ea
 The vehicle stops accelerating where the drive force equals the resistance, below **Max Speed Forward**:
 
 ```text
-drive force = Aerodynamic Drag × speed² + ground drag
+drive force = Aerodynamic Drag × speed² + ground drag + rolling resistance
 ```
 
 - **Max Speed Forward**: m/s. km/h ÷ 3.6, mph ÷ 2.237.
 - **Aerodynamic Drag**: N per (m/s)².
-- Ground drag: the **Drag** of the ground material, or **Default Ground Drag** on surfaces without one. It grows with the wheel load and the square of the speed: see [Ground materials](../effects/ground-materials.md#surface-entries).
+- Ground drag: the **Drag** of the ground material, or **Default Ground Drag** on surfaces without one. It grows with **Tire friction**, the ground grip, the wheel load and the square of the speed: see [Ground materials](../effects/ground-materials.md#surface-entries).
+- Rolling resistance: the wheels without **Drive** keep braking at full throttle, with **Rolling resistance** × their **Max Brake Force** after **Brake Balance** ([Brakes](../../components/vehicle-controller.md#brakes), [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance)). Each front wheel of the `Sport Coupe` brakes with 0.05 × 6000 = 300 N. With all wheels driven, there is none.
 
 To set the top speed:
 
 1. Set **Max Speed Forward** somewhat above the target speed.
 2. Adjust **Aerodynamic Drag** to settle the real top speed.
 
-Example, `L200-Red` on a flat road without ground drag: 4 drive wheels × 1000 N, **Force Curve Shape** 0.8, **Max Speed Forward** 40 m/s, **Aerodynamic Drag** 2.
+Example, `L200-Red` on a flat road without ground drag, all four wheels driven: 4 × 1000 N, **Force Curve Shape** 0.8, **Max Speed Forward** 40 m/s, **Aerodynamic Drag** 2.
 
 ```mermaid
 ---
@@ -81,7 +82,7 @@ xychart
   line "Aerodynamic drag" [0, 2, 8, 18, 32, 50, 72, 98, 128, 162, 200, 242, 288, 338, 392, 450, 512, 578, 648, 722, 800, 882, 968, 1058, 1152, 1250, 1352, 1458, 1568, 1682, 1800, 1922, 2048, 2178, 2312, 2450, 2592, 2738, 2888, 3042, 3200]
 ```
 
-The forces meet at about 30 m/s (108 km/h), the top speed. Raising **Max Speed Forward** alone barely changes the top speed of a vehicle with high drag.
+The forces meet at about 30 m/s (108 km/h), the top speed. High drag keeps the top speed below √(drive force at rest ÷ **Aerodynamic Drag**), whatever **Max Speed Forward** is: 44.7 m/s here. With **Max Speed Forward** 60 m/s this vehicle reaches about 37 m/s, and with 80 m/s, 40 m/s.
 
 ## Wheelspin
 

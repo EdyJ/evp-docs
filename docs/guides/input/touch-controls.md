@@ -11,7 +11,7 @@ Add on-screen controls to drive a vehicle on touch screens. The Input System on-
 ## Requirements
 
 - The Unity UI package (`com.unity.ugui`).
-- The vehicle has a `VehicleInput` with the default actions, or actions with the same gamepad bindings ([Bindings, gamepads and steering wheels](bindings.md)).
+- The vehicle has a `VehicleInput` with the default actions, or actions with the same gamepad bindings ([Demo scenes and controls](../../get-started/demo-scenes.md#controls)).
 
 ## Add the controls
 
@@ -34,7 +34,7 @@ Add on-screen controls to drive a vehicle on touch screens. The Input System on-
 6. Optional: more buttons with the paths of other actions, such as `<Gamepad>/start` for Reset.
 7. Enter Play mode and drive with the mouse, or with touches in the Device Simulator (**Window > General > Device Simulator**).
 
-Steer reads only the horizontal axis of the stick. Brake also drives in reverse when stopped, as with the keyboard ([Player input options](player-input.md)).
+Steer reads only the horizontal axis of the stick. Brake also drives in reverse when stopped, as with the keyboard ([Auto Reverse](player-input.md#auto-reverse)).
 
 The mouse presses one control at a time. Steering while holding Throttle needs touches on a device.
 

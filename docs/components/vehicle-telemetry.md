@@ -11,6 +11,20 @@ The text box, at the top left of the Game view, shows:
 - The damage levels and the repairing state, when the vehicle has [VehicleDamage](vehicle-damage.md#meshdamage).
 - The [`debugText`](vehicle-controller.md#debugtext) of the vehicle, when it's not empty.
 
+The wheel lines start with the wheel name and label their columns:
+
+| Label | Data |
+|---|---|
+| `×` after the name | The wheel sleeps |
+| `I` | Input of the wheel |
+| `Br` | The wheel is braking |
+| `C` | Suspension compression: 0 extended, 1 compressed |
+| `F` | Load: N in `TireSlipAndForce`; relative to an even share of the weight in `GroundMaterial` |
+| `Sx`, `Sy` | Sideways and forward tire slip, m/s |
+| `Fx`, `Fy` | Sideways and forward tire force, N |
+| `Slip` | Combined tire slip, m/s |
+| `Grip`, `Drag` | Grip and drag of the ground material, followed by its physics material, or "no mat" for the entry without one |
+
 !!! example "Image: VehicleTelemetry Inspector"
 
     The VehicleTelemetry Inspector with the font and the input actions assigned.
@@ -45,7 +59,7 @@ Each field is an `InputActionReference`. The actions are enabled when the compon
 **Next Mode Action** (`nextModeAction`)
 :   Button. Switches to the next **Data Mode**. On a frame where it fires, **Toggle Action** is ignored.
 
-While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with `Tools/Toggle Telemetry` and `Tools/Next Telemetry Mode` of `Settings/EVP Input Actions.inputactions`.
+While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with `Tools/Toggle Telemetry` and `Tools/Next Telemetry Mode` of `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
 
 The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#tools).
 

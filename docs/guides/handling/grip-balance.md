@@ -4,43 +4,28 @@ Set how much the vehicle grips and which end slides first.
 
 ## Grip
 
-**Tire friction** (0 – 3) is the friction coefficient of the tires. The force a tire can transmit is **Tire friction** × wheel load × ground grip, shared between accelerating, braking and turning. The shipped vehicles use 1, and 1.4 for the sports cars.
+**Tire friction**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), sets the force a tire can transmit: **Tire friction** × wheel load × ground grip, shared between accelerating, braking and turning. The shipped vehicles use 1, and 1.4 for `Sport Coupe` and `Sport Coupe II`.
 
-**Aerodynamic Downforce** (0 – 2) pushes the vehicle down with a force of **Aerodynamic Downforce** × speed² (N, speed in m/s) while it moves forward. The extra load gives more grip at speed, and compresses the suspension.
+**Aerodynamic Downforce**, in the same group, pushes the vehicle down with a force of **Aerodynamic Downforce** × speed × forward speed (N, m/s), while at least one wheel touches the ground. The extra load gives more grip at speed, and compresses the suspension. In reverse it lifts the vehicle.
 
 The ground grip comes from the ground material: see [Ground materials](../effects/ground-materials.md#surface-entries).
 
 ## Balance
 
-The **Vehicle Balance** group distributes the parameters between the front and rear axles. The line below each parameter shows the result.
+The [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance) group distributes the parameters between the front and rear axles. The line below each parameter shows the result.
 
-**Tire Friction**
-:   0.3 – 0.7. Front and rear share of **Tire friction**. Above 0.5 the front grips more (more oversteer); below 0.5 the rear grips more (more understeer). 0.6 gives the front 120% and the rear 80%.
+- More oversteer: raise **Tire Friction** or **Handling Bias** above 0.5. **Handling Bias** doesn't change the grip.
+- More understeer: lower them below 0.5.
+- More front grip at speed: move **Aerodynamics** toward the front.
+- Drive and brake force at each end: **Drive Balance** and **Brake Balance**.
 
-**Handling Bias**
-:   0 – 1. Adds oversteer above 0.5 and understeer below 0.5, without changing the grip. The line below shows the amount: 0.55 is Oversteer +10%.
-
-**Aerodynamics**
-:   0 – 1. Where drag and downforce apply, from the rear axle (0) to the front axle (1). Toward the front, the front gets more of the downforce grip at speed.
-
-**Drive Balance**
-:   0 – 1. Drive force of the wheels marked **Drive**: 0 rear only, 0.5 full force at both ends, 1 front only.
-
-**Brake Balance**
-:   0 – 1. Brake force of the wheels marked **Brake**, with the same scale.
-
-The tire load, and so the grip of each axle, also depends on the center of mass **Position**. Tune it together with the springs: see [Suspension and weight transfer](suspension.md).
+The tire load, and so the grip of each axle, also depends on the center of mass **Position**, in [Center of Mass](../../components/vehicle-controller.md#center-of-mass). Tune it together with the springs: see [Suspension and weight transfer](suspension.md).
 
 ## Steering
 
-**Max Steer Angle**
-:   0 – 89°. Maximum angle of the wheels marked **Steer**.
+**Max Steer Angle**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), sets the angle of the wheels marked **Steer**. The shipped vehicles use 35, the `Sport Coupe Drift` 45 and the `Bus` 50.
 
-**Steering Limit**
-:   Reduces the maximum steering angle as speed grows. Higher ratios limit more. The limit never goes below the angle at which the vehicle is sliding, so you can still counter-steer.
-
-**Steering Assist**
-:   Steers the wheels toward the direction of travel when the vehicle slides, by the given ratio. Helps to hold and recover slides.
+**Steering Limit** and **Steering Assist** are driving aids: see [Driving Aids](../../components/vehicle-controller.md#driving-aids).
 
 ## Symptoms and fixes
 

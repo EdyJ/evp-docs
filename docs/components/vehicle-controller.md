@@ -103,7 +103,7 @@ The context menu **Convert Center of Mass from Transform to Parametric** turns a
 :   0 – 2. Downforce coefficient: a force of `aeroDownforce` × speed² × the cosine of the angle between the vehicle's forward direction and its velocity, along the vehicle's down direction, applied while a wheel touches the ground. Adds grip at speed and compresses the suspension. In reverse it lifts the vehicle.
 
 **Rolling resistance** (`rollingResistance`)
-:   0 – 1. Ratio of **Max Brake Force** applied when no pedal is pressed. The vehicle coasts to a stop faster with higher values.
+:   0 – 1. Ratio of **Max Brake Force** applied to each wheel without throttle input: all wheels when coasting, and also the wheels without **Drive** under throttle. The vehicle coasts to a stop faster with higher values.
 
 Both aerodynamic forces are applied at the position set by **Aerodynamics** in [Vehicle Balance](#vehicle-balance), at the height of the center of mass.
 

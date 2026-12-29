@@ -1,6 +1,6 @@
 # Player input options
 
-`VehicleInput` on the vehicle root reads the `Vehicle` actions, smooths each input and writes the inputs of the `VehicleController`. Its options decide how the pedals turn into throttle, brake and reverse.
+`VehicleInput` on the vehicle root reads the `Vehicle` actions, smooths each input and writes the inputs of the `VehicleController`. Its options decide how the pedals turn into throttle, brake and reverse. The options are the fields at the top of [VehicleInput](../../components/vehicle-input.md) and its [Auto Reverse](../../components/vehicle-input.md#auto-reverse) foldout.
 
 !!! example "Image: VehicleInput Inspector"
 
@@ -12,7 +12,7 @@
 
 ## Auto Reverse
 
-With **Auto Reverse** enabled (default), the vehicle keeps a driving direction:
+The package vehicles have **Auto Reverse** enabled. The vehicle keeps a driving direction:
 
 - Forward: **Throttle** drives, **Brake** brakes.
 - Reverse: **Brake** drives in reverse, **Throttle** brakes.
@@ -20,14 +20,7 @@ With **Auto Reverse** enabled (default), the vehicle keeps a driving direction:
 - While the pedals and the handbrake are released and the vehicle rolls faster than 1 m/s, the direction follows the motion.
 - Holding the **Reverse** action makes **Throttle** act as **Brake**.
 
-**Delay**
-:   0 – 1 s. Time the vehicle stays stopped before the pedals change the direction. Default 0.2.
-
-**Direct Throttle**
-:   **Throttle** while driving in reverse drives forward at once, instead of braking to a stop first.
-
-**Latch Stop**
-:   Braking to a stop keeps the vehicle stopped. **Brake** must be released and pressed again to drive in reverse. Works below 3 m/s; a partial release is enough.
+For **Throttle** to drive forward at once while reversing, without braking to a stop first, enable **Direct Throttle**.
 
 With **Auto Reverse** disabled, **Brake** only brakes, and **Throttle** drives in reverse while the **Reverse** action is held (<kbd>Ctrl</kbd>, gamepad Button East).
 
@@ -35,14 +28,14 @@ With **Auto Reverse** disabled, **Brake** only brakes, and **Throttle** drives i
 
 Choose one:
 
-1. Enable **Latch Stop** under **Auto Reverse**: brake to a stop, release **Brake**, press it again to reverse.
-2. Or disable **Auto Reverse**: reverse needs the **Reverse** action held with **Throttle**.
+- Enable **Latch Stop** under **Auto Reverse**: brake to a stop, release **Brake**, press it again to reverse.
+- Or disable **Auto Reverse**: reverse needs the **Reverse** action held with **Throttle**.
 
 Raising **Delay** also lengthens the stop before **Brake** reverses, up to 1 s.
 
 ## Brake Hold
 
-**Brake Hold** is enabled by default. Below 3 m/s, the highest brake applied is kept when **Brake** is released or the vehicle stops, so it doesn't roll on slopes. Pressing a pedal to drive away releases it.
+The package vehicles have **Brake Hold** enabled. Below 3 m/s, the highest brake applied is kept when **Brake** is released or the vehicle stops, so it doesn't roll on slopes. Pressing a pedal to drive away releases it.
 
 To let the vehicle roll as soon as **Brake** is released:
 
@@ -51,23 +44,13 @@ To let the vehicle roll as soon as **Brake** is released:
 
 ## Handbrake Overrides Throttle
 
-**Handbrake Overrides Throttle** cuts the throttle in proportion to the handbrake input. Disabled by default.
+**Handbrake Overrides Throttle** cuts the throttle in proportion to the handbrake input. The package vehicles have it disabled.
 
 ## Smoothing rates
 
-Each input moves toward the action value at its own rate, in input units per second. A rate of 2 takes 0.5 s to go from 0 to 1. The rates apply to keyboard and gamepad alike, and change the steering of the vehicle, not only its steering wheel.
+Each input moves toward the action value at its own rate: see [rates](../../components/vehicle-input.md#rates). The rates apply to keyboard and gamepad alike, and change the steering of the vehicle, not only its steering wheel.
 
-**Steer Move Rate**
-:   Steering away from center. Default 2.
-
-**Steer Center Rate**
-:   Steering back to center. Default 3.5. When the steering crosses to the other side, the sum of both rates applies.
-
-**Throttle Press Rate**, **Brake Press Rate**, **Handbrake Press Rate**
-:   Pedal increasing. Default 3.
-
-**Throttle Release Rate**, **Brake Release Rate**, **Handbrake Release Rate**
-:   Pedal decreasing. Default 1000: released at once.
+The package vehicles use **Steer Move Rate** 2, **Steer Center Rate** 3.5, press rates of 3, and release rates of 1000, which release the pedals at once.
 
 - Steering returns to center too fast: lower **Steer Center Rate**.
 - Keyboard steering is twitchy: lower **Steer Move Rate**. **Steering Limit** in the [VehicleController](../../components/vehicle-controller.md#driving-aids) also limits the steering angle with speed.
@@ -86,7 +69,7 @@ While any action field is empty, the Inspector shows an Info message below the a
 
 Every component with action fields shows it: `VehicleInput`, `VehicleCameraController`, `VehicleManager`, `VehicleTelemetry`, `RigidbodyPause` and `RigidbodyImpulse`.
 
-To change which keys or buttons drive the actions, see [Bindings, gamepads and steering wheels](bindings.md).
+To change which keys or buttons drive the actions, see [Edit the bindings](bindings.md#edit-the-bindings).
 
 ## See also
 

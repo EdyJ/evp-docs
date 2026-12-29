@@ -12,14 +12,9 @@ The handling of a vehicle comes from the `VehicleController` parameters, the **M
 
 ## Telemetry
 
-Add a `VehicleTelemetry` component to the vehicle, or to a scene object with the vehicle in **Target**. The demo scenes include one. <kbd>Y</kbd> shows or hides it; <kbd>Shift</kbd>+<kbd>Y</kbd> switches the mode.
+Add a `VehicleTelemetry` component to the vehicle, or to a scene object with the vehicle in **Target**. The demo scenes include one. <kbd>Y</kbd> shows or hides it; <kbd>Shift</kbd>+<kbd>Y</kbd> switches the mode between tire slip and force, and ground material.
 
-The first line shows the speed in m/s, km/h and mph, and the angle between the velocity and the vehicle's heading. Then one line per wheel: the wheel name (`×` after it while the wheel sleeps), its rpm, the input `I` (`Br` when braking) and the suspension compression `C` (0 extended, 1 compressed). Then, depending on the mode:
-
-| Mode | Columns |
-|---|---|
-| Tire slip and force | `F`: load, N. `Sx`, `Sy`: sideways and forward slip, m/s. `Fx`, `Fy`: sideways and forward tire force, N |
-| Ground material | `F`: load relative to an even share of the weight. `Slip`: combined slip, m/s. `Grip`, `Drag` and physics material of the ground |
+The readout shows the speed, then one line per wheel with its rpm, input, suspension compression, load, and the slip and forces or the ground material. Its columns are listed at the top of [VehicleTelemetry](../../components/vehicle-telemetry.md).
 
 !!! example "Image: Telemetry overlay"
 
@@ -27,7 +22,7 @@ The first line shows the speed in m/s, km/h and mph, and the angle between the v
 
     `docs/img/guides/telemetry-modes.png`
 
-See [VehicleTelemetry](../../components/vehicle-telemetry.md) for its settings and force gizmos.
+The [VehicleTelemetry](../../components/vehicle-telemetry.md) settings also draw the wheel forces as gizmos.
 
 ## Which parameters affect each aspect
 
@@ -45,6 +40,8 @@ Most parameters affect several aspects. The main ones:
 | Body roll and rollover | **Anti-roll**, center of mass **Height**, springs |
 | Pitch on braking and launch | Center of mass **Height**, dampers, springs |
 | Coasting to a stop | **Rolling resistance**, ground drag, **Aerodynamic Drag** (small effect) |
+
+The `VehicleController` groups that hold them: [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), [Motor](../../components/vehicle-controller.md#motor), [Brakes](../../components/vehicle-controller.md#brakes), [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance), [Driving Aids](../../components/vehicle-controller.md#driving-aids) and [Center of Mass](../../components/vehicle-controller.md#center-of-mass). Springs and dampers are in the [WheelCollider settings](../../components/vehicle-controller.md#wheelcollider-settings).
 
 Ground drag is the **Drag** of the ground material, or **Default Ground Drag** of `VehicleController` on surfaces without one: see [Ground materials](../effects/ground-materials.md#surface-entries).
 
@@ -85,7 +82,7 @@ Suspension and center of mass height
 :   Stiffer suspension, shorter **Suspension Distance** and a lower center of mass for sports cars. Softer suspension, longer travel and a higher center of mass for family cars and pickups.
 
 Drive force and curve
-:   More **Max Drive Force** and a higher **Force Curve Shape** for quick sports cars. Less force and lower curve shapes for regular street cars.
+:   More **Max Drive Force** for quick sports cars, less for regular street cars. A low **Force Curve Shape** for a realistic feel, a high one for arcade: the Sport Coupe vehicles use 0.3 to 0.42, the L200 vehicles 0.6 to 0.8.
 
 Top speed
 :   **Max Speed Forward** and **Aerodynamic Drag** together set the top speed on a flat road.

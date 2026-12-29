@@ -22,7 +22,7 @@ Copying the whole component with **Copy Component** and **Paste Component Values
 
 ## VehicleController
 
-In the order of the Inspector.
+In the order of the Inspector, through the groups [Center of Mass](../../components/vehicle-controller.md#center-of-mass), [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), [Motor](../../components/vehicle-controller.md#motor), [Brakes](../../components/vehicle-controller.md#brakes), [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance) and [Driving Aids](../../components/vehicle-controller.md#driving-aids).
 
 | Parameter | Sport Coupe | Sport Coupe II | Sport Coupe Drift | L200-Blue | L200-Red | L200-Green-AI | Bus |
 |---|---|---|---|---|---|---|---|
@@ -61,7 +61,7 @@ In the order of the Inspector.
 
 ## Wheels and suspension
 
-Every `WheelCollider` has **Mass** 20 and **Force App Point Distance** 0. Every wheel has **Brake** on, the front wheels **Steer**, and the rear wheels **Handbrake**.
+Every `WheelCollider` has **Mass** 20 and **Force App Point Distance** 0. Every wheel has **Brake** on, the front wheels **Steer**, and the rear wheels **Handbrake**: see [Wheels](../../components/vehicle-controller.md#wheels) and [WheelCollider settings](../../components/vehicle-controller.md#wheelcollider-settings).
 
 | Vehicle | Drive wheels | Radius (m) | Suspension Distance (m) | Front Spring / Damper | Rear Spring / Damper |
 |---|---|---|---|---|---|

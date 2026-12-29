@@ -32,35 +32,17 @@ The vehicles look for the manager when they are enabled. A manager added at runt
 
 ## Surface entries
 
-Each element of **Ground Materials** has these fields:
-
-**Physic Material**
-:   The `PhysicsMaterial` that identifies the surface. None: the colliders without a physics material.
-
-**Grip**
-:   Multiplier of the tire friction on this surface. Default 1.
-
-**Drag**
-:   Resistance that slows the vehicle on this surface, growing with speed. Default 0.1.
-
-**Marks Renderer**
-:   The `TireMarksRenderer` that draws the tire marks on this surface. None: no marks.
-
-**Particle Emitter**
-:   The `TireParticleEmitter` for smoke or dust on this surface. None: no particles.
-
-**Surface Type**
-:   Hard: tire skid sound, hard impact and scrape sounds. Soft: off-road rumble, soft impact and drag sounds.
+The fields of each element are in [Ground Materials](../../components/ground-material-manager.md#ground-materials). An entry with no **Physic Material** applies to the colliders without a physics material. **Surface Type** selects the sounds: Hard for tire skids and hard impacts and scrapes, Soft for off-road rumble and soft impacts and drags.
 
 The entries of the `Ground Materials` prefab:
 
 | Physic Material | Grip | Drag | Marks Renderer | Particle Emitter | Surface Type |
 |---|---|---|---|---|---|
-| None (asphalt) | 1 | 0.1 | Skidmarks Renderer | Smoke Emitter | Hard |
-| `OffroadTrack` | 0.6 | 0.4 | Offroad Trails Renderer | | Soft |
-| `Sand` | 0.7 | 1 | Sand Marks Renderer | Dust Emitter | Soft |
-| `Grass` | 0.7 | 0.95 | Offroad Trails Renderer | | Soft |
-| `CarBody` | 0.9 | 0.05 | | Smoke Emitter | Hard |
+| None (asphalt) | 1 | 0.1 | `Skidmarks Renderer` | `Smoke Emitter` | Hard |
+| `OffroadTrack` | 0.6 | 0.4 | `Offroad Trails Renderer` | | Soft |
+| `Sand` | 0.7 | 1 | `Sand Marks Renderer` | `Dust Emitter` | Soft |
+| `Grass` | 0.7 | 0.95 | `Offroad Trails Renderer` | | Soft |
+| `CarBody` | 0.9 | 0.05 | | `Smoke Emitter` | Hard |
 
 `CarBody` is the physics material of the package vehicle bodies: contacts with another vehicle use its entry.
 
@@ -70,13 +52,13 @@ The entries of the `Ground Materials` prefab:
 2. Assign it to the colliders of that surface.
 3. In the `Ground Materials` instance of the scene, add an element to **Ground Materials** and assign the physics material to **Physic Material**.
 4. Set **Grip**, **Drag** and **Surface Type**.
-5. Assign a **Marks Renderer** and a **Particle Emitter** from the children of `Ground Materials`, or new ones ([Tire marks and smoke](tire-marks-smoke.md)).
+5. Assign a **Marks Renderer** and a **Particle Emitter** from the children of `Ground Materials`, or new ones ([Tire marks](tire-marks-smoke.md#tire-marks), [Smoke and dust](tire-marks-smoke.md#smoke-and-dust)).
 
 The friction values of the physics material act on the vehicle body when it scrapes the ground, not on the tires. Tire grip comes from **Grip**.
 
 ## Unmapped colliders
 
-A collider whose physics material has no entry, or any collider when the scene has no manager, uses **Default Ground Grip** (default 1) and **Default Ground Drag** (default 0) of the `VehicleController`, under **Advanced Settings**. These surfaces have no tire marks or particles, and sound as Hard.
+A collider whose physics material has no entry, or any collider when the scene has no manager, uses **Default Ground Grip** and **Default Ground Drag** of the `VehicleController`, in [Wheel Contact](../../components/vehicle-controller.md#wheel-contact) under **Advanced Settings**. These surfaces have no tire marks or particles, and sound as Hard.
 
 ## Terrains
 
@@ -87,7 +69,7 @@ A terrain is one surface: the physics material of its `TerrainCollider`. The pai
 1. Enter Play mode.
 2. Press <kbd>Y</kbd> to show the telemetry, then <kbd>Shift</kbd> + <kbd>Y</kbd> to switch it to ground materials.
 
-Each wheel line shows the grip, the drag and the name of the physics material, or "no mat" for the entry without one. Unmapped colliders show neither. The telemetry is drawn by `VehicleTelemetry`, in the `Camera Controller` prefab and the package vehicles.
+Each wheel line shows the grip, the drag and the name of the physics material, or "no mat" for the entry without one. Unmapped colliders show neither. The telemetry is drawn by `VehicleTelemetry`, on the `Telemetry` object of the demo scenes, and on `:Vehicle Manager` in `The City - Multiple vehicles`: see [Telemetry](../handling/tuning-basics.md#telemetry).
 
 ## See also
 

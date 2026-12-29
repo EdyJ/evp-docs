@@ -30,7 +30,7 @@ graph TD
 
 ## Body, mass and colliders
 
-1. Add a **Rigidbody** to the root. Set **Mass** in kg (1000 – 1200 kg in the shipped cars, 13500 kg in the bus), **Interpolate** to **Interpolate**, and leave the damping at 0.
+1. Add a **Rigidbody** to the root. Set **Mass** in kg (1000 – 1200 kg in the shipped cars, 13500 kg in the `Bus`), **Interpolate** to **Interpolate**, and leave the damping at 0.
 2. Add the body colliders: a convex `MeshCollider` on a simplified body mesh, or a few `BoxCollider`s. Keep them above the bottom of the wheels, and don't put colliders on the wheel meshes.
 3. Assign the physics material `CarBody` (`Assets/EVP6/Physics Materials`) to the body colliders.
 4. Add `VehicleController` to the root. It sets the center of mass of the rigidbody: see [Center of mass](#center-of-mass).
@@ -40,37 +40,20 @@ graph TD
 1. Create an empty child of the root, `WheelColliders`, and one child of it per wheel with a **Wheel Collider** component. Keep them out of the wheel meshes' hierarchy: `VehicleController` moves the wheel meshes.
 2. Orient each one like the vehicle (Y up, Z forward), with the wheel center at the middle of the suspension travel.
 3. Set on each one:
-    - **Radius**: m, the wheel radius.
-    - **Suspension Distance**: m, the suspension travel. 0.2 – 0.35 m in the shipped vehicles.
-    - **Spring** and **Damper** under **Suspension Spring**: see [Suspension and weight transfer](../handling/suspension.md).
+    - **Radius**: the wheel radius.
+    - **Suspension Distance**: 0.2 – 0.35 m in the shipped vehicles.
+    - **Spring** and **Damper** under **Suspension Spring**: see [Suspension and weight transfer](../handling/suspension.md#wheelcollider-suspension).
     - **Mass** 20 and **Force App Point Distance** 0, as in the shipped vehicles.
 
-Leave the friction curves and **Target Position** as they are: `VehicleController` overrides them and computes the tire forces itself.
+Leave the friction curves and **Target Position** as they are: `VehicleController` overrides them and computes the tire forces itself. See [WheelCollider settings](../../components/vehicle-controller.md#wheelcollider-settings).
 
 ## Wheels list
 
-Add one element per wheel to the **Wheels** list of `VehicleController`:
+Add one element per wheel to the [Wheels](../../components/vehicle-controller.md#wheels) list of `VehicleController`:
 
-**Wheel Collider**
-:   The `WheelCollider` of the wheel. Required.
-
-**Wheel Transform**
-:   The visual wheel. `VehicleController` moves it with the suspension, steers it and spins it.
-
-**Caliper Transform**
-:   A visual part that follows the wheel and steers without spinning: brake caliper, mudguard. The wheel is its sibling or its child, never its parent.
-
-**Steer**
-:   The wheel steers. Wheels behind the middle of the vehicle steer in the opposite direction.
-
-**Drive**
-:   The wheel receives drive force.
-
-**Brake**
-:   The wheel brakes with the brake input. On by default.
-
-**Handbrake**
-:   The wheel brakes with the handbrake input.
+1. Drag the `WheelCollider` onto **Wheel Collider**, and the visual wheel onto **Wheel Transform**.
+2. Optional: drag a part that follows the wheel and steers without spinning, such as a brake caliper or a mudguard, onto **Caliper Transform**. The wheel is its sibling or its child, never its parent.
+3. Set **Steer**, **Drive**, **Brake** and **Handbrake** for the layout of the vehicle. The shipped vehicles have **Brake** on every wheel.
 
 | Layout | Steer | Drive | Handbrake |
 |---|---|---|---|
@@ -85,9 +68,9 @@ The order of the list is free: front and rear wheels are told apart by their pos
 With **Wheel Collider** and **Wheel Transform** assigned in every element, and **Suspension Distance** set:
 
 1. Open the context menu of the `VehicleController` component: right-click its header in the Inspector.
-2. Choose **Adjust WheelColliders to their meshes**.
+2. Choose **Adjust WheelColliders to their meshes**: see [Context menus](../../components/vehicle-controller.md#context-menus).
 
-For each wheel, the `WheelCollider` takes the rotation of the wheel transform and its position raised by half the **Suspension Distance**, and **Radius** is set from the vertical size of the wheel meshes. The wheel transform must be aligned with the vehicle. The Console warns "The Wheel mesh might not be a correct wheel" when the meshes are not round along their Y and Z axes: set **Radius** by hand then.
+The wheel transform must be aligned with the vehicle. When the Console warns "The Wheel mesh might not be a correct wheel", set **Radius** by hand.
 
 !!! example "Image: WheelCollider matched to the tire"
 
@@ -105,12 +88,12 @@ Every frame, `VehicleController` replaces the rotation of each **Wheel Transform
 
 ## Center of mass
 
-The **Center of Mass** group of `VehicleController` sets it:
+The [Center of Mass](../../components/vehicle-controller.md#center-of-mass) group of `VehicleController` sets it. The shipped vehicles use **Mode** Parametric:
 
-- **Mode** Parametric (default):
-    - **Position**: 0.1 – 0.9. Longitudinal position between the rear (0) and the front (1) axle. 0.39 – 0.7 in the shipped vehicles.
-    - **Height**: m. Height relative to the average center of the `WheelCollider`s. -0.12 – 0.54 in the shipped vehicles. Lower it when the vehicle rolls over.
-- **Mode** Transform: **Transform** is a child placed at the center of mass. The context menu **Convert Center of Mass from Transform to Parametric** turns it into **Position** and **Height**.
+- **Position**: 0.39 – 0.7.
+- **Height**: −0.12 – 0.54 m. Lower it when the vehicle rolls over.
+
+To place the center of mass at a child Transform instead, use **Mode** Transform. The context menu **Convert Center of Mass from Transform to Parametric** turns it into **Position** and **Height**.
 
 With Gizmos enabled, the Scene view draws the parametric center of mass as a white cross, over a green line joining the front and rear axles.
 

@@ -11,14 +11,14 @@ graph LR
 
 1. Build the truck and the trailer as two vehicles, each with its `Rigidbody` and `VehicleController`: see [Create a vehicle from a 3D model](create-vehicle.md).
 2. Configure the trailer's `VehicleController`:
-    - Clear **Steer** and **Drive** in every element of **Wheels**. Keep **Brake**.
-    - Turn off **Traction Control**, **Brake Assist**, **Steering Limit** and **Steering Assist**.
+    - Clear **Steer** and **Drive** in every element of [Wheels](../../components/vehicle-controller.md#wheels). Keep **Brake**.
+    - Turn off **Traction Control**, **Brake Assist**, **Steering Limit** and **Steering Assist**, in [Driving Aids](../../components/vehicle-controller.md#driving-aids).
 3. Don't add `VehicleInput` or `VehicleAudio` to the trailer.
 4. Place the trailer behind the truck with its fifth-wheel point on the truck's. Leave a gap between the colliders of both vehicles at the articulation, wide enough for regular turns: the colliders shouldn't touch while driving normally.
 
 !!! note "Single-axle trailers"
 
-    When all the wheels share one axle, `VehicleController` treats them as front wheels, and a Parametric center of mass sits on the axle. Set **Mode** to Transform and place the center of mass ahead of the axle, toward the fifth wheel.
+    When all the wheels share one axle, `VehicleController` treats them as front wheels, and a Parametric center of mass sits on the axle. Set **Mode** to Transform in [Center of Mass](../../components/vehicle-controller.md#center-of-mass) and place the center of mass ahead of the axle, toward the fifth wheel.
 
 ## Add the joint
 
@@ -91,7 +91,7 @@ Enter Play mode and drive the truck. The trailer follows it through turns and br
 Two `Bus` prefabs from `Assets/EVP6/Prefabs/Vehicles` make an articulated bus. On the rear one:
 
 - Disable the **Wheel Collider** components of the two front wheels. `VehicleController` hides the visual wheels of disabled `WheelCollider`s.
-- **Position** of the center of mass: 0.2, so most of the trailer's weight rests on its own wheels.
+- **Position** in [Center of Mass](../../components/vehicle-controller.md#center-of-mass): 0.2, so most of the trailer's weight rests on its own wheels.
 - Disable its `VehicleInput` and `VehicleAudio`, apply the settings above, and add `TrailerBrakes`.
 - Joint **Anchor**: (0, 1, 6.95), 1.1 m ahead of the body. Place the trailer 13.8 m behind the truck, so the anchor lies 1.1 m behind the truck's body.
 

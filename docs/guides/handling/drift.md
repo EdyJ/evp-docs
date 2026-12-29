@@ -22,7 +22,7 @@ The `Sport Coupe Drift` prefab drifts out of the box: drive it in the demo scene
 | **Anti-roll** | 0.1 | 0.5 | Less body roll |
 | **Handbrake Mode** | Ratio, 1 | Slip, 2 m/s | The handbrake slides the rear without locking it |
 
-For the full values, see [Reference setups](reference-setups.md).
+For the full values, see [Reference setups](reference-setups.md#vehiclecontroller). The parameters are in the [Center of Mass](../../components/vehicle-controller.md#center-of-mass), [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), [Motor](../../components/vehicle-controller.md#motor), [Brakes](../../components/vehicle-controller.md#brakes), [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance) and [Driving Aids](../../components/vehicle-controller.md#driving-aids) groups of `VehicleController`.
 
 ## Tune the drift
 

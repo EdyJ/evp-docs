@@ -4,7 +4,7 @@
 
 ## Brake lights
 
-`VehicleVisualEffects` swaps one material slot of a renderer between an off and an on material. The model needs the brake lights in their own material slot.
+`VehicleVisualEffects` swaps one material slot of a renderer between an off and an on material. The model needs the brake lights in their own material slot. The fields are in [Brake lights](../../components/vehicle-visual-effects.md#brake-lights).
 
 1. Add **VehicleVisualEffects** to the vehicle root.
 2. Drag the renderer that has the brake lights onto **Brakes Renderer**.
@@ -18,31 +18,25 @@
 
     `docs/img/guides/brake-lights.png`
 
-The lights are on while the brake input is above 0.05. **Brake Hold** keeps the brake applied at a stop, so the lights stay on ([Player input options](../input/player-input.md)).
+The lights are on while the brake input is above 0.05. **Brake Hold** keeps the brake applied at a stop, so the lights stay on ([Player input options](../input/player-input.md#brake-hold)).
 
 ## Steering wheel
 
-1. Drag the steering wheel transform onto **Steering Wheel** of `VehicleVisualEffects`.
-2. Set **Degrees Of Rotation**, the lock-to-lock rotation. Default 420. The Sport Coupe uses 540.
+1. Drag the steering wheel transform onto **Steering Wheel** of `VehicleVisualEffects`, in [Steering wheel](../../components/vehicle-visual-effects.md#steering-wheel).
+2. Set **Degrees Of Rotation** to the lock-to-lock rotation. The Sport Coupe vehicles use 540, the `Bus` 900.
 
-The steering wheel turns around its local Z axis, following the steering angle of the wheels: half of **Degrees Of Rotation** to each side at full lock. Its pivot must be at its center, with Z along the steering column.
+The steering wheel turns around its local Z axis, following the steering angle of the wheels. Its pivot must be at its center, with Z along the steering column.
 
 ## Nitro
 
 1. Add **VehicleNitro** to the vehicle root.
-2. Set **Mode**, **Value** and **Max Velocity**.
+2. Set **Mode**, **Value** and **Max Velocity**: see [VehicleNitro](../../components/vehicle-nitro.md).
 3. Enter Play mode and press <kbd>N</kbd> (gamepad Button West).
 
-**Mode**
-:   Acceleration: pushes forward while the button is held. Impulse: one speed kick per press.
+- Boost while the button is held: **Mode** Acceleration.
+- One speed kick per press: **Mode** Impulse.
 
-**Value**
-:   m/s² in Acceleration, the forward acceleration. m/s in Impulse, the speed added per press. Default 10.
-
-**Max Velocity**
-:   m/s. No boost above this speed. Default 50.
-
-The Nitro action of `VehicleInput` drives it ([Bindings, gamepads and steering wheels](../input/bindings.md)). The push acts along the vehicle's forward direction, also in the air. No package vehicle has `VehicleNitro`.
+The Nitro action of `VehicleInput` drives it ([Demo scenes and controls](../../get-started/demo-scenes.md#controls)). The push acts along the vehicle's forward direction, also in the air. No package vehicle has `VehicleNitro`.
 
 ## See also
 

@@ -45,7 +45,7 @@ Goal, then numbered steps, then results and links.
 
 - Menu paths and Inspector labels exact and bold: **GameObject > Create Empty**.
 - Keys as `<kbd>F1</kbd>`.
-- Each parameter links to its group on the component page. The guide gives the steps, the tuning advice and the values of the shipped prefabs; it doesn't repeat the parameter's definition or state default values.
+- A section links once to the group, on the component page, of the parameters it names. A field outside any group links to the component page. The guide gives the steps, the tuning advice and the values of the shipped prefabs; it doesn't repeat the parameter's definition or state default values.
 
 ### Component reference
 

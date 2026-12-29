@@ -10,16 +10,11 @@
 
 ## Meshes, Colliders and Nodes
 
-`VehicleDamage` deforms three lists. Any of them may stay empty.
+`VehicleDamage` deforms three lists, the fields at the top of [VehicleDamage](../../components/vehicle-damage.md). Any of them may stay empty.
 
-**Meshes**
-:   The `MeshFilter`s of the body to dent: body, hood, doors. Leave out the wheels.
-
-**Colliders**
-:   The `MeshCollider`s of the body. The collision shape deforms too, so later contacts use the dented shape. Affects the handling slightly, and costs time on each impact.
-
-**Nodes**
-:   Transforms displaced and rotated by nearby impacts. With the `WheelCollider` transforms, damage changes the handling noticeably. Other parts can follow the impacts too: the Sport Coupe includes its steering wheel.
+- **Meshes**: the body parts to dent, such as body, hood and doors. Leave out the wheels.
+- **Colliders**: the body `MeshCollider`s, so later contacts use the dented shape. Each impact costs time to rebuild them.
+- **Nodes**: the `WheelCollider` transforms, so damage changes the handling, and other parts that follow the impacts. The Sport Coupe includes its steering wheel.
 
 !!! example "Image: VehicleDamage Inspector"
 
@@ -48,34 +43,11 @@ For damage with no effect on the handling, leave **Colliders** and **Nodes** emp
 
 ## Amount of damage
 
-**Min Velocity**
-:   m/s. Impacts below this speed do no damage. Default 1. The Sport Coupe uses 2.5.
+The amount of damage is set by the fields below the lists in [VehicleDamage](../../components/vehicle-damage.md).
 
-**Multiplier**
-:   Scales the deformation of each impact. Default 1.
-
-**Damage Radius**
-:   m. Vertices and nodes within this distance of the impact are displaced. Default 1.
-
-**Max Displacement**
-:   m. Largest displacement of a vertex or node from its original position. Default 0.5.
-
-**Max Vertex Fracture**
-:   m. Random displacement of each vertex and node. High values open holes in the mesh. Default 0.1.
-
-**Node Damage Radius**
-:   m. Nodes are rotated only by impacts within this distance. With the wheel colliders as nodes, this affects the handling the most. Default 0.5.
-
-**Max Node Rotation**
-:   Degrees. Largest total rotation of a node. Default 14.
-
-**Node Rotation Rate**
-:   Degrees. Largest rotation of a node per impact. Default 10.
-
-**Vertex Repair Rate**
-:   m/s. Speed at which vertices and nodes return to their positions during a repair. Default 0.1.
-
-If the vehicle becomes undrivable after a few hits, lower **Node Damage Radius** and **Max Node Rotation**, or remove the wheel colliders from **Nodes**.
+- Light knocks without dents: raise **Min Velocity**. The package vehicles use 2.25 to 2.5 m/s.
+- Holes in the mesh: lower **Max Vertex Fracture**.
+- Vehicle undrivable after a few hits: lower **Node Damage Radius** and **Node Rotation Rate**, or remove the wheel colliders from **Nodes**.
 
 The damage values `VehicleDamage` exposes to scripts are levels, not percentages. `meshDamage` and `nodeDamage` add up with each impact, with no upper limit. All of them return to 0 when the vehicle is repaired. To build vehicle health on top of them, see [Impacts, damage and vehicle health](../../scripting/impacts-damage.md#vehicle-health).
 

@@ -4,18 +4,13 @@ Set the ride height, stiffness and damping, and control how the body pitches and
 
 ## WheelCollider suspension
 
-Set per wheel:
+Set **Suspension Distance**, and **Spring** and **Damper** under **Suspension Spring**, in each `WheelCollider`: see [WheelCollider settings](../../components/vehicle-controller.md#wheelcollider-settings). The shipped vehicles use:
 
-**Suspension Distance**
-:   m. Total suspension travel. 0.2 – 0.35 m in the shipped vehicles.
+- **Suspension Distance**: 0.2 – 0.35 m.
+- **Spring**: 14000 N/m (the soft `L200-Blue`) to 35000 N/m in the vehicles of 1000 – 1200 kg; 160000 – 240000 N/m in the `Bus`.
+- **Damper**: about a tenth of the spring in the sports cars, except the soft rear of `Sport Coupe II` (1/18).
 
-**Spring**
-:   N/m, under **Suspension Spring**. Stiffness. 14000 (soft pickup) – 35000 N/m in the shipped vehicles of 1000 – 1200 kg; 160000 – 240000 N/m in the bus.
-
-**Damper**
-:   N·s/m, under **Suspension Spring**. Damps the oscillation. The shipped sports cars use about a tenth of the spring.
-
-`VehicleController` overrides **Target Position** and the friction curves, and raises **Spring** at runtime to at least the weight on the wheel divided by **Suspension Distance**.
+`VehicleController` overrides **Target Position** and the friction curves, and raises **Spring** at runtime to at least an even share of the vehicle's weight (mass × 9.81 ÷ number of wheels) divided by **Suspension Distance**.
 
 !!! example "Image: WheelCollider suspension"
 
@@ -34,8 +29,8 @@ At rest in Play mode, the telemetry compression `C` of each wheel sits around th
 
 ## Body roll and rollover
 
-- **Anti-roll** (0 – 1) reduces the body roll in corners and the tendency to roll over. At 1 the vehicle corners flat. It acts on the sideways tire forces only: it doesn't reduce the pitch under braking or acceleration.
-- Lower the center of mass **Height** in `VehicleController`. A higher center of mass rolls and pitches more.
+- Raise **Anti-roll**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), up to 1 for a vehicle that corners flat. It acts on the sideways tire forces only: it doesn't reduce the pitch under braking or acceleration.
+- Lower the center of mass **Height**, in [Center of Mass](../../components/vehicle-controller.md#center-of-mass). A higher center of mass rolls and pitches more.
 
 ## Weight transfer
 
@@ -54,4 +49,4 @@ Braking and accelerating move load between the axles, and the body pitches. The 
 
 ## Runtime changes
 
-Changes to the mass, the center of mass and the suspension take effect immediately in Play mode. With **Disallow Runtime Changes** on, under **Advanced Settings** of `VehicleController`, they take effect only after disabling and enabling the component.
+Changes to the mass, the center of mass and the suspension take effect immediately in Play mode. With **Disallow Runtime Changes** on, in [Optimization & Debug](../../components/vehicle-controller.md#optimization-and-debug) under **Advanced Settings**, they take effect only after disabling and enabling the component.

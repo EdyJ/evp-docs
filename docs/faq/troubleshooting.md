@@ -92,8 +92,6 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 **Fix:** set **Handbrake Mode** to Ratio and **Max Handbrake Ratio** to 1. Lower **Brake Balance**, and check the **Handbrake** flags in **Wheels**.
 
-→ [The handbrake doesn't lock the wheels](../guides/handling/brakes-aids.md#the-handbrake-doesnt-lock-the-wheels)
-
 ### The car is hard to turn at high speed
 
 **Cause:** understeer at speed: the front wheels lose grip before the rear ones.

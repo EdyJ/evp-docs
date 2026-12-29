@@ -1,60 +1,31 @@
 # Brakes and driving aids
 
-Set the braking power, how the wheels slide or lock when braking, and the driving aids, in the **Brakes** and **Driving Aids** parameters of `VehicleController`.
+Set the braking power, how the wheels slide or lock when braking, and the driving aids, in the [Brakes](../../components/vehicle-controller.md#brakes) and [Driving Aids](../../components/vehicle-controller.md#driving-aids) groups of `VehicleController`.
 
 ## Brake force
 
-**Max Brake Force**
-:   N. Brake force per wheel marked **Brake**, at full brake input.
-
-**Brake Balance**
-:   0 – 1. Front and rear share of **Max Brake Force**: 0 rear only, 0.5 full force at both ends, 1 front only. The line below shows the resulting force. The shipped vehicles use 0.5 – 0.9.
-
-**Rolling resistance**
-:   0 – 1. Share of the brake force applied when there is no throttle and no brake input. Sets how fast the vehicle coasts to a stop.
+- **Max Brake Force** applies to each wheel marked **Brake**. **Brake Balance**, in [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance), shares it between front and rear. The shipped vehicles use a **Brake Balance** of 0.5 to 0.9.
+- **Rolling resistance**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), brakes each wheel that gets no throttle or brake input: all wheels when coasting, and also the wheels without **Drive** under throttle. Raise it for the vehicle to coast to a stop sooner.
 
 Braking is limited by the grip: past it, more force only makes the wheels slide.
 
 ## Wheel slip when braking
 
-**Brake Mode** sets how far a braked wheel may slide over the ground:
+**Brake Mode** sets how far a braked wheel may slide over the ground.
 
-- **Slip**: up to **Max Brake Slip** (m/s), at any speed. The brakes react the same at any speed.
-- **Ratio**: up to **Max Brake Ratio** (0 – 1) of the current speed. 1 allows a full lock, as real brakes do.
-
-**Brake Force To Max Slip** (N) is the excess of brake force over the grip that takes the wheel to that limit.
+- Brakes that react the same at any speed: **Brake Mode** Slip, as the Sport Coupe vehicles with **Max Brake Slip** 2.
+- Brakes that lock the wheels fully, as real brakes do: **Brake Mode** Ratio with **Max Brake Ratio** 1, as the L200 vehicles.
+- Wheel lock that builds up more progressively: raise **Brake Force To Max Slip**.
 
 ## Handbrake
 
-The wheels marked **Handbrake** brake with the handbrake input, with their own mode: **Handbrake Mode**, with **Max Handbrake Slip** or **Max Handbrake Ratio**. The force is the same as the brakes: **Max Brake Force** balanced by **Brake Balance**. On a wheel marked both **Brake** and **Handbrake**, the larger of the two inputs selects the mode.
+The wheels marked **Handbrake** brake with the handbrake input, with the force of the brakes and their own mode: **Handbrake Mode**, with **Max Handbrake Slip** or **Max Handbrake Ratio**.
 
-### The handbrake doesn't lock the wheels
-
-**Symptom:** the handbrake slows the vehicle slowly, or the rear wheels keep rolling.
-
-**Cause:** one or more of:
-
-- **Handbrake Mode** is Slip: the wheels slide at most **Max Handbrake Slip** over the ground, so they keep turning at speed.
-- A high **Brake Balance** leaves little force at the rear: 0.9 gives the rear wheels 20% of **Max Brake Force**.
-- The wheels you expect to lock aren't marked **Handbrake**.
-
-**Fix:** set **Handbrake Mode** to Ratio and **Max Handbrake Ratio** to 1, as in `Sport Coupe`. Lower **Brake Balance**, or raise **Max Brake Force**. Check the **Handbrake** flags in **Wheels**.
+If the handbrake doesn't lock the wheels, set **Handbrake Mode** to Ratio and **Max Handbrake Ratio** to 1, as in `Sport Coupe`: see [Troubleshooting](../../faq/troubleshooting.md#the-handbrake-doesnt-lock-the-wheels).
 
 ## Driving aids
 
-Each aid has a ratio from 0 to 1, from no effect to full effect.
-
-**Traction Control**
-:   Limits the slip of the drive wheels under throttle. Ratio 1 allows almost none.
-
-**Brake Assist**
-:   Limits the slip of the braked wheels, like an anti-lock system. Ratio 1 allows almost none. Applies to the brake input, not to the handbrake.
-
-**Steering Limit**
-:   Reduces the maximum steering angle as speed grows. Higher ratios limit more. The limit never goes below the angle at which the vehicle is sliding, so you can still counter-steer.
-
-**Steering Assist**
-:   Steers the wheels toward the direction of travel when the vehicle slides. Helps to hold and recover slides. On by default.
+Each aid has a toggle and a ratio, from no effect to full effect. The `Sport Coupe` has all four on.
 
 ## Common setups
 
