@@ -47,7 +47,7 @@ EVP has no engine or gearbox. The engine sound follows an rpm simulated from the
 :   Volume at **Max Rpm**.
 
 **Throttle Rpm Boost** (`engine.throttleRpmBoost`)
-:   rpm. Added to the rpm of the pitch at full throttle.
+:   rpm. Added to the rpm of the pitch in proportion to the throttle input. Reverse input subtracts it.
 
 **Throttle Volume Boost** (`engine.throttleVolumeBoost`)
 :   Added to the volume at full throttle or reverse input.

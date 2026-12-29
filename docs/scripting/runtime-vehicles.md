@@ -105,7 +105,7 @@ public class VehicleBuilder : MonoBehaviour
 	}
 ```
 
-The vehicle stands on its wheels with no driver. Add a driver to it: a script that writes its inputs ([Drive a vehicle from code](drive-from-code.md)), or a `VehicleInput` with its input actions assigned from your script.
+The vehicle stands on its wheels with no driver. Add a driver to it: a script that writes its inputs ([Drive a vehicle from code](drive-from-code.md#write-the-inputs)), or a `VehicleInput` with its input actions assigned from your script.
 
 ## What the controller reads when enabled
 
@@ -116,7 +116,7 @@ The vehicle stands on its wheels with no driver. Add a driver to it: a script th
 - The colliders of the vehicle, which its raycasts ignore.
 - The [GroundMaterialManager](../components/ground-material-manager.md) of the scene.
 
-The **Steer**, **Drive**, **Brake** and **Handbrake** flags of the wheels and the other settings apply on the next physics step. With **Disallow Runtime Changes** on, the mass, the center of mass and the suspension also wait for the controller to be enabled again: see [Optimization and debug](../components/vehicle-controller.md#optimization-and-debug).
+The **Steer**, **Drive**, **Brake** and **Handbrake** flags of the wheels and the other settings apply on the next physics step. With **Disallow Runtime Changes** on, the mass, the center of mass and the suspension also wait for the controller to be enabled again: see [Optimization & Debug](../components/vehicle-controller.md#optimization-and-debug).
 
 To change what the controller reads when enabled:
 

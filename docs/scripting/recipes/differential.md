@@ -70,12 +70,12 @@ public class DifferentialPresets : MonoBehaviour
 	}
 ```
 
-The limited-slip preset holds the values of the Sport Coupe prefab. For another vehicle, copy its values into **Limited Slip**, and derive the other two presets from them.
+The limited-slip preset holds the values of the `Sport Coupe` prefab. For another vehicle, copy its values into **Limited Slip**, and derive the other two presets from them.
 
 ## Use it
 
 1. Add `DifferentialPresets` to the vehicle and adjust the presets.
-2. Set `differential` from your game, a menu or a key. The preset applies on the next frame.
+2. Set `differential` from your game, a menu or a key. The preset applies in the next `Update` of `DifferentialPresets`.
 
 `DifferentialPresets` writes the four parameters only when the preset changes. Together with [Simulate a manual gearbox](manual-gearbox.md), which writes **Max Drive Force** on every frame, the force of the gear applies.
 

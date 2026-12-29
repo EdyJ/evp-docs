@@ -3,7 +3,7 @@
 Defines the ground surfaces of the scene. Each entry maps a `PhysicsMaterial` to a grip, a drag, a surface type, and the tire marks and particles drawn on it. Goes on a scene GameObject, one per scene; the `Ground Materials` prefab in `Assets/EVP6/Prefabs` holds it, with the marks renderers and particle emitters of the shipped entries as children.
 
 - Each grounded wheel takes the `PhysicsMaterial` of the collider under it and uses the entry with that **Physic Material**. Colliders without a physics material use the entry with an empty **Physic Material**.
-- With no matching entry, or no manager, the wheel uses the **Default Ground Grip** and **Default Ground Drag** in the [Wheel contact](vehicle-controller.md#wheel-contact) settings of `VehicleController`, and draws no marks or particles.
+- With no matching entry, or no manager, the wheel uses the **Default Ground Grip** and **Default Ground Drag** in the [Wheel Contact](vehicle-controller.md#wheel-contact) settings of `VehicleController`, and draws no marks or particles.
 - The vehicle body's impacts and drags against a collider use the **Surface Type** of its entry.
 - Vehicles find the manager when they are enabled: it must be in the scene before them.
 

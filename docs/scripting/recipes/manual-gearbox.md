@@ -107,7 +107,7 @@ public class ManualGearbox : MonoBehaviour
 	}
 ```
 
-The gear values suit the Sport Coupe prefab. For another vehicle, start from its **Max Speed Forward** and **Max Drive Force** for the top gear and the first gear.
+The gear values suit the `Sport Coupe` prefab. For another vehicle, start from its **Max Speed Forward** and **Max Drive Force** for the top gear and the first gear.
 
 ## Set it up
 

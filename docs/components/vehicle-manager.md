@@ -1,6 +1,6 @@
 # VehicleManager
 
-Switches the player's control among several vehicles. The selected vehicle gets the input, the telemetry and the camera; the others are left braked. Goes on a scene GameObject. In the demo scene `The City - Multiple vehicles`, the `Vehicle Manager` GameObject holds it together with a `VehicleInput` and a `VehicleTelemetry`.
+Switches the player's control among several vehicles. The selected vehicle gets the input, the telemetry and the camera; the others are left braked. Goes on a scene GameObject. In the demo scene `The City - Multiple vehicles`, the `:Vehicle Manager` GameObject holds it together with a `VehicleInput` and a `VehicleTelemetry`.
 
 - A `VehicleInput` or `VehicleTelemetry` on the manager's GameObject is a common component: the manager retargets it to the selected vehicle.
 - Without common components, each vehicle's own `VehicleInput` and `VehicleTelemetry` are enabled only while it's selected.
@@ -9,7 +9,7 @@ Switches the player's control among several vehicles. The selected vehicle gets 
 
 !!! example "Image: VehicleManager Inspector"
 
-    The VehicleManager Inspector of the `Vehicle Manager` GameObject in `The City - Multiple vehicles`, with Vehicles expanded.
+    The VehicleManager Inspector of the `:Vehicle Manager` GameObject in `The City - Multiple vehicles`, with Vehicles expanded.
 
     `docs/img/components/vehicle-manager-inspector.png`
 
@@ -38,7 +38,7 @@ Each field is an `InputActionReference`. The actions are enabled when the compon
 **Next Vehicle Action** (`nextVehicleAction`)
 :   Button. Selects the next vehicle in **Vehicles**, from the last back to the first.
 
-While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with `Tools/Previous Vehicle` and `Tools/Next Vehicle` of `Settings/EVP Input Actions.inputactions`.
+While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with `Tools/Previous Vehicle` and `Tools/Next Vehicle` of `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
 
 The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#tools).
 

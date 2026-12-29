@@ -4,12 +4,12 @@ Simulates the vehicle: tire forces, steering, motor, brakes, driving aids and ae
 
 - Goes on the vehicle root, together with a `Rigidbody` (added automatically) and the body colliders.
 - Each wheel is a `WheelCollider` in a child GameObject, referenced from **Wheels**.
-- It sets the center of mass of the `Rigidbody`, and overrides some `WheelCollider` settings: see [WheelCollider settings](#wheelcollider-settings).
+- When enabled, it sets the `maxAngularVelocity` (14 rad/s) and `maxDepenetrationVelocity` (8 m/s) of the `Rigidbody`. It also sets the center of mass, and overrides some `WheelCollider` settings: see [WheelCollider settings](#wheelcollider-settings).
 - Disables itself with a Console message when **Wheels** is empty or an element has no **Wheel Collider**.
 
 !!! example "Image: VehicleController Inspector"
 
-    The full VehicleController Inspector of the Sport Coupe prefab, with Advanced Settings expanded.
+    The full VehicleController Inspector of the `Sport Coupe` prefab, with Advanced Settings expanded.
 
     `docs/img/components/vehicle-controller-inspector.png`
 
@@ -22,13 +22,13 @@ The vehicle gizmo in the Scene view shows the most relevant settings:
 
 !!! example "Image: Vehicle gizmo"
 
-    The Sport Coupe in the Scene view with Gizmos on, showing the axle frame, balance marks, center of mass cross and aerodynamics cross.
+    The `Sport Coupe` in the Scene view with Gizmos on, showing the axle frame, balance marks, center of mass cross and aerodynamics cross.
 
     `docs/img/components/vehicle-controller-gizmo.png`
 
 ## Wheels
 
-One element per wheel.
+One element per wheel (`wheels`).
 
 **Wheel Collider** (`wheelCollider`)
 :   The `WheelCollider` of this wheel. Required.
@@ -100,7 +100,7 @@ The context menu **Convert Center of Mass from Transform to Parametric** turns a
 :   0 – 4. Drag coefficient: a force of `aeroDrag` × speed² (N, speed in m/s) opposing the velocity. Limits the effective top speed.
 
 **Aerodynamic Downforce** (`aeroDownforce`)
-:   0 – 2. Downforce coefficient: a force of `aeroDownforce` × speed² pushing the vehicle down, applied while a wheel touches the ground. Adds grip at speed and compresses the suspension.
+:   0 – 2. Downforce coefficient: a force of `aeroDownforce` × speed² × the cosine of the angle between the vehicle's forward direction and its velocity, along the vehicle's down direction, applied while a wheel touches the ground. Adds grip at speed and compresses the suspension. In reverse it lifts the vehicle.
 
 **Rolling resistance** (`rollingResistance`)
 :   0 – 1. Ratio of **Max Brake Force** applied when no pedal is pressed. The vehicle coasts to a stop faster with higher values.
@@ -155,17 +155,17 @@ Example, with the wheel going straight and Traction Control off:
 **Max Handbrake Ratio** (`maxHandbrakeRatio`)
 :   0 – 1. Maximum slip under the handbrake as a ratio of the wheel speed. 1 allows a full lock. Ratio mode.
 
-The handbrake uses **Max Brake Force**. On a wheel marked both Brake and Handbrake, the larger of the two inputs applies, with the settings of its mode.
+The handbrake uses **Max Brake Force** and **Brake Balance**. On a wheel marked both Brake and Handbrake, the larger of the two inputs applies, with the settings of its mode.
 
 ## Vehicle Balance
 
-Front-rear balance of forces and handling. Below each setting the Inspector shows the resulting front and rear values.
+Front-rear balance of forces and handling. Below each setting the Inspector shows the resulting rear and front values; below **Handling Bias**, the oversteer or understeer percentage.
 
 **Drive Balance** (`driveBalance`)
 :   0 – 1. Share of **Max Drive Force** among the drive wheels. 0: rear only. 0.5: full force front and rear. 1: front only. Affects only the wheels marked Drive.
 
 **Brake Balance** (`brakeBalance`)
-:   0 – 1. Share of **Max Brake Force**, as **Drive Balance** does. Affects only the wheels marked Brake.
+:   0 – 1. Share of **Max Brake Force** between front and rear, as **Drive Balance** does. Applies to every braking force: brake, handbrake and **Rolling resistance**.
 
 **Tire Friction** (`tireFrictionBalance`)
 :   0.3 – 0.7. Front-rear bias of **Tire friction**. Above 0.5 the front gets more friction than the rear; 0.6 means front 120%, rear 80%.
@@ -198,7 +198,7 @@ Steering Limit and Steering Assist work only driving forward, fading in from 0.1
 
 Foldout, closed by default.
 
-### Visual wheels
+### Visual Wheels
 
 **Wheel Update Rate** (`wheelUpdateRate`)
 :   When the wheel and caliper meshes are updated. **OnUpdate**: every frame, smooth even in slow motion. **OnFixedUpdate**: every physics step; takes effect only with **Wheel Position Mode** Fast. **Disabled**: the meshes are never moved: no spin, suspension or steering.
@@ -210,7 +210,7 @@ Foldout, closed by default.
 
     The tire marks and smoke of [VehicleTireEffects](vehicle-tire-effects.md) use the contact of the visual wheels. With **Wheel Update Rate** Disabled they don't appear.
 
-### Wheel contact
+### Wheel Contact
 
 **Sleep Velocity** (`sleepVelocity`)
 :   m/s, 0 – 0.5. Braked wheels moving slower than this sleep: they stay stationary. While the handbrake is applied, all wheels moving slower than this sleep, if any wheel is marked Handbrake.
@@ -221,7 +221,7 @@ Foldout, closed by default.
 **Default Ground Drag** (`defaultGroundDrag`)
 :   Drag on surfaces without a ground material.
 
-### Optimization and debug
+### Optimization & Debug { #optimization-and-debug }
 
 **Disallow Runtime Changes** (`disallowRuntimeChanges`)
 :   Skips the updates of the center of mass and the suspension on every physics step. Changes to the mass, the center of mass and the suspension then take effect only after disabling and enabling the component.
@@ -361,7 +361,7 @@ Two commands in the context menu of the component (the **⋮** button or a right
 :   `bool`, read-only. `false` when the dragged surface has a ground material of surface type Soft.
 
 `impactThreeshold` { #impactthreeshold }
-:   `float`. m/s. Classifies each contact by the velocity of the body against the contact normal: moving into the surface faster than this is an impact; otherwise, a drag. A collision that starts faster than [`impactMinSpeed`](#impactminspeed) is always an impact.
+:   `float`. m/s. Classifies each contact by the velocity of the body against the contact normal: moving into the surface faster than this is an impact. Within this speed either way, it's a drag. Moving away faster, it's ignored. A collision that starts faster than [`impactMinSpeed`](#impactminspeed) is always an impact.
 
 `impactInterval` { #impactinterval }
 :   `float`. Seconds. Minimum time between two [`onImpact`](#onimpact) calls.
@@ -415,21 +415,21 @@ Two commands in the context menu of the component (the **⋮** button or a right
     - `Ratio`: the maximum slip is a ratio of the wheel speed.
 
 `UpdateRate` { #updaterate }
-:   Enum. Values of **Wheel Update Rate** in [Visual wheels](#visual-wheels):
+:   Enum. Values of **Wheel Update Rate** in [Visual Wheels](#visual-wheels):
 
     - `OnUpdate`: the wheel meshes are updated every frame.
     - `OnFixedUpdate`: the wheel meshes are updated every physics step, with **Wheel Position Mode** Fast.
     - `Disabled`: the wheel meshes are never updated.
 
 `PositionMode` { #positionmode }
-:   Enum. Values of **Wheel Position Mode** in [Visual wheels](#visual-wheels):
+:   Enum. Values of **Wheel Position Mode** in [Visual Wheels](#visual-wheels):
 
     - `Accurate`: the visual wheel contact comes from an additional raycast per wheel and frame.
     - `Fast`: the visual wheel contact is the one the `WheelCollider` reports.
 
 ### `Wheel`
 
-Serializable class of each element of [Wheels](#wheels): `wheelCollider`, `wheelTransform`, `caliperTransform`, `steer`, `drive`, `brake`, `handbrake`.
+Serializable class of each element of [Wheels](#wheels), the element type of `wheels`: `wheelCollider`, `wheelTransform`, `caliperTransform`, `steer`, `drive`, `brake`, `handbrake`.
 
 ### `WheelData` { #wheeldata-type }
 
@@ -496,7 +496,7 @@ Runtime state of a wheel, in [`wheelData`](#wheeldata). Updated every physics st
 :   `float`. rad/s. Spin rate of the wheel.
 
 `angularPosition` { #wheeldata-angularposition }
-:   `float`. Radians, 0 – 2π. Spin angle of the wheel mesh.
+:   `float`. Radians, −2π – 2π. Spin angle of the wheel mesh. Negative after the wheel spins backward.
 
 `visualGrounded` { #wheeldata-visualgrounded }
 :   `bool`. The visual wheel touches the ground, as placed by **Wheel Position Mode**. Not updated with **Wheel Update Rate** Disabled.

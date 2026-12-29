@@ -10,7 +10,7 @@ All EVP components are in the `EVP` namespace, in `Assets/EVP6/Scripts`. A vehic
 ## Minimal setups
 
 - Player vehicle: `Rigidbody`, body colliders, one `WheelCollider` per wheel, `VehicleController` and `VehicleInput`. See [Add a vehicle to a scene](../get-started/add-vehicle.md) and [Create a vehicle from a 3D model](../guides/vehicles/create-vehicle.md).
-- Scene: any camera, or the **Camera Controller** prefab in `Assets/EVP6/Prefabs`. Add the **Ground Materials** prefab for surfaces, tire marks and smoke.
+- Scene: any camera, or the `Camera Controller` prefab in `Assets/EVP6/Prefabs`. Add the `Ground Materials` prefab for surfaces, tire marks and smoke.
 
 ## Vehicle
 
@@ -111,6 +111,7 @@ graph LR
   Controller --> Telemetry[VehicleTelemetry]
   Manager[VehicleManager] --> Input
   Manager --> Camera[VehicleCameraController]
+  Manager --> Telemetry
   Camera --> Controller
   Camera --> Setup[VehicleCameraSetup]
   Ground[GroundMaterialManager] --> Controller
@@ -122,5 +123,5 @@ graph LR
 
 - `VehicleController` is the core. The input components write its [Vehicle Controls](vehicle-controller.md#vehicle-controls); the add-ons read its state.
 - `VehicleCameraController` follows a target vehicle and reads its `VehicleCameraSetup`, if any.
-- `VehicleManager` sets the vehicle that the camera follows and that the input drives.
+- `VehicleManager` sets the vehicle that the camera follows, that the input drives and that the telemetry shows.
 - `GroundMaterialManager` gives each wheel the grip and drag of its surface, and the tire marks and particles that `VehicleTireEffects` uses.

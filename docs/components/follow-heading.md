@@ -15,13 +15,7 @@ Every physics step it adds to the vehicle's [`steerInput`](vehicle-controller.md
 
 ## Execution order
 
-`FollowHeading` must run after `VehicleInput` and before the default time, where `VehicleController` runs:
-
-1. `EVP.VehicleInput`
-2. `FollowHeading`
-3. Default Time
-
-The package sets this order in the scripts' import settings: −500 for `VehicleInput`, −200 for `FollowHeading`. A script that writes `steerInput` in place of `VehicleInput` must also run before `FollowHeading`.
+`FollowHeading` runs at −200, set in its import settings: after `VehicleInput` and before `VehicleController`. A script that writes `steerInput` in place of `VehicleInput` must also run before `FollowHeading`. See [Execution order](../scripting/index.md#execution-order).
 
 ## Guides
 

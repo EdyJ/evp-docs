@@ -3,7 +3,7 @@
 Deforms the vehicle on impacts: dents its meshes, deforms its mesh colliders, and displaces and rotates other transforms (nodes). Repairs it gradually or at once. Goes on the vehicle root, with `VehicleController`.
 
 - It enables [`processContacts`](vehicle-controller.md#processcontacts) on the `VehicleController` to receive its impacts.
-- The meshes are read on the CPU: enable **Read/Write** in their model import settings.
+- The meshes are read on the central processing unit (CPU): enable **Read/Write** in their model import settings.
 - The lists are read when the component is enabled. Changes to them take effect the next time it is enabled.
 - A missing mesh in **Meshes** or **Colliders** disables the deformation of that list, with a Console warning.
 - Disabling the component restores the original meshes, colliders and nodes.
@@ -36,7 +36,7 @@ Deforms the vehicle on impacts: dents its meshes, deforms its mesh colliders, an
 :   m. Limit of the displacement of each vertex and node from its original position.
 
 **Max Vertex Fracture** (`maxVertexFracture`)
-:   m. Maximum random displacement added to each affected vertex and node. High values may open visible holes in the mesh.
+:   m. Random displacement of this length, in a random direction, added to each affected vertex and node on each impact. High values may open visible holes in the mesh.
 
 **Node Damage Radius** (`nodeDamageRadius`)
 :   m. Nodes within this distance of the impact point are also rotated at random. With `WheelCollider` transforms as nodes, this greatly affects the handling.

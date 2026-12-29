@@ -8,7 +8,7 @@ Reads the player's input from Input System actions and writes it to the [Vehicle
 
 !!! example "Image: VehicleInput Inspector"
 
-    The VehicleInput Inspector of the Sport Coupe prefab, with Auto Reverse expanded and all input actions assigned.
+    The VehicleInput Inspector of the `Sport Coupe` prefab, with Auto Reverse expanded and all input actions assigned.
 
     `docs/img/components/vehicle-input-inspector.png`
 
@@ -18,11 +18,37 @@ Reads the player's input from Input System actions and writes it to the [Vehicle
 **Auto Reverse** (`autoReverse`)
 :   The brake pedal drives in reverse once the vehicle stops. Foldout with more settings: see [Auto Reverse](#auto-reverse).
 
-**Brake Hold** (`brakeHold`)
-:   Keeps the brake applied when it's released at low speed or the vehicle stops. See [Brake Hold](#brake-hold).
+**Brake Hold** (`brakeHold`) { #brake-hold }
+:   Keeps the highest brake applied below 3 m/s when the brake pedal is released or the vehicle stops, so the vehicle stays still on slopes without holding the brake pedal. The throttle releases it once its input is above 0.2.
 
 **Handbrake Overrides Throttle** (`handbrakeOverridesThrottle`)
 :   The handbrake cuts the throttle in proportion to its input.
+
+**Steer Move Rate** (`steer.moveRate`) { #rates }
+:   Steering away from center. Lower values smooth keyboard steering.
+
+    This and the rates below smooth each input toward the value of its action, in input units per second. Higher is faster. The input crosses its full range, 0 to 1, in 1 / rate seconds.
+
+**Steer Center Rate** (`steer.centerRate`)
+:   Steering back to center. Steering to the opposite side uses the sum of both rates.
+
+**Throttle Press Rate** (`throttle.pressRate`)
+:   Throttle increasing.
+
+**Throttle Release Rate** (`throttle.releaseRate`)
+:   Throttle decreasing.
+
+**Brake Press Rate** (`brake.pressRate`)
+:   Brake pedal increasing.
+
+**Brake Release Rate** (`brake.releaseRate`)
+:   Brake pedal decreasing.
+
+**Handbrake Press Rate** (`handbrake.pressRate`)
+:   Handbrake increasing.
+
+**Handbrake Release Rate** (`handbrake.releaseRate`)
+:   Handbrake decreasing.
 
 ## Auto Reverse
 
@@ -47,42 +73,6 @@ With **Auto Reverse** off, the brake pedal only brakes, and the throttle drives 
 
 **Latch Stop** (`autoReverseLatchStop`)
 :   Braking to a stop keeps the vehicle stopped. The brake pedal must be released and pressed again, below 3 m/s, to drive in reverse. The throttle pedal restarts the latch.
-
-## Brake Hold
-
-With **Brake Hold** on:
-
-- The highest brake applied below 3 m/s is kept when the brake pedal is released or the vehicle stops.
-- The throttle releases it once its input is above 0.2.
-- The vehicle stays still on slopes after stopping, without holding the brake pedal.
-
-## Rates
-
-Smoothing of each input toward the value of its action, in input units per second. Higher is faster. The input crosses its full range, 0 to 1, in 1 / rate seconds.
-
-**Steer Move Rate** (`steer.moveRate`)
-:   Steering away from center. Lower values smooth keyboard steering.
-
-**Steer Center Rate** (`steer.centerRate`)
-:   Steering back to center. Steering to the opposite side uses the sum of both rates.
-
-**Throttle Press Rate** (`throttle.pressRate`)
-:   Throttle increasing.
-
-**Throttle Release Rate** (`throttle.releaseRate`)
-:   Throttle decreasing.
-
-**Brake Press Rate** (`brake.pressRate`)
-:   Brake pedal increasing.
-
-**Brake Release Rate** (`brake.releaseRate`)
-:   Brake pedal decreasing.
-
-**Handbrake Press Rate** (`handbrake.pressRate`)
-:   Handbrake increasing.
-
-**Handbrake Release Rate** (`handbrake.releaseRate`)
-:   Handbrake decreasing.
 
 ## Input Actions
 
@@ -112,7 +102,7 @@ Each field is an `InputActionReference`. An empty field reads as zero and is nev
 **Nitro Action** (`nitroAction`)
 :   Button. Fires the nitro while held, and at least one physics step per press, through [`nitroInput`](vehicle-nitro.md#nitroinput). Requires [VehicleNitro](vehicle-nitro.md) in the vehicle.
 
-While any action field is empty, the Inspector shows the message "Some input actions are empty. Their controls do nothing." with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Vehicle` map in `Settings/EVP Input Actions.inputactions`.
+While any action field is empty, the Inspector shows the message "Some input actions are empty. Their controls do nothing." with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Vehicle` map in `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
 
 The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#vehicle).
 
@@ -127,8 +117,8 @@ The default bindings are listed in [Demo scenes and controls](../get-started/dem
 
 ### `AxisRates`
 
-Serializable class of the steering rates in [Rates](#rates), the type of `steer`: `moveRate`, `centerRate`.
+Serializable class of the steering [rates](#rates), the type of `steer`: `moveRate`, `centerRate`.
 
 ### `SliderRates`
 
-Serializable class of the throttle, brake and handbrake rates in [Rates](#rates), the type of `throttle`, `brake` and `handbrake`: `pressRate`, `releaseRate`.
+Serializable class of the throttle, brake and handbrake [rates](#rates), the type of `throttle`, `brake` and `handbrake`: `pressRate`, `releaseRate`.

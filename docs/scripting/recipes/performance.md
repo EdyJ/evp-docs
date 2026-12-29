@@ -4,7 +4,7 @@ Keep the cost of many vehicles low, on mobile and in crowded scenes. The vehicle
 
 ## Tire marks and smoke
 
-- The tire marks of each ground material are drawn by one [TireMarksRenderer](../../components/tire-marks-renderer.md), shared by all the vehicles. Its **Max Marks** is the budget of marks for all of them. Only the new and the fading marks are sent to the GPU on each frame.
+- The tire marks of each ground material are drawn by one [TireMarksRenderer](../../components/tire-marks-renderer.md), shared by all the vehicles. Its **Max Marks** is the budget of marks for all of them. Only the new and the fading marks are sent to the graphics processing unit (GPU) on each frame.
 - The smoke and dust come from one [TireParticleEmitter](../../components/tire-particle-emitter.md) per ground material. Lower its **Emission Rate** and **Max Lifetime**.
 - Disable [VehicleTireEffects](../../components/vehicle-tire-effects.md) on the vehicles that don't need marks or smoke.
 
@@ -70,8 +70,8 @@ Assign to **Add Ons** the `VehicleAudio`, `VehicleTireEffects` and `VehicleVisua
 
 In the [Advanced Settings](../../components/vehicle-controller.md#advanced-settings) of `VehicleController`:
 
-- **Disallow Runtime Changes**: skips the update of the center of mass and the suspension on every physics step. Turn it on when they don't change at runtime.
-- **Wheel Position Mode** Fast skips the raycast of each wheel on each frame. With **Wheel Update Rate** OnFixedUpdate, the wheel meshes are updated on the physics steps only.
+- **Disallow Runtime Changes** on, when the mass, the center of mass and the suspension don't change at runtime.
+- **Wheel Position Mode** Fast. Together with **Wheel Update Rate** OnFixedUpdate, the wheel meshes are updated on the physics steps only.
 
 ## See also
 

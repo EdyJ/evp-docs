@@ -4,13 +4,13 @@ Put a flipped vehicle back on its wheels, move it to a spawn point, stop the pla
 
 ## Reset
 
-[`ResetVehicle()`](../components/vehicle-controller.md#resetvehicle) puts the vehicle upright with its current heading, lifted 1.6 m, at rest:
+[`ResetVehicle()`](../components/vehicle-controller.md#resetvehicle) puts a flipped vehicle back on its wheels:
 
 ```cs
 vehicle.ResetVehicle();
 ```
 
-- It does nothing while the `VehicleController` is disabled, such as while [RigidbodyPause](../components/rigidbody-pause.md) freezes the vehicle.
+- It doesn't work while [RigidbodyPause](../components/rigidbody-pause.md) freezes the vehicle.
 - The Reset action of `VehicleInput` calls it (<kbd>Enter</kbd>, gamepad Start).
 
 ## Respawn
@@ -71,7 +71,7 @@ Enable `VehicleInput` again to give the control back. See [Drive a vehicle from 
 Two ways to pause a vehicle without setting `Time.timeScale` to 0:
 
 - **[RigidbodyPause](../components/rigidbody-pause.md)** freezes the vehicle in place while its `pause` field is `true`, and restores its velocity when it's set back to `false`. Use it for gameplay. The shipped vehicles have it, toggled by the Pause action (<kbd>P</kbd>).
-- **[`paused`](../components/vehicle-controller.md#paused)** stops only the updates of `VehicleController`, keeping its internal state, while the `Rigidbody` and the `WheelCollider`s keep running under physics. [`SingleStep()`](../components/vehicle-controller.md#singlestep) advances the controller one step while paused. They are meant for tools such as replays.
+- **[`paused`](../components/vehicle-controller.md#paused)** and [`SingleStep()`](../components/vehicle-controller.md#singlestep), for tools such as replays. The vehicle doesn't freeze: the `Rigidbody` keeps running under physics.
 
 Components of yours that advance over time check `paused`, and skip their update while it's `true`.
 

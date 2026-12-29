@@ -12,7 +12,7 @@ Draws tire marks and emits tire particles (smoke, dust) from the wheels. Goes on
     `docs/img/components/vehicle-tire-effects-inspector.png`
 
 **Tire Width** (`tireWidth`)
-:   m. Width of the marks. Also the height and the random spread of the particle emission point around the contact.
+:   m. Width of the marks. The particles are emitted at half this height above the contact, spread at random within this radius.
 
 **Min Slip** (`minSlip`)
 :   m/s. Combined tire slip where the skid intensity of marks and particles starts.

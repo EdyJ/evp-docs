@@ -22,7 +22,7 @@ The field is an `InputActionReference`. The action is enabled when the component
 **Pause Action** (`pauseAction`)
 :   Button. Toggles **Pause**.
 
-While the action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills the field with `Tools/Pause` of `Settings/EVP Input Actions.inputactions`.
+While the action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills the field with `Tools/Pause` of `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
 
 The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#tools).
 

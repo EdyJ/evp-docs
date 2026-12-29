@@ -28,7 +28,7 @@ A target without `VehicleCameraSetup` uses the controller's [Vehicle Defaults](v
 :   m. Height of the camera above the focus point in Chase mode.
 
 **Chase Damping** (`settings.chaseDamping`)
-:   How fast the camera rotates behind the vehicle in Chase mode. Higher values follow the vehicle more tightly.
+:   How fast the camera rotates behind the vehicle in Chase mode. Higher values follow the vehicle more tightly. Also how fast the Chase look-around follows the look inputs.
 
 **Orbit Min Distance** (`settings.orbitMinDistance`)
 :   m. Minimum distance from the camera to the focus point in Orbit mode. Raise it for large vehicles, so the camera stays outside the body.
@@ -37,7 +37,7 @@ A target without `VehicleCameraSetup` uses the controller's [Vehicle Defaults](v
 :   Degrees. Minimum vertical angle in Orbit mode. Negative values allow looking from below the focus point.
 
 **Turn Onboard View** (`settings.turnOnboardView`)
-:   While Look Back is held and **Onboard Rear View** is empty, turns the onboard view 180° around its up axis. With neither, Look Back does nothing in Onboard mode.
+:   While Look Back is held and **Onboard Rear View** is empty, turns the onboard view 180° around its up axis. See [Look back in Onboard](../guides/camera/vehicle-views.md#look-back-in-onboard).
 
 ## Guides
 

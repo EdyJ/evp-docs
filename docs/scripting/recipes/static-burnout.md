@@ -2,7 +2,7 @@
 
 Spin the rear wheels with the vehicle held in place by the front brakes, pressing throttle and brake together at a standstill.
 
-`VehicleController` combines throttle and brake into a single input on each wheel, so throttle and brake together just brake. A script changes the inputs during the burnout:
+`VehicleController` combines throttle and brake into a single input on each wheel, so with throttle and brake together the drive wheels neither drive nor brake, and the other wheels brake. A script changes the inputs during the burnout:
 
 - The front wheels become the handbrake wheels, and the rear wheels stop being handbrake wheels.
 - The brake input goes to the handbrake input: it holds the front wheels only.
@@ -101,14 +101,14 @@ The script changes the inputs that [VehicleInput](../../components/vehicle-input
 
 ## Use it
 
-1. Add `StaticBurnout` to a rear-drive vehicle with `VehicleInput`, such as the Sport Coupe prefab.
+1. Add `StaticBurnout` to a rear-drive vehicle with `VehicleInput`, such as the `Sport Coupe` prefab.
 2. At a standstill, press throttle and brake together. The rear wheels spin while the front wheels stay locked.
 3. Release the brake to launch the vehicle, or the throttle to stop the burnout.
 
 Notes:
 
 - Pressing the brake alone first, with **Auto Reverse** on, selects reverse once the vehicle is stopped: the throttle pedal then brakes, and there is no burnout. See [Auto Reverse](../../components/vehicle-input.md#auto-reverse).
-- The vehicle creeps forward slowly during the burnout, about 0.5 m/s with the Sport Coupe: the locked front wheels don't fully hold the force of the spinning rear wheels.
+- The vehicle creeps forward slowly during the burnout, about 0.5 m/s with the `Sport Coupe`: the locked front wheels don't fully hold the force of the spinning rear wheels.
 - The front wheels hold the vehicle with the force of **Max Brake Force** and **Brake Balance**. A vehicle with weak front brakes moves forward faster.
 
 ## See also

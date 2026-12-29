@@ -21,7 +21,7 @@ The field is an `InputActionReference`. The action is enabled when the component
 **Impulse Action** (`impulseAction`)
 :   Button. Applies the velocity change in the next physics step.
 
-While the action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills the field with `Tools/Impulse` of `Settings/EVP Input Actions.inputactions`.
+While the action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills the field with `Tools/Impulse` of `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
 
 The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#tools).
 

@@ -1,14 +1,14 @@
 # Read the vehicle state
 
-Read speed, wheel contact, slip and surfaces from `VehicleController`, for speedometers, game logic and AI decisions. The values are read-only and updated on every physics step. Read them from `Update` for UI, or from `FixedUpdate` for logic.
+Read speed, wheel contact, slip and surfaces from `VehicleController`, for speedometers, game logic and AI decisions. The values are updated on every physics step. Read them from `Update` for UI, or from `FixedUpdate` for logic.
 
 ## Speed and motion
 
-- [`speed`](../components/vehicle-controller.md#speed): m/s along the vehicle's forward direction, negative in reverse. Multiply by 3.6 for km/h, by 2.237 for mph.
-- [`absoluteSpeed`](../components/vehicle-controller.md#absolutespeed): m/s in any direction.
-- [`speedAngle`](../components/vehicle-controller.md#speedangle): degrees between the heading and the velocity. Large values mean the vehicle is sliding.
-- [`steerAngle`](../components/vehicle-controller.md#steerangle): degrees of the steering wheels, after the driving aids.
-- [`cachedRigidbody`](../components/vehicle-controller.md#cachedrigidbody): position, rotation, and the velocities in world space.
+- [`speed`](../components/vehicle-controller.md#speed) for a speedometer. Multiply by 3.6 for km/h, by 2.237 for mph.
+- [`absoluteSpeed`](../components/vehicle-controller.md#absolutespeed) for the speed while sliding.
+- [`speedAngle`](../components/vehicle-controller.md#speedangle) to detect a slide.
+- [`steerAngle`](../components/vehicle-controller.md#steerangle) for a steering wheel or a steering indicator.
+- [`cachedRigidbody`](../components/vehicle-controller.md#cachedrigidbody) for the position, the rotation and the velocities in world space.
 
 `speed` and `absoluteSpeed` are relative to the ground the vehicle rests on. The velocity of the `Rigidbody` is not: see [Moving platforms](gravity-platforms.md#moving-platforms).
 
@@ -23,7 +23,9 @@ Read speed, wheel contact, slip and surfaces from `VehicleController`, for speed
 
 ## Ground material per wheel
 
-[`groundMaterial`](../components/vehicle-controller.md#wheeldata-groundmaterial) is the entry of the [GroundMaterialManager](../components/ground-material-manager.md) under the wheel, or `null`. Its fields are those of the [`GroundMaterial`](../components/ground-material-manager.md#groundmaterial) class: `physicMaterial`, `grip`, `drag`, `surfaceType` and the effects.
+[`groundMaterial`](../components/vehicle-controller.md#wheeldata-groundmaterial) gives the surface under each wheel, from the [GroundMaterialManager](../components/ground-material-manager.md). Its fields are those of the [`GroundMaterial`](../components/ground-material-manager.md#groundmaterial) class: `physicMaterial`, `grip`, `drag`, `surfaceType` and the effects.
+
+It keeps its last value while the wheel is in the air: check [`grounded`](../components/vehicle-controller.md#wheeldata-grounded) first.
 
 ## Example: airborne, sliding and off-road
 

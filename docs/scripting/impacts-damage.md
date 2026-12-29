@@ -57,7 +57,7 @@ The body scraping along a surface is a drag, not an impact. Read it at any time 
 
 ## Damage and repair
 
-[VehicleDamage](../components/vehicle-damage.md) deforms the vehicle on each impact. Scripts read how much with three damage levels: [`meshDamage`](../components/vehicle-damage.md#meshdamage), [`colliderDamage`](../components/vehicle-damage.md#colliderdamage) and [`nodeDamage`](../components/vehicle-damage.md#nodedamage). They are levels that grow with each impact, not percentages.
+[VehicleDamage](../components/vehicle-damage.md) deforms the vehicle on each impact. Scripts read how much with three damage levels: [`meshDamage`](../components/vehicle-damage.md#meshdamage), [`colliderDamage`](../components/vehicle-damage.md#colliderdamage) and [`nodeDamage`](../components/vehicle-damage.md#nodedamage). `meshDamage` and `nodeDamage` grow with each impact; `colliderDamage` measures the last impact. They are levels, not percentages.
 
 - [`Repair()`](../components/vehicle-damage.md#repair) repairs gradually; [`isRepairing`](../components/vehicle-damage.md#isrepairing) is `true` meanwhile.
 - [`RepairImmediate()`](../components/vehicle-damage.md#repairimmediate) repairs at once.

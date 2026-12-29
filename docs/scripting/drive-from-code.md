@@ -9,7 +9,7 @@ Make a script the driver of a vehicle: an AI, a cutscene, a replay, a network cl
 3. Reverse with a negative `throttleInput`. The brake pedal that drives in reverse is a feature of `VehicleInput`: your script picks the direction itself.
 4. Hold the vehicle still with `throttleInput` 0 and `brakeInput` 1.
 
-With a [VehicleManager](../components/vehicle-manager.md) whose `VehicleInput` is common to its vehicles, keep the vehicles your script drives out of its **Vehicles**: the common `VehicleInput` drives the selected one.
+With a [VehicleManager](../components/vehicle-manager.md), keep the vehicles your script drives out of its **Vehicles**: selecting a vehicle enables its `VehicleInput`, or points the common `VehicleInput` at it.
 
 ## Example: hold a speed
 
@@ -63,7 +63,7 @@ Add it to a vehicle and enter Play mode: the vehicle accelerates to 15 m/s (54 k
 
 ## VehicleRandomInput as a template
 
-[VehicleRandomInput](../components/vehicle-random-input.md) is a script driver included in the package: it writes the four inputs at random, moving toward each new value at a set rate. Its source is a starting point for drivers that write the inputs gradually.
+[VehicleRandomInput](../components/vehicle-random-input.md) is a script driver included in the package: it writes random steering, throttle and brake, moving the steering and throttle toward each new value at a set rate. Its source is a starting point for drivers that write the inputs gradually.
 
 ## See also
 

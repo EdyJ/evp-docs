@@ -16,7 +16,7 @@ Set `target` to the Transform to follow. The active mode resets for the new targ
 cameraController.target = vehicle.transform;
 ```
 
-Any Transform works. With a `VehicleController`, the camera also collides with the scenery. See **Target** in [VehicleCameraController](../components/vehicle-camera-controller.md).
+Any Transform works: see **Target** in [VehicleCameraController](../components/vehicle-camera-controller.md) for what a target without `VehicleController` loses.
 
 To switch the player among several vehicles, [VehicleManager](../components/vehicle-manager.md) retargets the camera with the selection: call [`SelectVehicle()`](../components/vehicle-manager.md#selectvehicle) instead.
 
@@ -39,11 +39,7 @@ The new mode starts from a reset.
 cameraController.ResetCamera();
 ```
 
-- Onboard: clears the look-around.
-- Chase: clears the look-around and the collision state, and swings the camera back behind the vehicle's heading.
-- Orbit and Spectator keep their state while the target stays the same. Free has no reset.
-
-Call it after [respawning](reset-pause.md#respawn) a vehicle, so the Chase camera starts behind it.
+Call it after [respawning](reset-pause.md#respawn) a vehicle, so the Chase camera swings back behind it.
 
 ## Read the camera input
 
