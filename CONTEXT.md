@@ -77,6 +77,7 @@ Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**,
 - Home (`index.md`) is not in the nav. The header logo and site name link to it.
 - There are no separate API pages: each component page ends with an **API** section, and the Scripting pages link to it.
 - The FAQ entry "Upgrading from EVP 5" has the anchor `faq/#upgrading-from-evp-5`. Home, Installation, Changelog and Troubleshooting link to it, and the edy.es upgrade notes redirect to it.
+- The controls table is in `get-started/demo-scenes.md` › Controls. Other pages link to it; `about/demo.md` keeps its own copy for visitors.
 - `/faq/` must keep resolving: the package readme links `https://evp.vehiclephysics.com/faq`.
 
 ## Content pipeline

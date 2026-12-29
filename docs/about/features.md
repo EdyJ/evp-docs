@@ -37,7 +37,7 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 
 ## Input and camera
 
-- Input System package, with [default bindings](../guides/input/bindings.md#default-bindings) for keyboard, mouse and gamepad. Each input is an action field that accepts any other action.
+- Input System package, with [default bindings](../get-started/demo-scenes.md#controls) for keyboard, mouse and gamepad. Each input is an action field that accepts any other action.
 - [Camera modes](../guides/camera/camera-modes.md): Onboard, Chase, Orbit, Spectator and Free.
 - [Look around and look back](../guides/camera/camera-modes.md#look-around-and-look-back) in the Onboard and Chase modes, with mouse and gamepad.
 - [Per-vehicle camera setup](../components/vehicle-camera-setup.md): onboard view, rear view, focus point, chase distance and height.

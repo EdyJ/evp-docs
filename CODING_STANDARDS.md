@@ -4,10 +4,11 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 
 ## Scope
 
-- EVP 6 only. EVP 5 appears only in the FAQ entry "Upgrading from EVP 5".
+- EVP 6 only. EVP 5 is named only where a user needs it: the FAQ entry "Upgrading from EVP 5", the changelog, the AI Skill that upgrades from EVP 5, and workarounds that use EVP 5 assets.
 - `Scripts/Tools/` and the editor scripts in `Scripts/Editor/` are not documented. Their Inspector effects (custom inspectors, Info messages, buttons) are.
 - The update policy is not mentioned anywhere on the site.
-- Unity itself is not documented: state what EVP requires, not how the Editor, packages or Project Settings work. Settings the in-Editor readme checks are pointed to, not repeated.
+- Unity itself is not documented: state what EVP requires, not how the Editor, packages or Project Settings work. Setup steps may name the Unity UI they go through (Canvas, Configurable Joint, Input Actions editor, import settings) without explaining it.
+- For a setting the in-Editor readme checks, a page may state the value EVP needs; the check itself is pointed to, not repeated.
 
 ## Writing style
 
@@ -25,7 +26,7 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 - The other sources (readme, changelog, AI Skills, community findings, the old docs) are inputs, not authority.
 - Inspector labels are written as the Inspector shows them, in bold: **Max Speed Forward**. Code names go in backticks: `maxSpeedForward`.
 - Do not invent APIs. A member is documented only if it exists in the source.
-- Document the members user scripts are meant to use. Public types and members that are internal machinery are left out: the camera mode classes, `CameraContext`, `CameraLookAround`, the internal fields of `WheelData`. Unsupported extension points, such as custom camera modes, are not mentioned, not even to say they're unsupported.
+- Document the members user scripts are meant to use. Public types and members that are internal machinery are left out: the camera mode classes, `CameraContext`, `CameraLookAround`, the internal fields of `WheelData`, `TireFxData` (`VehicleTireEffects`), `MarkPoint` (`TireMarksRenderer`). Unsupported extension points, such as custom camera modes, are not mentioned, not even to say they're unsupported.
 
 ## Page briefs
 
@@ -35,7 +36,7 @@ Standards for content and markup in this Zensical site. Follow existing pages of
 
 ## Page anatomy
 
-- One H1 (`# Title`) per file, matching the nav label. `##` for sections, `###` for subsections. Sentence case, except names (`VehicleController`, **Auto Reverse**).
+- One H1 (`# Title`) per file, matching the nav label. `##` for sections, `###` for subsections. Sentence case, except names (`VehicleController`, **Auto Reverse**). Inspector group titles are names: headings of Inspector groups and subgroups copy the Inspector's capitalization (**Visual Wheels**, from `[Header("Visual Wheels")]`).
 - Entries other pages link to are headings, so they get a permalink anchor, or definition terms with an explicit id.
 
 ### How-to
@@ -44,6 +45,7 @@ Goal, then numbered steps, then results and links.
 
 - Menu paths and Inspector labels exact and bold: **GameObject > Create Empty**.
 - Keys as `<kbd>F1</kbd>`.
+- Each parameter links to its group on the component page. The guide gives the steps, the tuning advice and the values of the shipped prefabs; it doesn't repeat the parameter's definition or state default values.
 
 ### Component reference
 
@@ -65,15 +67,13 @@ Goal, then numbered steps, then results and links.
 
     Fields of a nested class are written as their path: **Idle Rpm** (`engine.idleRpm`).
 
-    Default input actions and other default asset references are not stated either. The page states the Info message and the **Assign default actions** button: which fields it fills, from which actions of `Settings/EVP Input Actions.inputactions`. It links to the controls table on `get-started/demo-scenes.md` for the bindings:
+    Default input actions and other default asset references are not stated either. The page states the Info message and the **Assign default actions** button: which fields it fills, from which actions of `Assets/EVP6/Settings/EVP Input Actions.inputactions`. It links to the controls table for the bindings:
 
     ```markdown
-    While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Camera` map in `Settings/EVP Input Actions.inputactions`.
-
-    The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#camera).
+    While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Camera` map in `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
     ```
 
-3. `## Guides`, just before `## API`: links to the guides that use the component.
+3. `## Guides`, just before `## API`, only when a guide uses the component: links to those guides.
 4. `## API`: the public members the Inspector doesn't show (properties, methods, events, nested types and enums), as a definition list. The term is the member name in backticks with an explicit id, the lowercase name; the definition starts with the type or signature:
 
     ```markdown
@@ -216,8 +216,10 @@ A `youtube-nocookie.com` iframe with the class `evp-video` (full width, 16:9), o
     ````
 
 - A change to the sample updates the page.
-- Fragments of up to 5 lines stay inline in the page, and use only members documented in the API section of a component page.
-- Inline code for identifiers, field names, asset and folder paths (`Assets/EVP6/Prefabs`).
+- Fragments of up to 5 lines stay inline in the page.
+- Samples and fragments use only members documented on a component page, in its Inspector or API sections.
+- Inline code for identifiers, field names, asset and folder paths. Package paths are written in full from `Assets/EVP6/` (`Assets/EVP6/Prefabs`).
+- Scene, prefab and asset names go in backticks as the Project window shows them: the camera prefab is `Camera Controller`, not "camera rig".
 
 ## Theme, CSS and JS
 
