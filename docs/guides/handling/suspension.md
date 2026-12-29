@@ -34,7 +34,7 @@ At rest in Play mode, the telemetry compression `C` of each wheel sits around th
 
 ## Weight transfer
 
-Braking and accelerating move load between the axles, and the body pitches. The center of mass **Height**, the dampers and the springs control it.
+Braking and accelerating move load between the axles, and the body pitches. The center of mass **Height**, in [Center of Mass](../../components/vehicle-controller.md#center-of-mass), the dampers and the springs control it.
 
 ### Nose dives or rear lifts when braking
 
@@ -45,7 +45,7 @@ Braking and accelerating move load between the axles, and the body pitches. The 
 
 - Raise **Damper** of the rear wheels.
 - Lower the center of mass **Height**.
-- Enable **Traction Control**, or raise **Drive Force To Max Slip** so wheelspin builds progressively: see [Speed and acceleration](speed-acceleration.md#wheelspin).
+- Enable **Traction Control**, in [Driving Aids](../../components/vehicle-controller.md#driving-aids), or raise **Drive Force To Max Slip**, in [Motor](../../components/vehicle-controller.md#motor), so wheelspin builds progressively: see [Speed and acceleration](speed-acceleration.md#wheelspin).
 
 ## Runtime changes
 

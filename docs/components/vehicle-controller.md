@@ -457,7 +457,7 @@ Runtime state of a wheel, in [`wheelData`](#wheeldata). Updated every physics st
 :   `WheelHit`. Contact of the wheel. While not grounded, `point` and `normal` describe the wheel at full suspension extension.
 
 `groundMaterial` { #wheeldata-groundmaterial }
-:   `GroundMaterial`. Ground material under the wheel, `null` if none. Without a [GroundMaterialManager](ground-material-manager.md) in the scene, a script may assign it.
+:   `GroundMaterial`. Ground material under the wheel, `null` if none. Keeps its last value while the wheel is in the air. Without a [GroundMaterialManager](ground-material-manager.md) in the scene, a script may assign it.
 
 `suspensionCompression` { #wheeldata-suspensioncompression }
 :   `float`. 0 – 1. 0 fully extended or not grounded, 1 fully compressed.

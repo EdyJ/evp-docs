@@ -1,6 +1,6 @@
 # Camera modes
 
-`VehicleCameraController`, in the `Camera Controller` prefab, follows its **Target** in one of five modes. **Mode** sets the starting mode: Chase in the prefab. The keys switch it at runtime.
+`VehicleCameraController`, in the `Camera Controller` prefab, follows its [Target](../../components/vehicle-camera-controller.md#target) in one of five modes. The prefab starts in Chase, its **Mode**. The keys switch it at runtime.
 
 | Mode | Key | View | Controls |
 |---|---|---|---|
@@ -48,8 +48,8 @@ The camera flies freely with the Look and Move actions. Settings: [Free](../../c
 ## Shared settings
 
 - [Zoom](../../components/vehicle-camera-controller.md#zoom) and [Movement](../../components/vehicle-camera-controller.md#movement) apply to Spectator and Free. Both modes restore the field of view when you leave them.
-- **Use Unscaled Time** keeps the camera moving smoothly in slow motion and while `Time.timeScale` is 0. The prefab has it enabled.
-- **Invert Look Horizontal** and **Invert Look Vertical** invert the look axes in every mode.
+- The prefab has **Use Unscaled Time** enabled. Keep it enabled for a smooth camera in slow motion and with `Time.timeScale` at 0.
+- To invert the look axes in every mode, enable **Invert Look Horizontal** or **Invert Look Vertical**.
 
 These are fields at the top of [VehicleCameraController](../../components/vehicle-camera-controller.md), outside the groups.
 
@@ -63,7 +63,7 @@ In Onboard and Chase, the look inputs turn the view around its default direction
 While Look Back is held (<kbd>V</kbd>, right stick press):
 
 - Chase shows the view from ahead of the vehicle.
-- Onboard shows the vehicle's rear view: see [Look back in Onboard](vehicle-views.md#look-back-in-onboard).
+- Onboard shows the rear view the vehicle sets up: see [Look back in Onboard](vehicle-views.md#look-back-in-onboard).
 
 The look-around applies on top of the rear view.
 
@@ -71,7 +71,7 @@ The look-around applies on top of the rear view.
 
 Chase and Orbit move the camera closer to the vehicle when something is in the way. **Collision Mask** and **Collision Damping** are among the fields at the top of [VehicleCameraController](../../components/vehicle-camera-controller.md).
 
-- Remove from **Collision Mask** the layers that shouldn't push the camera in: thin props, foliage, other vehicles. Nothing disables the camera collisions.
+- Remove from **Collision Mask** the layers that shouldn't push the camera in: thin props, foliage, other vehicles. Setting **Collision Mask** to Nothing disables the camera collisions.
 - The colliders of the target vehicle, triggers and the Ignore Raycast layer never block the camera.
 - Camera collisions need a `VehicleController` in the target.
 

@@ -57,7 +57,7 @@ Deforms the vehicle on impacts: dents its meshes, deforms its mesh colliders, an
 
 ## API
 
-The damage values are levels that grow with each impact, not percentages. They return to 0 with [`RepairImmediate()`](#repairimmediate), when a gradual [`Repair()`](#repair) completes, and when the component is disabled.
+`meshDamage` and `nodeDamage` grow with each impact; `colliderDamage` measures the last impact. They are levels, not percentages. They return to 0 with [`RepairImmediate()`](#repairimmediate), when a gradual [`Repair()`](#repair) completes, and when the component is disabled.
 
 `Repair()` { #repair }
 :   `void Repair()`. Starts a gradual repair at **Vertex Repair Rate**. Meshes and nodes move back progressively; when they reach their original state, nodes and colliders are restored exactly and the damage values return to 0. The **Repair Action** of [VehicleInput](vehicle-input.md#input-actions) calls it.

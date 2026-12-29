@@ -8,34 +8,26 @@
 
     `docs/img/guides/vehicle-input-inspector.png`
 
-**Target** is the vehicle to control. Empty uses the `VehicleController` in the same GameObject.
-
 ## Auto Reverse
 
-The package vehicles have **Auto Reverse** enabled. The vehicle keeps a driving direction:
-
-- Forward: **Throttle** drives, **Brake** brakes.
-- Reverse: **Brake** drives in reverse, **Throttle** brakes.
-- The direction changes once the vehicle has been stopped for **Delay**: the pedal pressed harder picks it.
-- While the pedals and the handbrake are released and the vehicle rolls faster than 1 m/s, the direction follows the motion.
-- Holding the **Reverse** action makes **Throttle** act as **Brake**.
+The package vehicles have **Auto Reverse** enabled: see [Auto Reverse](../../components/vehicle-input.md#auto-reverse) for how the pedals pick the driving direction.
 
 For **Throttle** to drive forward at once while reversing, without braking to a stop first, enable **Direct Throttle**.
 
-With **Auto Reverse** disabled, **Brake** only brakes, and **Throttle** drives in reverse while the **Reverse** action is held (<kbd>Ctrl</kbd>, gamepad Button East).
+To reverse only with **Throttle** while the **Reverse** action is held (<kbd>Ctrl</kbd>, gamepad Button East), disable **Auto Reverse**.
 
 ## Stop fully before reversing
 
 Choose one:
 
-- Enable **Latch Stop** under **Auto Reverse**: brake to a stop, release **Brake**, press it again to reverse.
+- Enable **Latch Stop** under [Auto Reverse](../../components/vehicle-input.md#auto-reverse): brake to a stop, release **Brake**, press it again to reverse.
 - Or disable **Auto Reverse**: reverse needs the **Reverse** action held with **Throttle**.
 
 Raising **Delay** also lengthens the stop before **Brake** reverses, up to 1 s.
 
 ## Brake Hold
 
-The package vehicles have **Brake Hold** enabled. Below 3 m/s, the highest brake applied is kept when **Brake** is released or the vehicle stops, so it doesn't roll on slopes. Pressing a pedal to drive away releases it.
+The package vehicles have [Brake Hold](../../components/vehicle-input.md#brake-hold) enabled, so they don't roll on slopes.
 
 To let the vehicle roll as soon as **Brake** is released:
 
@@ -44,7 +36,7 @@ To let the vehicle roll as soon as **Brake** is released:
 
 ## Handbrake Overrides Throttle
 
-**Handbrake Overrides Throttle** cuts the throttle in proportion to the handbrake input. The package vehicles have it disabled.
+The package vehicles have **Handbrake Overrides Throttle**, at the top of [VehicleInput](../../components/vehicle-input.md), disabled.
 
 ## Smoothing rates
 

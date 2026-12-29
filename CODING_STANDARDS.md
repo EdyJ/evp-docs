@@ -71,6 +71,8 @@ Goal, then numbered steps, then results and links.
 
     ```markdown
     While any action field is empty, the Inspector shows an Info message with an **Assign default actions** button. The button fills only the empty fields, with the actions of the `Camera` map in `Assets/EVP6/Settings/EVP Input Actions.inputactions`.
+
+    The default bindings are listed in [Demo scenes and controls](../get-started/demo-scenes.md#camera).
     ```
 
 3. `## Guides`, just before `## API`, only when a guide uses the component: links to those guides.

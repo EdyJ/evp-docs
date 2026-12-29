@@ -4,8 +4,8 @@ Set the top speed and how hard the vehicle accelerates, in the `VehicleControlle
 
 ## How the drive force works
 
-- Each wheel with **Drive** receives up to **Max Drive Force** (N) at full throttle, split between front and rear by **Drive Balance**.
-- The force decreases with speed following **Force Curve Shape**, and reaches zero at **Max Speed Forward** (m/s). Above that speed it opposes the motion. **Max Speed Reverse** does the same in reverse.
+- Each wheel with **Drive** receives up to **Max Drive Force** (N), in [Motor](../../components/vehicle-controller.md#motor), at full throttle, split between front and rear by **Drive Balance**, in [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance).
+- The force decreases with speed following **Force Curve Shape**, and reaches zero at **Max Speed Forward** (m/s), in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup). Above that speed it opposes the motion. **Max Speed Reverse** does the same in reverse.
 - The tires transmit up to their grip: **Tire friction** × wheel load × ground grip. Above that, the wheel spins.
 
 The graph below **Force Curve Shape** plots the force per drive wheel (green) over speed, up to **Max Speed Forward** (dashed line). The tooltip of **Max Speed Forward** shows its value in km/h and mph.
@@ -25,13 +25,13 @@ drive force = drive wheels × Max Drive Force × curve(speed)
 acceleration ≈ drive force ÷ Mass
 ```
 
-- **Max Drive Force**: N per drive wheel. More wheels with **Drive** multiply the total force: lower it when converting to all-wheel drive.
+- **Max Drive Force**, in [Motor](../../components/vehicle-controller.md#motor): N per drive wheel. More wheels with **Drive** multiply the total force: lower it when converting to all-wheel drive.
 - curve(speed): 1 at rest, 0 at **Max Speed Forward**. **Force Curve Shape** (0.0001 – 0.9999) is its value at half **Max Speed Forward**:
     - 0.5: the force falls linearly.
     - Below 0.5: it falls early, as in realistic vehicles.
     - Above 0.5: it holds up to near the top speed, for arcade-style acceleration.
 - **Mass**: a heavier vehicle accelerates, brakes and turns more slowly with the same forces.
-- Grip: each drive wheel transmits up to **Tire friction** × wheel load × ground grip. Above that, it spins: see [Wheelspin](#wheelspin).
+- Grip, with **Tire friction** in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup): each drive wheel transmits up to **Tire friction** × wheel load × ground grip. Above that, it spins: see [Wheelspin](#wheelspin).
 
 Example, `L200-Red` from rest: 4 drive wheels × 1000 N ÷ 1000 kg = 4 m/s². Each wheel carries about 2450 N, so **Tire friction** 1 transmits the full 1000 N.
 
@@ -92,9 +92,9 @@ When the drive force exceeds the force the tire transmits, the wheel slips over 
 slip = Max Drive Slip × (drive force − tire force) ÷ Drive Force To Max Slip
 ```
 
-up to **Max Drive Slip**.
+up to **Max Drive Slip**. Both parameters are in [Motor](../../components/vehicle-controller.md#motor).
 
-- **Max Drive Slip**: m/s. A slipping wheel loses sideways grip: high values allow burnouts and power slides. **Traction Control** reduces it.
+- **Max Drive Slip**: m/s. A slipping wheel loses sideways grip: high values allow burnouts and power slides. **Traction Control**, in [Driving Aids](../../components/vehicle-controller.md#driving-aids), reduces it.
 - **Drive Force To Max Slip**: N. Higher values make wheelspin build more progressively.
 
 Example: **Max Drive Force** 3000 N, tire grip 2500 N, **Drive Force To Max Slip** 1000 N, **Max Drive Slip** 5 m/s.

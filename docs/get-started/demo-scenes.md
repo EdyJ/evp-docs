@@ -32,7 +32,7 @@ Any of these vehicles is a starting point to configure yours.
 
 ## Controls
 
-Default bindings of `Assets/EVP6/Settings/EVP Input Actions.inputactions`. To change them, see [Bindings, gamepads and steering wheels](../guides/input/bindings.md).
+Default bindings of `Assets/EVP6/Settings/EVP Input Actions.inputactions`. To change them, see [Edit the bindings](../guides/input/bindings.md#edit-the-bindings).
 
 ### Vehicle
 

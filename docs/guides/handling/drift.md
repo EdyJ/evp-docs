@@ -6,7 +6,7 @@ The `Sport Coupe Drift` prefab drifts out of the box: drive it in the demo scene
 
 `Sport Coupe Drift` (1000 kg) compared with `Sport Coupe` (1200 kg):
 
-| Parameter | Sport Coupe | Sport Coupe Drift | Effect |
+| Parameter | `Sport Coupe` | `Sport Coupe Drift` | Effect |
 |---|---|---|---|
 | Center of mass **Position** | 0.556 | 0.567 | Slightly toward the front |
 | **Max Steer Angle** | 35° | 45° | Room to counter-steer in the slide |

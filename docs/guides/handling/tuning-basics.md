@@ -61,7 +61,7 @@ Ground drag is the **Drag** of the ground material, or **Default Ground Drag** o
 
 ## Arcade setups
 
-For quick turns with little sliding, start from `Sport Coupe`: **Tire friction** 1.4, **Aerodynamic Downforce** 1.5, and all four driving aids on. Then:
+For quick turns with little sliding, start from `Sport Coupe`: **Tire friction** 1.4, **Aerodynamic Downforce** 1.5, and all four [driving aids](../../components/vehicle-controller.md#driving-aids) on. Then, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup) and [Motor](../../components/vehicle-controller.md#motor):
 
 - Raise **Tire friction**, up to 3, for more grip.
 - Raise **Anti-roll** to keep the body flat in corners. 1 removes the body roll.
@@ -79,16 +79,16 @@ EVP parameters describe the vehicle's behavior, not real-world specifications. Y
 Start from the most similar shipped vehicle, then:
 
 Suspension and center of mass height
-:   Stiffer suspension, shorter **Suspension Distance** and a lower center of mass for sports cars. Softer suspension, longer travel and a higher center of mass for family cars and pickups.
+:   Stiffer suspension, shorter **Suspension Distance** and a lower center of mass for sports cars. Softer suspension, longer travel and a higher center of mass for family cars and pickups. See [WheelCollider settings](../../components/vehicle-controller.md#wheelcollider-settings).
 
 Drive force and curve
-:   More **Max Drive Force** for quick sports cars, less for regular street cars. A low **Force Curve Shape** for a realistic feel, a high one for arcade: the Sport Coupe vehicles use 0.3 to 0.42, the L200 vehicles 0.6 to 0.8.
+:   In [Motor](../../components/vehicle-controller.md#motor): more **Max Drive Force** for quick sports cars, less for regular street cars. A low **Force Curve Shape** for a realistic feel, a high one for arcade: the Sport Coupe vehicles use 0.3 to 0.42, the L200 vehicles 0.6 to 0.8.
 
 Top speed
-:   **Max Speed Forward** and **Aerodynamic Drag** together set the top speed on a flat road.
+:   **Max Speed Forward** and **Aerodynamic Drag**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), together set the top speed on a flat road.
 
 Vehicle Balance
-:   Distributes the parameters between the front and rear wheels. Use it to compensate or enforce behaviors, for example a rear **Brake Balance** for oversteer under braking.
+:   [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance) distributes the parameters between the front and rear wheels. Use it to compensate or enforce behaviors, for example a rear **Brake Balance** for oversteer under braking.
 
 Center of mass position
-:   Has a great influence on the handling. Match the springs to the weight distribution: stiffer springs on the axle that carries more weight.
+:   **Position** in [Center of Mass](../../components/vehicle-controller.md#center-of-mass) has a great influence on the handling. Match the springs to the weight distribution: stiffer springs on the axle that carries more weight.

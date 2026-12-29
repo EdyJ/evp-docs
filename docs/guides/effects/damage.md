@@ -12,9 +12,9 @@
 
 `VehicleDamage` deforms three lists, the fields at the top of [VehicleDamage](../../components/vehicle-damage.md). Any of them may stay empty.
 
-- **Meshes**: the body parts to dent, such as body, hood and doors. Leave out the wheels.
-- **Colliders**: the body `MeshCollider`s, so later contacts use the dented shape. Each impact costs time to rebuild them.
-- **Nodes**: the `WheelCollider` transforms, so damage changes the handling, and other parts that follow the impacts. The Sport Coupe includes its steering wheel.
+- **Meshes**: body, hood and doors. Leave out the wheels.
+- **Colliders**: the body `MeshCollider`s. Each one adds time to every impact: see [Impacts cause lag](#impacts-cause-lag).
+- **Nodes**: the `WheelCollider` transforms, for damage that changes the handling, and parts such as the steering wheel, as in `Sport Coupe`.
 
 !!! example "Image: VehicleDamage Inspector"
 
@@ -25,7 +25,7 @@
 ## Set up damage
 
 1. Add **VehicleDamage** to the vehicle root.
-2. Drag the body objects with a Mesh Filter onto **Meshes**.
+2. Drag the body objects with a Mesh Filter onto **Meshes**, at the top of [VehicleDamage](../../components/vehicle-damage.md).
 3. Optional: drag the body Mesh Colliders onto **Colliders**.
 4. Optional: drag the `WheelCollider` objects onto **Nodes**.
 5. Enable **Read/Write** in the models of those meshes (below).
@@ -47,18 +47,18 @@ The amount of damage is set by the fields below the lists in [VehicleDamage](../
 
 - Light knocks without dents: raise **Min Velocity**. The package vehicles use 2.25 to 2.5 m/s.
 - Holes in the mesh: lower **Max Vertex Fracture**.
-- Vehicle undrivable after a few hits: lower **Node Damage Radius** and **Node Rotation Rate**, or remove the wheel colliders from **Nodes**.
+- Vehicle undrivable after a few hits: lower **Node Damage Radius** and **Node Rotation Rate** for less rotation of the nodes, and **Max Displacement** for less offset, which also limits the body dents. Or remove the wheel colliders from **Nodes**.
 
 The damage values `VehicleDamage` exposes to scripts are levels, not percentages. `meshDamage` and `nodeDamage` add up with each impact, with no upper limit. All of them return to 0 when the vehicle is repaired. To build vehicle health on top of them, see [Impacts, damage and vehicle health](../../scripting/impacts-damage.md#vehicle-health).
 
 ## Repair
 
-- The Repair action of `VehicleInput` (<kbd>R</kbd>, gamepad Select) starts a gradual repair at **Vertex Repair Rate**. When the vertices are back, the nodes and colliders return to their exact original state.
+- The Repair action of `VehicleInput` (<kbd>R</kbd>, gamepad Select) starts a gradual repair at **Vertex Repair Rate** of [VehicleDamage](../../components/vehicle-damage.md). When the vertices are back, the nodes and colliders return to their exact original state.
 - From scripts, `Repair` repairs gradually and `RepairImmediate` at once.
 
 ## Impacts cause lag
 
-Deforming **Colliders** recomputes their collision meshes on each impact, which is expensive. If impacts cause a noticeable lag, remove the colliders from **Colliders**: the meshes still dent.
+Deforming **Colliders** recomputes their collision meshes on each impact, which is expensive. If impacts cause a noticeable lag, remove the colliders from **Colliders** of [VehicleDamage](../../components/vehicle-damage.md): the meshes still dent.
 
 ## See also
 

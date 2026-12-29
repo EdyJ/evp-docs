@@ -49,7 +49,7 @@ The gears, the rpm range and the pitch and volume at each end are in the [Engine
 
 ## Match the engine sound to a vehicle
 
-Set the values in this order:
+Set the values of [Engine](../../components/vehicle-audio.md#engine) in this order:
 
 1. Pitch range: **Idle Pitch** and **Max Pitch**, so the clip sounds right at idle and at the highest rpm.
 2. Rpm range: **Idle Rpm** and **Max Rpm**.
@@ -58,11 +58,11 @@ Set the values in this order:
 
     (**Gear Up Rpm** − **Idle Rpm**) + (**Gears** − 2) × (**Gear Up Rpm** − **Gear Down Rpm**)
 
-    With the Sport Coupe values below, 16600 rpm. The rpm of a wheel is speed / (2π × radius) × 60: a wheel of 0.33 m radius at 40 m/s (144 km/h) turns at 1158 rpm. A ratio of 16600 / 1158 ≈ 14.3 starts the top gear at that speed.
+    With the `Sport Coupe` values below, 16600 rpm. The rpm of a wheel is speed / (2π × radius) × 60: a wheel of 0.33 m radius at 40 m/s (144 km/h) turns at 1158 rpm. A ratio of 16600 / 1158 ≈ 14.3 starts the top gear at that speed.
 
 5. Drive and check the gear changes. The telemetry (<kbd>Y</kbd>) shows the simulated gear and rpm in its "Audio gear/rpm" line.
 
-The Sport Coupe uses **Idle Rpm** 2000, **Max Rpm** 9000, **Max Pitch** 2, **Gears** 7, **Gear Down Rpm** 5400, **Gear Up Rpm** 7600 and **Wheels To Engine Ratio** 13.6.
+The `Sport Coupe` uses **Idle Rpm** 2000, **Max Rpm** 9000, **Max Pitch** 2, **Gears** 7, **Gear Down Rpm** 5400, **Gear Up Rpm** 7600 and **Wheels To Engine Ratio** 13.6.
 
 [Engine Extras](../../components/vehicle-audio.md#engine-extras) adds two layers that follow the same rpm: the turbo, with a dump clip on gear changes up and throttle releases, and the transmission whine.
 

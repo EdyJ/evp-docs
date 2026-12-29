@@ -51,7 +51,7 @@ The entries of the `Ground Materials` prefab:
 1. Create a physics material: **Assets > Create > Physics Material**.
 2. Assign it to the colliders of that surface.
 3. In the `Ground Materials` instance of the scene, add an element to **Ground Materials** and assign the physics material to **Physic Material**.
-4. Set **Grip**, **Drag** and **Surface Type**.
+4. Set **Grip**, **Drag** and **Surface Type**, in [Ground Materials](../../components/ground-material-manager.md#ground-materials).
 5. Assign a **Marks Renderer** and a **Particle Emitter** from the children of `Ground Materials`, or new ones ([Tire marks](tire-marks-smoke.md#tire-marks), [Smoke and dust](tire-marks-smoke.md#smoke-and-dust)).
 
 The friction values of the physics material act on the vehicle body when it scrapes the ground, not on the tires. Tire grip comes from **Grip**.

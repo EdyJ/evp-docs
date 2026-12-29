@@ -19,7 +19,7 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 - Drop a vehicle prefab in your scene and hit Play.
 - [Rig your own 3D models](../guides/vehicles/create-vehicle.md) in minutes.
 - Seven vehicle prefabs with very different specifications and handling: sport coupes, a drift coupe, pickups and a bus.
-- [Demo scenes](../get-started/demo-scenes.md) in The City: multiple vehicles, a simple scene and a drift scene.
+- [Demo scenes](../get-started/demo-scenes.md) in `The City`: multiple vehicles, a simple scene and a drift scene.
 
 ## Effects
 

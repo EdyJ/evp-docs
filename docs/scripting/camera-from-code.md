@@ -16,7 +16,7 @@ Set `target` to the Transform to follow. The active mode resets for the new targ
 cameraController.target = vehicle.transform;
 ```
 
-Any Transform works: see **Target** in [VehicleCameraController](../components/vehicle-camera-controller.md) for what a target without `VehicleController` loses.
+Any Transform works: see [Target](../components/vehicle-camera-controller.md#target) for what a target without `VehicleController` loses.
 
 To switch the player among several vehicles, [VehicleManager](../components/vehicle-manager.md) retargets the camera with the selection: call [`SelectVehicle()`](../components/vehicle-manager.md#selectvehicle) instead.
 

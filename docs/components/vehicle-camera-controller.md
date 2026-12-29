@@ -20,7 +20,7 @@ Moves a camera rig around a target in one of five modes: Onboard, Chase, Orbit, 
 **Mode** (`mode`)
 :   Active camera mode. See [`Mode`](#mode). A change takes effect in the controller's next `LateUpdate`, in the same frame when set from `Update`: the previous mode is left, and the new one starts from a reset.
 
-**Target** (`target`)
+**Target** (`target`) { #target }
 :   Transform the camera follows. Any transform works; with a `VehicleController` the Chase and Orbit cameras collide with the scenery. A change resets the active mode for the new target. Empty: Onboard, Chase and Orbit don't move the camera, and Spectator doesn't aim it.
 
 **Use Unscaled Time** (`useUnscaledTime`)
@@ -57,7 +57,7 @@ First-person view from the **Onboard View** of the target's `VehicleCameraSetup`
 
 ## Chase
 
-Behind the vehicle, aligned with its horizontal velocity. Below 1 m/s the camera keeps its last heading. While Look Back is held, the camera moves ahead of the vehicle and looks back. The look-around swings the camera around the focus position: looking up lowers the camera. Distance, height and damping come from the target's Settings. The look-around also follows at its **Chase Damping**.
+Behind the vehicle, aligned with its horizontal velocity. Below 1 m/s the camera keeps its last heading. While Look Back is held, the camera moves ahead of the vehicle and looks back. The look-around swings the camera around the focus position: looking up lowers the camera. Distance, height and damping come from the target's [Settings](vehicle-camera-setup.md#settings); the look-around also follows at their **Chase Damping**.
 
 **Aim Height Ratio** (`chase.aimHeightRatio`)
 :   Height of the aim point above the focus position, as a ratio of **Chase Height**. 0 aims at the focus position; higher values aim above it, so the vehicle sits lower on screen.

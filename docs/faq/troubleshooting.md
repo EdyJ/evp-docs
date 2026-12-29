@@ -70,13 +70,13 @@ See also [Upgrading from EVP 5](index.md#upgrading-from-evp-5).
 
 **Cause:** the `WheelCollider` transforms are in **Nodes** of `VehicleDamage`, and the impact moved and rotated them. The handling changes with the wheel positions and angles.
 
-**Fix:** repair the vehicle (<kbd>R</kbd>) to restore the wheels. For less effect per impact, lower **Node Damage Radius** and **Node Rotation Rate**. For damage with no effect on the handling, remove the `WheelCollider` transforms from **Nodes**.
+**Fix:** repair the vehicle (<kbd>R</kbd>) to restore the wheels. For less rotation per impact, lower **Node Damage Radius** and **Node Rotation Rate**. For less offset, lower **Max Displacement**, which also limits the body dents. For damage with no effect on the handling, remove the `WheelCollider` transforms from **Nodes**.
 
 → [Amount of damage](../guides/effects/damage.md#amount-of-damage)
 
 ### Impacts don't deform the vehicle
 
-**Symptom:** the vehicle has `VehicleDamage`, but impacts don't dent the body or its colliders.
+**Symptom:** the vehicle has `VehicleDamage`, but impacts don't dent the body or its colliders, and each impact logs errors in the Console.
 
 **Cause:** the models in **Meshes** or **Colliders** of `VehicleDamage` don't have **Read/Write** enabled.
 

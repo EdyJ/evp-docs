@@ -126,7 +126,7 @@ Enter Play mode. The vehicle rests level on its wheels, the wheels roll forward 
 
 `VehicleController` disables itself and logs the reason when the rig is incomplete:
 
-- "The wheels property is empty": fill the **Wheels** list.
+- "The wheels property is empty": fill the [Wheels](../../components/vehicle-controller.md#wheels) list.
 - "A WheelCollider is missing in the list of wheels": an element has no **Wheel Collider**.
 
 The warning "caliper (…) should not be child of wheel" means a **Caliper Transform** is a child of its **Wheel Transform**.

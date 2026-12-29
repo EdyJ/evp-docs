@@ -34,10 +34,10 @@ Each `TireMarksRenderer` builds one mesh with the marks of all vehicles on its s
 
 Marks are placed on the collider the wheel touches, **Ground Offset** above it. When a visible road mesh sits above that collider, the marks are hidden under the road.
 
-- Raise **Ground Offset** of the renderer until the marks show over the road.
+- Raise **Ground Offset** of the [TireMarksRenderer](../../components/tire-marks-renderer.md) until the marks show over the road.
 - Or give the road mesh its own collider, so the wheels touch it.
 
-If no marks appear at all, check that the vehicle has `VehicleTireEffects`, that the entry of the surface has a **Marks Renderer**, and that the slip exceeds **Min Slip**.
+If no marks appear at all, check that the vehicle has `VehicleTireEffects`, that the entry of the surface has a **Marks Renderer**, and that the slip exceeds **Min Slip** of [VehicleTireEffects](../../components/vehicle-tire-effects.md).
 
 ## Smoke and dust
 
@@ -51,7 +51,7 @@ A `TireParticleEmitter` drives the `ParticleSystem` in its GameObject: it stops 
 
 Tire marks and smoke are the costliest part of a vehicle. On mobile and with many vehicles:
 
-- Lower **Max Marks** of the renderers, and **Emission Rate** and **Max Lifetime** of the emitters.
+- Lower **Max Marks** of each [TireMarksRenderer](../../components/tire-marks-renderer.md), and **Emission Rate** and **Max Lifetime** of each [TireParticleEmitter](../../components/tire-particle-emitter.md).
 - Disable `VehicleTireEffects` on distant vehicles.
 
 See [Many vehicles and performance](../../scripting/recipes/performance.md#tire-marks-and-smoke).

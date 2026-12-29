@@ -4,14 +4,14 @@ Set the braking power, how the wheels slide or lock when braking, and the drivin
 
 ## Brake force
 
-- **Max Brake Force** applies to each wheel marked **Brake**. **Brake Balance**, in [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance), shares it between front and rear. The shipped vehicles use a **Brake Balance** of 0.5 to 0.9.
-- **Rolling resistance**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup), brakes each wheel that gets no throttle or brake input: all wheels when coasting, and also the wheels without **Drive** under throttle. Raise it for the vehicle to coast to a stop sooner.
+- **Max Brake Force**, in [Brakes](../../components/vehicle-controller.md#brakes), applies to each wheel marked **Brake**. **Brake Balance**, in [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance), shares it between front and rear. The shipped vehicles use a **Brake Balance** of 0.5 to 0.9.
+- **Rolling resistance**, in [Vehicle Setup](../../components/vehicle-controller.md#vehicle-setup): raise it for the vehicle to coast to a stop sooner.
 
 Braking is limited by the grip: past it, more force only makes the wheels slide.
 
 ## Wheel slip when braking
 
-**Brake Mode** sets how far a braked wheel may slide over the ground.
+**Brake Mode**, in [Brakes](../../components/vehicle-controller.md#brakes), sets how far a braked wheel may slide over the ground.
 
 - Brakes that react the same at any speed: **Brake Mode** Slip, as the Sport Coupe vehicles with **Max Brake Slip** 2.
 - Brakes that lock the wheels fully, as real brakes do: **Brake Mode** Ratio with **Max Brake Ratio** 1, as the L200 vehicles.
@@ -19,15 +19,17 @@ Braking is limited by the grip: past it, more force only makes the wheels slide.
 
 ## Handbrake
 
-The wheels marked **Handbrake** brake with the handbrake input, with the force of the brakes and their own mode: **Handbrake Mode**, with **Max Handbrake Slip** or **Max Handbrake Ratio**.
+The wheels marked **Handbrake** brake with the handbrake input, with the force of the brakes and their own mode in [Brakes](../../components/vehicle-controller.md#brakes): **Handbrake Mode**, with **Max Handbrake Slip** or **Max Handbrake Ratio**.
 
 If the handbrake doesn't lock the wheels, set **Handbrake Mode** to Ratio and **Max Handbrake Ratio** to 1, as in `Sport Coupe`: see [Troubleshooting](../../faq/troubleshooting.md#the-handbrake-doesnt-lock-the-wheels).
 
 ## Driving aids
 
-Each aid has a toggle and a ratio, from no effect to full effect. The `Sport Coupe` has all four on.
+**Traction Control**, **Brake Assist**, **Steering Limit** and **Steering Assist**, in [Driving Aids](../../components/vehicle-controller.md#driving-aids), each have a toggle and a ratio, from no effect to full effect. The `Sport Coupe` has all four on.
 
 ## Common setups
+
+The parameters are in the [Brakes](../../components/vehicle-controller.md#brakes), [Vehicle Balance](../../components/vehicle-controller.md#vehicle-balance) and [Driving Aids](../../components/vehicle-controller.md#driving-aids) groups, and **Handbrake** in each element of [Wheels](../../components/vehicle-controller.md#wheels).
 
 | Goal | Setup |
 |---|---|
