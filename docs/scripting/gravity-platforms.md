@@ -22,7 +22,7 @@ vehicle.customGravity = gravity;
 vehicle.cachedRigidbody.AddForce(gravity, ForceMode.Acceleration);
 ```
 
-[`ResetVehicle()`](../components/vehicle-controller.md#resetvehicle) lifts the vehicle against the gravity, but puts it upright relative to the world vertical. Under a gravity in another direction, place and rotate the vehicle from your script instead: see [Respawn](reset-pause.md#respawn).
+[`ResetVehicle()`](../components/vehicle-controller.md#resetvehicle) follows the gravity too: it puts the vehicle upright relative to the gravity and lifts it against it.
 
 ## Moving platforms
 

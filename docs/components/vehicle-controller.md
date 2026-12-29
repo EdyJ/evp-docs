@@ -325,7 +325,7 @@ Two commands in the context menu of the component (the **⋮** button or a right
 :   `void SingleStep()`. While [`paused`](#paused), advances the controller one physics step and one frame.
 
 `ResetVehicle()` { #resetvehicle }
-:   `void ResetVehicle()`. Puts the vehicle upright with its current heading, 1.6 m above its position, with zero velocity. Does nothing while the component is disabled.
+:   `void ResetVehicle()`. Puts the vehicle upright relative to the gravity with its current heading, 1.6 m above its position, with zero velocity. Does nothing while the component is disabled.
 
 `invertVisualWheelSpinDirection` { #invertvisualwheelspindirection }
 :   `bool`. Reverses the spin direction of the wheel meshes.

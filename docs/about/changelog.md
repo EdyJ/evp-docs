@@ -60,6 +60,7 @@
 - Fixed the camera turning in the wrong direction on fast rotations in the Orbit and Free modes
 - Fixed the starting angle of the Orbit and Free modes when the camera is looking up
 - Fixed the Chase camera when the time scale is zero and `useUnscaledTime` is disabled
+- Fixed `ResetVehicle` putting the vehicle upright relative to the world vertical instead of the gravity
 
 ### Breaking changes
 
