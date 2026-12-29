@@ -135,7 +135,7 @@ Home and About pages: feature lists, external store, demo and social links.
 - Internal links are relative links to `.md` files, so the strict build validates them: `[Drift](../handling/drift.md)`, `[speed](../../components/vehicle-controller.md#speed)`.
 - Link to the section or API member that holds the detail. Link to the page only when the whole page is the target.
 - Link text names the target page or control, not "click here".
-- External links are plain Markdown links.
+- External links are plain Markdown links; `extra.js` opens them in a new window.
 
 ### Images
 
@@ -225,7 +225,7 @@ A `youtube-nocookie.com` iframe with the class `evp-video` (full width, 16:9), o
 
 ## Theme, CSS and JS
 
-- Stock Zensical theme; branding in `zensical.toml` only.
+- Stock Zensical theme. Branding: logo, favicon and palette in `zensical.toml`; the custom palette colors, the page backgrounds and the logo size in `extra.css`.
 - Custom CSS and JS go in `docs/stylesheets/extra.css` and `docs/javascripts/extra.js`, both registered in `zensical.toml`.
 
 ## What not to do

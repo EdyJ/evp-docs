@@ -43,7 +43,7 @@ nav = [
     ] },
     { "Input" = [
       { "Player input options" = "guides/input/player-input.md" },
-      { "Bindings, gamepads and steering wheels" = "guides/input/bindings.md" },
+      { "Bindings and gamepads" = "guides/input/bindings.md" },
       { "Touch controls" = "guides/input/touch-controls.md" },
     ] },
     { "Camera" = [
@@ -110,9 +110,10 @@ nav = [
       { "Many vehicles and performance" = "scripting/recipes/performance.md" },
     ] },
   ] },
-  { "FAQ" = [
+  { "FAQ & Troubleshooting" = [
     { "FAQ" = "faq/index.md" },
     { "Troubleshooting" = "faq/troubleshooting.md" },
+    { "Ask a question" = "faq/ask.md" },
   ] },
 ]
 
@@ -121,10 +122,11 @@ extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
 language = "en"
-logo = "assets/evp-icon.png"
+logo = "assets/evp-logo.png"
 favicon = "assets/evp-icon.png"
 features = [
   "navigation.tabs",
+  "navigation.tabs.sticky",
   "navigation.sections",
   "navigation.path",
   "navigation.top",
@@ -135,16 +137,16 @@ features = [
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "deep orange"
-accent = "deep orange"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "deep orange"
-accent = "deep orange"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to light mode"
 

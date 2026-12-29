@@ -1,4 +1,4 @@
-# Bindings, gamepads and steering wheels
+# Bindings and gamepads
 
 EVP reads player input through the Input System. Each component has action fields that reference actions of `Assets/EVP6/Settings/EVP Input Actions.inputactions`, which binds keyboard, mouse and gamepad. To change a binding, edit a copy of that asset or assign your own actions.
 

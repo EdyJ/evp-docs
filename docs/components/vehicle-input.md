@@ -109,7 +109,7 @@ The default bindings are listed in [Demo scenes and controls](../get-started/dem
 ## Guides
 
 - [Player input options](../guides/input/player-input.md)
-- [Bindings, gamepads and steering wheels](../guides/input/bindings.md)
+- [Bindings and gamepads](../guides/input/bindings.md)
 - [Touch controls](../guides/input/touch-controls.md)
 - [Several vehicles](../get-started/multiple-vehicles.md)
 

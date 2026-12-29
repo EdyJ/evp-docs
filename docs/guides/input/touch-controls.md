@@ -44,5 +44,5 @@ For controls that aren't Input System devices (sliders, a steering wheel image, 
 
 ## See also
 
-- [Bindings, gamepads and steering wheels](bindings.md)
+- [Bindings and gamepads](bindings.md)
 - [VehicleInput](../../components/vehicle-input.md)

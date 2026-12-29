@@ -6,7 +6,7 @@ Hand-written documentation site for **Edy's Vehicle Physics (EVP)**: an easy to 
 
 This repository holds **documentation sources only**, not the EVP product code or Unity package.
 
-The site is being rewritten for EVP 6. Every page of the layout exists as a stub holding its brief until it is written. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
+The site is rewritten for EVP 6. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
 
 Authoring standards: `CODING_STANDARDS.md`.
 
@@ -14,17 +14,17 @@ Authoring standards: `CODING_STANDARDS.md`.
 
 | Item | Detail |
 |------|--------|
-| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding (logo, favicon, deep orange palette) |
+| Generator | [Zensical](https://zensical.org/), stock theme with EVP branding: wide logo in the header and the drawer, icon as favicon, custom primary and accent colors from the logo |
 | Config | `zensical.toml` at repo root, settings under `[project]` |
 | Python | 3.11 or later; packages pinned in `requirements.txt` |
-| Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`), sidebar sections (`navigation.sections`) and breadcrumbs (`navigation.path`). Pages hide a sidebar with `hide: [navigation]` or `hide: [toc]` in their front matter |
+| Navigation | `nav` in `zensical.toml`; tabs (`navigation.tabs`) that stay visible on scroll (`navigation.tabs.sticky`), sidebar sections (`navigation.sections`) and breadcrumbs (`navigation.path`). Pages hide a sidebar with `hide: [navigation]` or `hide: [toc]` in their front matter |
 | Plugins | `search`, `glightbox` (click-to-zoom images), `redirects` (built-in) |
 | Markdown extensions | `admonition`, `pymdownx.details`, `attr_list`, `def_list`, `md_in_html`, `tables`, `abbr`, `toc` with permalinks |
 | Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
 | Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
-| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS highlights the active tab in the accent color, as the sidebar does, hides the footer, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), fits three cards per row on Shipped games (`evp-games`), and sizes video iframes full width at 16:9 (`evp-video`); the JS turns the header site name into a link to Home. The Demo page adds its run and fullscreen buttons here |
-| Palette | Light and dark schemes, following the system preference, with a header toggle |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS defines the custom palette colors and the page backgrounds, sizes the wide logo in the header and the drawer and hides the site name it spells, highlights the active tab in the link color, as the sidebar does, hides the footer and leaves a 5rem space below the page content in its place, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), fits three cards per row on Shipped games (`evp-games`), and sizes video iframes full width at 16:9 (`evp-video`); the JS turns the header site name into a link to Home and opens links to other sites in a new window. The Demo page adds its run and fullscreen buttons here |
+| Palette | Light and dark schemes, following the system preference, with a header toggle. `primary` and `accent` are `custom`, set in `extra.css` from the logo colors: primary `#ce4428`, accent `#f26822`; softer page backgrounds than the stock ones, `#f2f0ed` in the light scheme and `#1d1f25` in the dark one, with code blocks to match; links are `#bc3e25` in the light scheme and `#f26822` in the dark one, both above 4.5:1 contrast on the page background |
 | Analytics | None |
 
 **Build / serve:**
@@ -50,8 +50,8 @@ docs/                   # All page content and images
   guides/               # Guides tab: vehicles/, handling/, input/, camera/, effects/
   components/           # Components tab: index.md (overview) and one page per component
   scripting/            # Scripting tab: index.md (overview), basics pages, recipes/
-  faq/                  # FAQ tab: index.md (FAQ), troubleshooting.md
-  assets/               # evp-icon.png (icon only: header logo, favicon); evp-logo.png (wide, not yet used); asset-store-badge.png (Unity's official badge, linked from Home)
+  faq/                  # FAQ & Troubleshooting tab: index.md (FAQ), troubleshooting.md, ask.md
+  assets/               # evp-icon.png (icon only: favicon); evp-logo.png (wide: header and drawer logo); asset-store-badge.png (Unity's official badge, linked from Home)
   stylesheets/extra.css # Custom CSS
   javascripts/extra.js  # Custom JS
 requirements.txt        # Pinned Python packages
@@ -63,7 +63,7 @@ README.md               # Contributor note and build instructions
 
 ## Information architecture
 
-Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**, **Scripting**, **FAQ**. The layout was approved on ticket #58 (EVP issue tracker).
+Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**, **Scripting**, **FAQ & Troubleshooting**. The layout was approved on ticket #58 (EVP issue tracker).
 
 | Tab | Sidebar |
 |-----|---------|
@@ -72,9 +72,9 @@ Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**,
 | Guides | Vehicles · Handling · Input · Camera · Effects and surfaces |
 | Components | Overview · Vehicle · Scene · Ground materials · Extra; one page per runtime component in `Assets/EVP6/Scripts` outside `Tools/` and `Editor/` |
 | Scripting | Basics · Recipes |
-| FAQ | FAQ, Troubleshooting |
+| FAQ & Troubleshooting | FAQ, Troubleshooting, Ask a question |
 
-- Home (`index.md`) is not in the nav. The header logo and site name link to it.
+- Home (`index.md`) is not in the nav. The header logo links to it; below 76.25 em, where the header shows the site name in place of the logo, the site name does.
 - There are no separate API pages: each component page ends with an **API** section, and the Scripting pages link to it.
 - The FAQ entry "Upgrading from EVP 5" has the anchor `faq/#upgrading-from-evp-5`. Home, Installation, Changelog and Troubleshooting link to it, and the edy.es upgrade notes redirect to it.
 - The controls table is in `get-started/demo-scenes.md` › Controls. Other pages link to it; `about/demo.md` keeps its own copy for visitors.

@@ -200,7 +200,7 @@ The default bindings are listed in [Demo scenes and controls](../get-started/dem
 
 - [Camera modes](../guides/camera/camera-modes.md)
 - [Per-vehicle views](../guides/camera/vehicle-views.md)
-- [Bindings, gamepads and steering wheels](../guides/input/bindings.md)
+- [Bindings and gamepads](../guides/input/bindings.md)
 - [Control the camera from code](../scripting/camera-from-code.md)
 
 ## API

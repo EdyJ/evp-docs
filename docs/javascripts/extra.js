@@ -8,6 +8,12 @@
   title.replaceChildren(link);
 })();
 
+document.querySelectorAll("a[href^='http']").forEach(function (link) {
+  if (link.hostname === location.hostname) return;
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+
 // data-width and data-height are the largest size of the demo in CSS pixels; it shrinks to fit narrower pages.
 // The demo build renders at the size of its frame, so the frame is never scaled.
 document.querySelectorAll(".evp-demo").forEach(function (demo) {
