@@ -6,7 +6,7 @@ Hand-written documentation site for **Edy's Vehicle Physics (EVP)**: an easy to 
 
 This repository holds **documentation sources only**, not the EVP product code or Unity package.
 
-The site is rewritten for EVP 6. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
+The site documents EVP 6. The previous MkDocs site and its content remain readable in the history at commit `c217d99`.
 
 Authoring standards: `CODING_STANDARDS.md`.
 
@@ -113,7 +113,7 @@ The `redirects` plugin maps the paths of the previous site to their new pages:
 - `Dockerfile` has two stages: `python:3.15-slim` installs `requirements.txt` and runs `zensical build`; `lipanski/docker-static-website` serves `site/` with `busybox-httpd` on port 3001.
 - `.dockerignore` admits only `requirements.txt`, `zensical.toml` and `docs`. Update it when the Dockerfile copies other paths.
 - `.github/workflows/docker.yml` publishes `ghcr.io/<repository>` on pushes to `master`, `v*` tags and manual dispatch, tagged `latest` (default branch), `sha-<commit>` and the git tag.
-- Deploying that image to the host is outside this repo.
+- The host serves the `latest` image and polls the registry for new ones: a push to `master` goes live without further steps. The host setup is outside this repo.
 
 ## Versioning and localization
 
