@@ -120,6 +120,16 @@ Each entry is a heading, then symptom, cause and fix.
 Home and About pages: feature lists, external store, demo and social links.
 
 - Home uses grid cards (`<div class="grid cards" markdown>`) for its entry links.
+- The social links are an icon row: on Home centered under the Asset Store badge, on About › Support under **Follow us**. X, Instagram, TikTok and LinkedIn, in this order. Each icon is an `<a>` with the platform name as `aria-label` and `title`, and its icon class:
+
+    ```html
+    <p class="evp-social" markdown>
+    <a class="evp-social__x" href="https://x.com/VehiclePhysics" aria-label="X" title="X"></a>
+    ...
+    </p>
+    ```
+
+    Home adds `evp-social--center`. The icons are single-color SVGs in `docs/assets/social/`, with the `viewBox` cropped to the glyph.
 - `about/changelog.md` is a verbatim copy of the package changelog, `Assets/EVP6/Edy's Vehicle Physics - Changelog.md`, below the page's H1 and its note on upgrading from EVP 5. It is updated on each package release.
 
 ## File and folder naming

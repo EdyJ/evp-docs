@@ -23,6 +23,13 @@ Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease 
 [![Available on the Asset Store](assets/asset-store-badge.png){ .off-glb width="200" }](https://u3d.as/1Ba)
 { .evp-badge }
 
+<p class="evp-social evp-social--center" markdown>
+<a class="evp-social__x" href="https://x.com/VehiclePhysics" aria-label="X" title="X"></a>
+<a class="evp-social__instagram" href="https://www.instagram.com/vehiclephysics/" aria-label="Instagram" title="Instagram"></a>
+<a class="evp-social__tiktok" href="https://www.tiktok.com/@vehiclephysics" aria-label="TikTok" title="TikTok"></a>
+<a class="evp-social__linkedin" href="https://www.linkedin.com/company/vehiclephysics/" aria-label="LinkedIn" title="LinkedIn"></a>
+</p>
+
 !!! note "Edy's Vehicle Physics is designed for gameplay"
 
     For realistic vehicle simulation, with every part of the vehicle modeled from real-world parameters, see [Vehicle Physics Pro](https://vehiclephysics.com) and [EVP and VPP](about/evp-and-vpp.md).
@@ -68,7 +75,3 @@ Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease 
     Frequent questions and troubleshooting.
 
 </div>
-
-## Follow us
-
-[X](https://x.com/VehiclePhysics) · [Instagram](https://www.instagram.com/vehiclephysics/) · [TikTok](https://www.tiktok.com/@vehiclephysics)

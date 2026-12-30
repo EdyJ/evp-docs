@@ -125,6 +125,45 @@
   text-align: center;
 }
 
+.md-typeset .evp-social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+/* The space below matches the space between the badge and the row above it. */
+.md-typeset .evp-social--center {
+  justify-content: center;
+  margin-bottom: 1.8rem;
+}
+
+.md-typeset .evp-social a {
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--md-typeset-color);
+  mask: var(--evp-social-icon) center / contain no-repeat;
+}
+
+.md-typeset .evp-social a:hover,
+.md-typeset .evp-social a:focus {
+  background-color: var(--md-typeset-a-color);
+}
+
+.md-typeset .evp-social__x {
+  --evp-social-icon: url("../assets/social/x.svg");
+}
+
+.md-typeset .evp-social__instagram {
+  --evp-social-icon: url("../assets/social/instagram.svg");
+}
+
+.md-typeset .evp-social__tiktok {
+  --evp-social-icon: url("../assets/social/tiktok.svg");
+}
+
+.md-typeset .evp-social__linkedin {
+  --evp-social-icon: url("../assets/social/linkedin.svg");
+}
+
 /* Three columns at the widest content; the theme's 16rem minimum fits only two. */
 .md-typeset .grid.evp-games {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

@@ -27,4 +27,9 @@ Write to [info@vehiclephysics.com](mailto:info@vehiclephysics.com) with a descri
 
 ## Follow us
 
-[X](https://x.com/VehiclePhysics) · [Instagram](https://www.instagram.com/vehiclephysics/) · [TikTok](https://www.tiktok.com/@vehiclephysics)
+<p class="evp-social" markdown>
+<a class="evp-social__x" href="https://x.com/VehiclePhysics" aria-label="X" title="X"></a>
+<a class="evp-social__instagram" href="https://www.instagram.com/vehiclephysics/" aria-label="Instagram" title="Instagram"></a>
+<a class="evp-social__tiktok" href="https://www.tiktok.com/@vehiclephysics" aria-label="TikTok" title="TikTok"></a>
+<a class="evp-social__linkedin" href="https://www.linkedin.com/company/vehiclephysics/" aria-label="LinkedIn" title="LinkedIn"></a>
+</p>
