@@ -15,7 +15,7 @@ Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease 
 
 ## What EVP is
 
-- Vehicle physics designed for gameplay, built on Unity's `WheelCollider`.
+- Vehicle physics designed for gameplay, ease of use, and realistic behavior, like vehicles in GTA.
 - Handling configured directly with gameplay parameters: top speed, drive force, tire friction, balance, driving aids.
 - A single `VehicleController` component for a working vehicle, plus optional components for input, audio, damage, tire effects and camera.
 - Full C# source code.
