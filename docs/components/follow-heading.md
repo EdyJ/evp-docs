@@ -1,0 +1,22 @@
+# FollowHeading
+
+Steers the vehicle toward a compass heading. Goes on the vehicle root, with `VehicleController`.
+
+Every physics step it adds to the vehicle's [`steerInput`](vehicle-controller.md#vehicle-controls) a steering proportional to the heading error, reaching full steering at the **Max Steer Angle** of the vehicle. It adds to the input, so the vehicle needs a component that writes `steerInput` every physics step before it, such as [VehicleInput](vehicle-input.md); `FollowHeading` adds its correction on top. Without one, the correction keeps accumulating.
+
+![FollowHeading Inspector with its default values](../img/components/follow-heading-inspector.png)
+
+**Heading** (`heading`)
+:   Degrees, −180 – 180. Heading to follow. 0 is world +Z ("north"); positive values turn clockwise, seen from above.
+
+## Execution order
+
+`FollowHeading` runs at −200, set in its import settings: after `VehicleInput` and before `VehicleController`. A script that writes `steerInput` in place of `VehicleInput` must also run before `FollowHeading`. See [Execution order](../scripting/index.md#execution-order).
+
+## Guides
+
+- [AI drivers and path following](../scripting/recipes/ai-drivers.md)
+
+## API
+
+`FollowHeading` has no public members other than its Inspector fields.

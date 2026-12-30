@@ -1,0 +1,62 @@
+# Player input options
+
+`VehicleInput` on the vehicle root reads the `Vehicle` actions, smooths each input and writes the inputs of the `VehicleController`. Its options decide how the pedals turn into throttle, brake and reverse. The options are the fields at the top of [VehicleInput](../../components/vehicle-input.md) and its [Auto Reverse](../../components/vehicle-input.md#auto-reverse) foldout.
+
+![VehicleInput Inspector of the Sport Coupe, with Auto Reverse expanded, the smoothing rates and the action fields](../../img/components/vehicle-input-inspector.png)
+
+## Auto Reverse
+
+The package vehicles have **Auto Reverse** enabled: see [Auto Reverse](../../components/vehicle-input.md#auto-reverse) for how the pedals pick the driving direction.
+
+For **Throttle** to drive forward at once while reversing, without braking to a stop first, enable **Direct Throttle**.
+
+To reverse only with **Throttle** while the **Reverse** action is held (<kbd>Ctrl</kbd>, gamepad Button East), disable **Auto Reverse**.
+
+## Stop fully before reversing
+
+Choose one:
+
+- Enable **Latch Stop** under [Auto Reverse](../../components/vehicle-input.md#auto-reverse): brake to a stop, release **Brake**, press it again to reverse.
+- Or disable **Auto Reverse**: reverse needs the **Reverse** action held with **Throttle**.
+
+Raising **Delay** also lengthens the stop before **Brake** reverses, up to 1 s.
+
+## Brake Hold
+
+The package vehicles have [Brake Hold](../../components/vehicle-input.md#brake-hold) enabled, so they don't roll on slopes.
+
+To let the vehicle roll as soon as **Brake** is released:
+
+1. Select the vehicle and find its `VehicleInput`.
+2. Disable **Brake Hold**.
+
+## Handbrake Overrides Throttle
+
+The package vehicles have **Handbrake Overrides Throttle**, at the top of [VehicleInput](../../components/vehicle-input.md), disabled.
+
+## Smoothing rates
+
+Each input moves toward the action value at its own rate: see [rates](../../components/vehicle-input.md#rates). The rates apply to keyboard and gamepad alike, and change the steering of the vehicle, not only its steering wheel.
+
+The package vehicles use **Steer Move Rate** 2, **Steer Center Rate** 3.5, press rates of 3, and release rates of 1000, which release the pedals at once.
+
+- Steering returns to center too fast: lower **Steer Center Rate**.
+- Keyboard steering is twitchy: lower **Steer Move Rate**. **Steering Limit** in the [VehicleController](../../components/vehicle-controller.md#driving-aids) also limits the steering angle with speed.
+
+## Empty action fields
+
+An empty action field logs no error: its control just does nothing. This happens in EVP components added to your own prefabs and scenes. Instances and variants of the package prefabs have their actions assigned.
+
+While any action field is empty, the Inspector shows an Info message below the action fields, with an **Assign default actions** button. The button fills only the empty fields, with the actions of `EVP Input Actions`, and keeps the ones you assigned. It works with several components selected, and is undoable.
+
+![Input actions of a VehicleInput with two empty fields, the Info message and the Assign default actions button](../../img/guides/empty-actions-info.png)
+
+Every component with action fields shows it: `VehicleInput`, `VehicleCameraController`, `VehicleManager`, `VehicleTelemetry`, `RigidbodyPause` and `RigidbodyImpulse`.
+
+To change which keys or buttons drive the actions, see [Edit the bindings](bindings.md#edit-the-bindings).
+
+## See also
+
+- [VehicleInput](../../components/vehicle-input.md)
+- [Drive a vehicle from code](../../scripting/drive-from-code.md)
+- [Touch controls](touch-controls.md)
