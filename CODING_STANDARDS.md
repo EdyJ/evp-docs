@@ -238,7 +238,7 @@ A `youtube-nocookie.com` iframe with the class `evp-video` (full width, 16:9), o
 
 ## Theme, CSS and JS
 
-- Stock Zensical theme. Branding: logo, favicon and palette in `zensical.toml`; the custom palette colors, the page backgrounds and the logo size in `extra.css`.
+- Stock Zensical theme. Branding: logo, favicon and palette in `zensical.toml`; the custom palette colors, the page backgrounds, the header tint, the fonts and the logo size in `extra.css`.
 - Custom CSS and JS go in `docs/stylesheets/extra.css` and `docs/javascripts/extra.js`, both registered in `zensical.toml`.
 
 ## What not to do

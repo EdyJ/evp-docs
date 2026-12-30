@@ -23,8 +23,8 @@ Authoring standards: `CODING_STANDARDS.md`.
 | Highlighting | `pymdownx.highlight` / `pymdownx.inlinehilite` (Pygments); fenced code uses `cs` for C#; `title="File.cs"` shows a file name |
 | Diagrams | Mermaid, via the `mermaid` custom fence of `pymdownx.superfences` |
 | Grid cards | `<div class="grid cards" markdown>`; needs only `attr_list` and `md_in_html`. Icons in cards would need `pymdownx.emoji`, not enabled |
-| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS defines the custom palette colors and the page backgrounds, sizes the wide logo in the header and the drawer and hides the site name it spells, highlights the active tab in the link color, as the sidebar does, hides the footer and leaves a 5rem space below the page content in its place, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), draws the social links as icons in the text color, the link color on hover (`evp-social`; `evp-social--center` centers the row on Home and leaves the same space below it as above it, under the badge), fits three cards per row on Shipped games (`evp-games`), and sizes video iframes full width at 16:9 (`evp-video`); the JS turns the header site name into a link to Home and opens links to other sites in a new window. The Demo page adds its run and fullscreen buttons here |
-| Palette | Light and dark schemes, following the system preference, with a header toggle. `primary` and `accent` are `custom`, set in `extra.css` from the logo colors: primary `#ce4428`, accent `#f26822`; softer page backgrounds than the stock ones, `#f2f0ed` in the light scheme and `#1d1f25` in the dark one, with code blocks to match; links are `#bc3e25` in the light scheme and `#f26822` in the dark one, both above 4.5:1 contrast on the page background |
+| Custom CSS / JS | `docs/stylesheets/extra.css`, `docs/javascripts/extra.js` (`extra_css`, `extra_javascript`). The CSS defines the custom palette colors, the page backgrounds and the system UI fonts, tints the header, sizes the wide logo in the header and the drawer and hides the site name it spells, draws the tabs, the active tab underline and the search button in white on the header, hides the footer and leaves a 5rem space below the page content in its place, makes tables full width and compact with a shaded header row, keeps the empty width of the table of contents on pages that hide the navigation (Home), centers the Asset Store badge on Home (`evp-badge`), draws the social links as icons in the text color, the link color on hover (`evp-social`; `evp-social--center` centers the row on Home and leaves the same space below it as above it, under the badge), fits three cards per row on Shipped games (`evp-games`), and sizes video iframes full width at 16:9 (`evp-video`); the JS turns the header site name into a link to Home, opens links to other sites in a new window, and styles the search dialog, which renders in a shadow root: keyword matches are tinted yellow instead of colored and underlined, and the Filters button is hidden, as the site has no tags. The Demo page adds its run and fullscreen buttons here |
+| Palette | Light and dark schemes, following the system preference, with a header toggle that cycles through system preference, light and dark. `primary` and `accent` are `custom`, set in `extra.css` from the logo colors: primary `#ce4428`, accent `#f26822`; softer page backgrounds than the stock ones, `#eae6e1` in the light scheme and `#1d1f25` in the dark one, with code blocks to match; links are `#b93d24` in the light scheme and `#f26822` in the dark one, both at least 4.5:1 contrast on the page background. The header is a translucent logo-red gradient (80 % opacity, the theme's blur behind it) with white text: `#d34528` in the light scheme, `#ce4428` in the dark one. Fonts are the system UI stacks, as on vehiclephysics.com (`font = false`, no Google Fonts) |
 | Analytics | None |
 
 **Build / serve:**
@@ -44,7 +44,7 @@ zensical build --clean --strict
 zensical.toml           # Site config, nav, theme, plugins, extensions, redirects
 CODING_STANDARDS.md     # Documentation authoring standards
 docs/                   # All page content and images
-  index.md              # Home, not in the nav
+  index.md              # Home, first tab
   about/                # About tab
   get-started/          # Get started tab
   guides/               # Guides tab: vehicles/, handling/, input/, camera/, effects/
@@ -63,10 +63,11 @@ README.md               # Contributor note and build instructions
 
 ## Information architecture
 
-Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**, **Scripting**, **FAQ & Troubleshooting**. The layout was approved on ticket #58 (EVP issue tracker).
+Seven tabs, in this order: **Home**, **About**, **Get started**, **Guides**, **Components**, **Scripting**, **FAQ & Troubleshooting**. The layout was approved on ticket #58 (EVP issue tracker); Home joined the tabs on ticket #91.
 
 | Tab | Sidebar |
 |-----|---------|
+| Home | None (`hide: [navigation]`) |
 | About | Features, Live demo, Shipped games, EVP and VPP, Changelog, Support |
 | Get started | Setup · First scenes · Tools |
 | Guides | Vehicles · Handling · Input · Camera · Effects and surfaces |
@@ -74,7 +75,7 @@ Six tabs, in this order: **About**, **Get started**, **Guides**, **Components**,
 | Scripting | Basics · Recipes |
 | FAQ & Troubleshooting | FAQ, Troubleshooting, Ask a question |
 
-- Home (`index.md`) is not in the nav. The header logo links to it; below 76.25 em, where the header shows the site name in place of the logo, the site name does.
+- Home (`index.md`) is the first tab. The header logo also links to it; below 76.25 em, where the header shows the site name in place of the logo, the site name does.
 - There are no separate API pages: each component page ends with an **API** section, and the Scripting pages link to it.
 - The FAQ entry "Upgrading from EVP 5" has the anchor `faq/#upgrading-from-evp-5`. Home, Installation, Changelog and Troubleshooting link to it, and the edy.es upgrade notes redirect to it.
 - The controls table is in `get-started/demo-scenes.md` › Controls. Other pages link to it; `about/demo.md` keeps its own copy for visitors.

@@ -8,6 +8,26 @@
   title.replaceChildren(link);
 })();
 
+// The search dialog renders in a shadow root under a child of body, out of reach of extra.css. Keyword matches get a
+// yellow tint instead of the link-like colored, underlined text, and the Filters button goes: the site has no tags to
+// filter.
+(function () {
+  function styleSearch(node) {
+    if (!node.shadowRoot || node.shadowRoot.querySelector("style.evp-search")) return;
+    var style = document.createElement("style");
+    style.className = "evp-search";
+    style.textContent =
+      ":host mark { color: inherit; background: #ffd50040; }" +
+      ":host mark u { text-decoration: none; }" +
+      "button[aria-label=Filters] { display: none; }";
+    node.shadowRoot.appendChild(style);
+  }
+  Array.from(document.body.children).forEach(styleSearch);
+  new MutationObserver(function (records) {
+    records.forEach(function (record) { record.addedNodes.forEach(styleSearch); });
+  }).observe(document.body, { childList: true });
+})();
+
 document.querySelectorAll("a[href^='http']").forEach(function (link) {
   if (link.hostname === location.hostname) return;
   link.target = "_blank";

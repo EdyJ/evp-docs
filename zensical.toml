@@ -6,6 +6,7 @@ docs_dir = "docs"
 site_dir = "site"
 
 nav = [
+  { "Home" = "index.md" },
   { "About" = [
     { "Features" = "about/features.md" },
     { "Live demo" = "about/demo.md" },
@@ -124,6 +125,7 @@ extra_javascript = ["javascripts/extra.js"]
 language = "en"
 logo = "assets/evp-logo.png"
 favicon = "assets/evp-icon.png"
+font = false
 features = [
   "navigation.tabs",
   "navigation.tabs.sticky",
@@ -135,11 +137,18 @@ features = [
 ]
 
 [[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
 primary = "custom"
 accent = "custom"
-toggle.icon = "lucide/moon"
+toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
@@ -147,8 +156,8 @@ media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 primary = "custom"
 accent = "custom"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to light mode"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
 
 [project.plugins.search]
 
