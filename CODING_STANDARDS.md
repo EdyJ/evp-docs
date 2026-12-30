@@ -160,11 +160,16 @@ Until the image exists, a page holds a visible placeholder:
 ```
 
 - The title says what the image is; the body describes what it must show and gives its target path.
-- A later ticket replaces every placeholder. Searching for `"Image:` lists them all. Don't use the `example` admonition for anything else.
+- Searching for `"Image:` under `docs/` lists the placeholders. A page is published with none. Don't use the `example` admonition for anything else.
 - Published images: `![Alt text](../img/components/vehicle-input-inspector.png)`, with meaningful alt text. `glightbox` makes them click-to-zoom.
 - Editor captures keep the Editor skin and UI scale as they are. "A shipped vehicle" is the `Sport Coupe`. Scene view shots of the guide *Create a vehicle from a 3D model* and the Play-mode shots show the `VP Sport Coupe` (`Assets/EVP6 Private/Sport Coupe 2` in the Unity project).
 - Inspector captures are taken from a floating Inspector window 500 px wide, locked to the object and tall enough to show no scrollbar. They show only the component's block, header included. Fields a description asks to highlight are cropped to, not annotated.
 - Several windows in one image are placed side by side in one row, scaled to the same height.
+- Play-mode captures are taken from a 1920 × 1080 Game view with the telemetry hidden, unless the image is about it. The demo scenes and the docs samples are shown as shipped.
+- Related Play-mode images are independent images in a row of thumbnails, three per row, each with its own zoom: the image lines, one per line, inside `<div class="evp-shots" markdown>`. Labels are drawn into the images.
+- A composite is used only for the states of one subject side by side, such as the brake lights off and on. It is at most 1920 px wide, with the tiles scaled down to fit and a transparent gap between them.
+- Captures with text too small to scale down, such as the telemetry, are cropped instead.
+- The Play-mode images are staged and built with the Editor scripts in `Assets/EVP6 Shots/Editor/` of the EVP development repository. `Assets/EVP6 Shots/README.md` records how each image is taken, and the images that come from other sources.
 
 ### Diagrams
 

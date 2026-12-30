@@ -16,11 +16,7 @@ Add a `VehicleTelemetry` component to the vehicle, or to a scene object with the
 
 The readout shows the speed, then one line per wheel with its rpm, input, suspension compression, load, and the slip and forces or the ground material. Its columns are listed at the top of [VehicleTelemetry](../../components/vehicle-telemetry.md).
 
-!!! example "Image: Telemetry overlay"
-
-    The telemetry overlay over the Game view, in both modes side by side: tire slip and force, and ground material.
-
-    `docs/img/guides/telemetry-modes.png`
+![The telemetry overlay over the Game view, in the tire slip and force mode](../../img/guides/telemetry.png)
 
 The [VehicleTelemetry](../../components/vehicle-telemetry.md) settings also draw the wheel forces as gizmos.
 

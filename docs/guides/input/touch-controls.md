@@ -2,11 +2,7 @@
 
 Add on-screen controls to drive a vehicle on touch screens. The Input System on-screen controls (`OnScreenStick`, `OnScreenButton`) feed a virtual gamepad: bound to the gamepad paths of the default bindings, they drive `VehicleInput` with no code.
 
-!!! example "Image: On-screen controls"
-
-    The Game view in the Device Simulator: a vehicle in The City, a stick at the bottom left, the Throttle, Brake and Handbrake buttons at the bottom right, and Reset at the top right.
-
-    `docs/img/guides/touch-controls.png`
+![The screen of the Device Simulator: a pickup in The City, a stick at the bottom left, the Throttle, Brake and Handbrake buttons at the bottom right, and Reset at the top right](../../img/guides/touch-controls.png)
 
 ## Requirements
 

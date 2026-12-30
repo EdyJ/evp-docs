@@ -7,11 +7,7 @@ hide:
 
 Realistic and fun vehicles for your games in Unity. Designed for gameplay, ease of use, and realistic behavior.
 
-!!! example "Image: The City with several vehicles"
-
-    Hero screenshot of The City with several of the package vehicles driving: sport coupes, pickups and the bus.
-
-    `docs/img/home/hero.png`
+![Edy's Vehicle Physics: a red sport coupe drifting around two pickups in the parking lot of The City, leaving tire marks and smoke](img/home/hero.png){ .evp-hero }
 
 ## What EVP is
 

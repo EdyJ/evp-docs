@@ -4,6 +4,12 @@ Open a scene in `Assets/EVP6/Scenes` and enter Play mode.
 
 ## Scenes
 
+<div class="evp-shots" markdown>
+![The City - Simple Scene in Play mode: the red pickup in the parking lot, seen from the chase camera](../img/get-started/demo-simple-scene.png)
+![The City - Simple Scene - Drift in Play mode: the drift coupe sliding sideways on the plaza, leaving tire marks and smoke](../img/get-started/demo-drift-scene.png)
+![The City - Multiple vehicles in Play mode: two sport coupes, two pickups and the bus on an avenue, seen from above](../img/get-started/demo-multiple-vehicles.png)
+</div>
+
 | Scene | Contents |
 |---|---|
 | `The City - Simple Scene` | The minimal working setup: the `L200-Red` pickup, the city, the `Camera Controller`, the ground materials and the telemetry. |
@@ -11,24 +17,6 @@ Open a scene in `Assets/EVP6/Scenes` and enter Play mode.
 | `The City - Multiple vehicles` | Six vehicles with very different specifications and handling, and a pickup that drives itself at random. <kbd>Tab</kbd> or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> switch between them. |
 
 Any of these vehicles is a starting point to configure yours.
-
-!!! example "Image: The City - Simple Scene"
-
-    Game view of The City - Simple Scene in Play mode: the red pickup in a street, seen from the chase camera.
-
-    `docs/img/get-started/demo-simple-scene.png`
-
-!!! example "Image: The City - Simple Scene - Drift"
-
-    Game view of The City - Simple Scene - Drift in Play mode: the drift coupe sliding sideways, with tire smoke and marks.
-
-    `docs/img/get-started/demo-drift-scene.png`
-
-!!! example "Image: The City - Multiple vehicles"
-
-    Game view of The City - Multiple vehicles in Play mode, with several of the vehicles in view and the telemetry shown.
-
-    `docs/img/get-started/demo-multiple-vehicles.png`
 
 ## Controls
 

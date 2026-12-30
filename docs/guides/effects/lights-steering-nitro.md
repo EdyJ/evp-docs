@@ -12,11 +12,7 @@
 4. Assign **Brakes Off Material**, the material of the lights off, and **Brakes On Material**, a bright or emissive one.
 5. Enter Play mode and brake.
 
-!!! example "Image: Brake lights on and off"
-
-    The rear of the Sport Coupe side by side: brake lights off, and on while braking.
-
-    `docs/img/guides/brake-lights.png`
+![The rear of the Sport Coupe with the brake lights off, and on while braking](../../img/guides/brake-lights.png)
 
 The lights are on while the brake input is above 0.05. **Brake Hold** keeps the brake applied at a stop, so the lights stay on ([Player input options](../input/player-input.md#brake-hold)).
 

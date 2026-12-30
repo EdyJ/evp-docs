@@ -2,6 +2,14 @@
 
 `VehicleCameraController`, in the `Camera Controller` prefab, follows its [Target](../../components/vehicle-camera-controller.md#target) in one of five modes. The prefab starts in Chase, its **Mode**. The keys switch it at runtime.
 
+<div class="evp-shots" markdown>
+![Onboard mode: the view from the driver's seat of the Sport Coupe](../../img/guides/camera-mode-onboard.png)
+![Chase mode: the Sport Coupe seen from behind](../../img/guides/camera-mode-chase.png)
+![Orbit mode: the Sport Coupe seen from its right side](../../img/guides/camera-mode-orbit.png)
+![Spectator mode: the Sport Coupe seen from a point on the ground](../../img/guides/camera-mode-spectator.png)
+![Free mode: the Sport Coupe seen from above](../../img/guides/camera-mode-free.png)
+</div>
+
 | Mode | Key | View | Controls |
 |---|---|---|---|
 | Onboard | <kbd>F1</kbd> | From the vehicle's onboard view | Look around, look back |
@@ -13,12 +21,6 @@
 <kbd>C</kbd> or gamepad Button North switches to the next mode. All bindings are in [Demo scenes and controls](../../get-started/demo-scenes.md#controls).
 
 The distances and heights that depend on the vehicle come from its `VehicleCameraSetup`, or from **Vehicle Defaults** when it has none: see [Chase and Orbit framing](vehicle-views.md#chase-and-orbit-framing). Each mode has its own group in the Inspector.
-
-!!! example "Image: Camera modes"
-
-    One capture per mode of the Sport Coupe in The City: Onboard, Chase, Orbit, Spectator and Free, labeled.
-
-    `docs/img/guides/camera-modes.png`
 
 ## Onboard
 

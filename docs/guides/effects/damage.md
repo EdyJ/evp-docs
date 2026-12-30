@@ -2,11 +2,7 @@
 
 `VehicleDamage` on the vehicle root dents the body on impacts and, optionally, bends the parts that change the handling. The package vehicles have it.
 
-!!! example "Image: Dented Sport Coupe"
-
-    The Sport Coupe after hitting a wall at speed: the front dented, the front wheels slightly turned out.
-
-    `docs/img/guides/damage-sport-coupe.png`
+![The Sport Coupe after hitting a wall at speed: the front dented and a front wheel out of place](../../img/guides/damage-sport-coupe.png)
 
 ## Meshes, Colliders and Nodes
 

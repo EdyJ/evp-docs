@@ -86,7 +86,8 @@ Seven tabs, in this order: **Home**, **About**, **Get started**, **Guides**, **C
 - **All documentation pages are hand-written Markdown** under `docs/`.
 - A page that isn't written yet is a stub: its H1 and an HTML comment holding its **brief** (type, summary, sources, visuals, reuse verdicts of the old content, the FAQ and Troubleshooting entries that link to it, and the API members of component pages). The brief is gathered from the approved layout. A page that is written loses its brief comment.
 - Briefs are HTML comments: they don't render, aren't indexed by search, but remain in the published HTML source.
-- Image placeholders are `!!! example "Image: …"` admonitions; searching for `"Image:` lists them all.
+- An image that doesn't exist yet is a placeholder, an `!!! example "Image: …"` admonition; searching for `"Image:` under `docs/` lists them. No page has one now.
+- The Play-mode images (Game view shots and their composites) are staged and built with the Editor scripts in `Assets/EVP6 Shots/Editor/` of the EVP development repository. `Assets/EVP6 Shots/README.md` there records how each one is taken.
 - Complete C# samples and their scenes live in the EVP development repository, under `Assets/EVP6 Docs Samples/`. Pages show them verbatim.
 - `about/changelog.md` is a verbatim copy of the package changelog (`Assets/EVP6/Edy's Vehicle Physics - Changelog.md` in the EVP development repository). It is updated on each package release.
 - Zensical does not run MkDocs plugins and silently ignores the configuration of unsupported ones. Check the Zensical compatibility list before adding a plugin.

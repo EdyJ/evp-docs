@@ -2,11 +2,7 @@
 
 `VehicleTireEffects` on the vehicle draws tire marks and emits smoke or dust where the tires slip or roll. The surface under each wheel decides which `TireMarksRenderer` and `TireParticleEmitter` draw them ([Ground materials](ground-materials.md#surface-entries)).
 
-!!! example "Image: Tire marks and smoke"
-
-    The Sport Coupe after a handbrake turn: dark skid marks and smoke on asphalt, and trails and dust on sand.
-
-    `docs/img/guides/tire-marks-smoke.png`
+![The Sport Coupe in a handbrake turn: dark skid marks and smoke on asphalt, and trails and dust on sand](../../img/guides/tire-marks-smoke.png)
 
 ## Set up marks and smoke on a vehicle
 

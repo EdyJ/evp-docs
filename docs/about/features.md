@@ -2,6 +2,8 @@
 
 Try them in the [live demo](demo.md), and see what others built with them in [Shipped games](shipped-games.md).
 
+![A sport coupe driving over an obstacle of the parking lot on its two left wheels, with the front wheels steered](../img/about/features-action.png)
+
 ## Handling
 
 - Fun and realistic vehicles configured for gameplay.
@@ -29,11 +31,11 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 - [Tire marks and tire smoke](../guides/effects/tire-marks-smoke.md).
 - [Brake lights](../guides/effects/lights-steering-nitro.md#brake-lights), a [steering wheel](../guides/effects/lights-steering-nitro.md#steering-wheel) turning with the input, and [nitro](../guides/effects/lights-steering-nitro.md#nitro).
 
-!!! example "Image: Damage, tire marks and smoke"
-
-    Three screenshots side by side: a damaged vehicle with deformed body, tire marks with smoke on asphalt, and dust on a soft surface.
-
-    `docs/img/about/features-effects.png`
+<div class="evp-shots" markdown>
+![A sport coupe with the front dented and a front wheel out of place](../img/guides/damage-sport-coupe.png)
+![A sport coupe in a handbrake turn, leaving tire marks and smoke on asphalt](../img/about/features-tire-marks.png)
+![A sport coupe in a handbrake turn on sand, leaving trails and raising dust](../img/about/features-dust.png)
+</div>
 
 ## Input and camera
 
@@ -42,11 +44,13 @@ Try them in the [live demo](demo.md), and see what others built with them in [Sh
 - [Look around and look back](../guides/camera/camera-modes.md#look-around-and-look-back) in the Onboard and Chase modes, with mouse and gamepad.
 - [Per-vehicle camera setup](../components/vehicle-camera-setup.md): onboard view, rear view, focus point, chase distance and height.
 
-!!! example "Image: Camera modes"
-
-    The same vehicle seen from the Onboard, Chase, Orbit, Spectator and Free modes, as five thumbnails.
-
-    `docs/img/about/features-camera-modes.png`
+<div class="evp-shots" markdown>
+![Onboard mode: the view from the driver's seat of a sport coupe](../img/guides/camera-mode-onboard.png)
+![Chase mode: the sport coupe seen from behind](../img/guides/camera-mode-chase.png)
+![Orbit mode: the sport coupe seen from its right side](../img/guides/camera-mode-orbit.png)
+![Spectator mode: the sport coupe seen from a point on the ground](../img/guides/camera-mode-spectator.png)
+![Free mode: the sport coupe seen from above](../img/guides/camera-mode-free.png)
+</div>
 
 ## Rendering
 

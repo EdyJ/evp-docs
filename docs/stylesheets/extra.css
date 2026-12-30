@@ -39,6 +39,7 @@
   --md-code-bg-color--light: #262931e6;
   --md-code-bg-color--lighter: #2629318a;
   --evp-header-bg: linear-gradient(#da5940cc, #ce4428cc 60%, #c13f25cc);
+  --md-typeset-kbd-border-color: #62656e;
 }
 
 [data-md-color-scheme=slate][data-md-color-primary=custom] {
@@ -152,6 +153,13 @@
   background-color: var(--md-default-fg-color--lightest);
 }
 
+/* Full width once the search bar of the header collapses into an icon. */
+@media screen and (min-width: 60em) {
+  .md-typeset .evp-hero {
+    width: 75%;
+  }
+}
+
 .md-typeset .evp-badge {
   text-align: center;
 }
@@ -200,11 +208,12 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
+/* The image shows faintly through the dark tint, until the demo replaces it. */
 .evp-demo__screen {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #231f20;
+  background: linear-gradient(#231f20cc, #231f20cc), #231f20 url("../img/about/demo-background.jpg") center / cover;
 }
 
 .evp-demo__screen iframe {
@@ -230,6 +239,22 @@
 
 .md-typeset p:has(> a.glightbox) {
   text-align: center;
+}
+
+/* Thumbnails of independent images, three in a row. An incomplete last row is centered. */
+.md-typeset .evp-shots p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.md-typeset .evp-shots a.glightbox {
+  flex: 0 0 calc((100% - 0.8rem) / 3);
+}
+
+.md-typeset .evp-shots img {
+  display: block;
 }
 
 /* Twice as fast as the lightbox's 0.5s. The lightbox stylesheet loads after this one. */
