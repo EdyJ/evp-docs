@@ -2,11 +2,7 @@
 
 Turns the steering wheel with the steering and switches the brake lights with the brake input. Goes on the vehicle root, with `VehicleController`.
 
-!!! example "Image: VehicleVisualEffects Inspector"
-
-    The VehicleVisualEffects Inspector of a shipped vehicle, with the steering wheel and brake light references assigned.
-
-    `docs/img/components/vehicle-visual-effects-inspector.png`
+![VehicleVisualEffects Inspector of the Sport Coupe prefab, with the steering wheel and brake light references assigned](../img/components/vehicle-visual-effects-inspector.png)
 
 ## Steering wheel
 

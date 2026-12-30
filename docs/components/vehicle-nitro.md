@@ -2,11 +2,7 @@
 
 Boost that pushes the vehicle forward. Goes on the vehicle root, with the `Rigidbody`. [VehicleInput](vehicle-input.md) on the vehicle drives it from its **Nitro Action**, in [Input Actions](vehicle-input.md#input-actions).
 
-!!! example "Image: VehicleNitro Inspector"
-
-    The VehicleNitro Inspector with its default values.
-
-    `docs/img/components/vehicle-nitro-inspector.png`
+![VehicleNitro Inspector with its default values](../img/components/vehicle-nitro-inspector.png)
 
 **Mode** (`mode`)
 :   How the boost is applied. See [`Mode`](#mode).

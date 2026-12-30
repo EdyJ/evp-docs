@@ -4,11 +4,7 @@ Gives `VehicleCameraController` the views and framing that fit a vehicle: the on
 
 A target without `VehicleCameraSetup` uses the controller's [Vehicle Defaults](vehicle-camera-controller.md#vehicle-defaults), which hold the same [Settings](#settings).
 
-!!! example "Image: VehicleCameraSetup Inspector"
-
-    The VehicleCameraSetup Inspector of a shipped vehicle, with Settings expanded.
-
-    `docs/img/components/vehicle-camera-setup-inspector.png`
+![VehicleCameraSetup Inspector of the Sport Coupe prefab, with Settings expanded](../img/components/vehicle-camera-setup-inspector.png)
 
 **Onboard View** (`onboardView`)
 :   Position and orientation of the camera in [Onboard](vehicle-camera-controller.md#onboard) mode. Empty: the vehicle transform.

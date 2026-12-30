@@ -22,11 +22,7 @@ graph TD
 - Scale 1 on the root and on the `WheelCollider` objects, including their parents. See [Scaled vehicles](#scaled-vehicles).
 - Meshes deformed by `VehicleDamage` have **Read/Write** enabled in their import settings: the component reads and writes their vertices. See [Read/Write](../effects/damage.md#readwrite).
 
-!!! example "Image: Wheel pivot"
-
-    A wheel mesh selected in the Scene view, with its pivot at the wheel center and its local X axis along the axle.
-
-    `docs/img/guides/wheel-pivot.png`
+![Wheel mesh selected in the Scene view, with its pivot at the wheel center and its local X axis along the axle](../../img/guides/wheel-pivot.png)
 
 ## Body, mass and colliders
 
@@ -72,11 +68,7 @@ With **Wheel Collider** and **Wheel Transform** assigned in every element, and *
 
 The wheel transform must be aligned with the vehicle. When the Console warns "The Wheel mesh might not be a correct wheel", set **Radius** by hand.
 
-!!! example "Image: WheelCollider matched to the tire"
-
-    Scene view of a rear wheel with the WheelCollider gizmo circle matching the tire outline.
-
-    `docs/img/guides/wheel-collider-gizmo.png`
+![Rear wheel in the Scene view with the WheelCollider gizmo circle matching the tire outline](../../img/guides/wheel-collider-gizmo.png)
 
 ## Wheel visuals
 
@@ -97,11 +89,7 @@ To place the center of mass at a child Transform instead, use **Mode** Transform
 
 With Gizmos enabled, the Scene view draws the parametric center of mass as a white cross, over a green line joining the front and rear axles.
 
-!!! example "Image: VehicleController gizmos"
-
-    Scene view of a vehicle seen from the side, with the green axle frame and the white cross of the center of mass.
-
-    `docs/img/guides/center-of-mass-gizmo.png`
+![Sport Coupe seen from the side in the Scene view, with the green axle frame and the white cross of the center of mass](../../img/guides/center-of-mass-gizmo.png)
 
 ## Input and optional components
 

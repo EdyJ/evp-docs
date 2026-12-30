@@ -32,17 +32,9 @@ The ground needs colliders: vehicles fall through geometry without them.
 
 The vehicle settles on its suspension, responds to the [controls](demo-scenes.md#controls), and the camera follows it.
 
-!!! example "Image: Hierarchy of the finished scene"
+![Hierarchy of the finished scene: The City, Sport Coupe, Camera Controller with its Main Camera child, and Ground Materials](../img/get-started/add-vehicle-hierarchy.png)
 
-    The Hierarchy window with The City, Sport Coupe, Camera Controller (expanded, showing its Main Camera child) and Ground Materials.
-
-    `docs/img/get-started/add-vehicle-hierarchy.png`
-
-!!! example "Image: Camera Controller with the target set"
-
-    The Inspector of Camera Controller, with the vehicle assigned to the Target field of VehicleCameraController.
-
-    `docs/img/get-started/camera-controller-target.png`
+![VehicleCameraController of Camera Controller with Sport Coupe in Target](../img/get-started/camera-controller-target.png)
 
 !!! tip "Start from the simple scene"
 

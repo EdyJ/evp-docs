@@ -152,6 +152,9 @@ Until the image exists, a page holds a visible placeholder:
 - The title says what the image is; the body describes what it must show and gives its target path.
 - A later ticket replaces every placeholder. Searching for `"Image:` lists them all. Don't use the `example` admonition for anything else.
 - Published images: `![Alt text](../img/components/vehicle-input-inspector.png)`, with meaningful alt text. `glightbox` makes them click-to-zoom.
+- Editor captures keep the Editor skin and UI scale as they are. "A shipped vehicle" is the `Sport Coupe`. Scene view shots of the guide *Create a vehicle from a 3D model* and the Play-mode shots show the `VP Sport Coupe` (`Assets/EVP6 Private/Sport Coupe 2` in the Unity project).
+- Inspector captures are taken from a floating Inspector window 500 px wide, locked to the object and tall enough to show no scrollbar. They show only the component's block, header included. Fields a description asks to highlight are cropped to, not annotated.
+- Several windows in one image are placed side by side in one row, scaled to the same height.
 
 ### Diagrams
 

@@ -6,11 +6,7 @@ Draws tire marks as a single dynamic mesh. Goes on its own scene GameObject, ref
 - **Material** is assigned to the `MeshRenderer` only when the component creates it. With an existing `MeshRenderer`, set the material there.
 - When **Max Marks** is reached, new marks replace the oldest ones.
 
-!!! example "Image: TireMarksRenderer Inspector"
-
-    The TireMarksRenderer Inspector of `Skidmarks Renderer` in the `Ground Materials` prefab.
-
-    `docs/img/components/tire-marks-renderer-inspector.png`
+![TireMarksRenderer Inspector of Skidmarks Renderer in the Ground Materials prefab](../img/components/tire-marks-renderer-inspector.png)
 
 **Mode** (`mode`)
 :   What the intensity of the marks depends on. See [`Mode`](#mode).

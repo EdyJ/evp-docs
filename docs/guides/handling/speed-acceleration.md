@@ -10,11 +10,7 @@ Set the top speed and how hard the vehicle accelerates, in the `VehicleControlle
 
 The graph below **Force Curve Shape** plots the force per drive wheel (green) over speed, up to **Max Speed Forward** (dashed line). The tooltip of **Max Speed Forward** shows its value in km/h and mph.
 
-!!! example "Image: Motor parameters and force graph"
-
-    The VehicleController Inspector of Sport Coupe, from Max Drive Force to the force curve graph below Force Curve Shape.
-
-    `docs/img/guides/motor-force-graph.png`
+![Motor parameters of the Sport Coupe VehicleController and the force curve graph below Force Curve Shape](../../img/guides/motor-force-graph.png)
 
 ## Acceleration
 

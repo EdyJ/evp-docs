@@ -6,11 +6,7 @@ Pauses a rigidbody without changing `Time.timeScale`: it freezes in place and re
 - Resuming: makes the `Rigidbody` non-kinematic, enables the wheel colliders and the `VehicleController`, and restores the stored velocities.
 - Both take effect in the next physics step.
 
-!!! example "Image: RigidbodyPause Inspector"
-
-    The RigidbodyPause Inspector of a shipped vehicle.
-
-    `docs/img/components/rigidbody-pause-inspector.png`
+![RigidbodyPause Inspector of the Sport Coupe prefab](../img/components/rigidbody-pause-inspector.png)
 
 **Pause** (`pause`)
 :   Paused state. Set it in the Inspector or from a script; **Pause Action** toggles it.

@@ -8,11 +8,7 @@ Deforms the vehicle on impacts: dents its meshes, deforms its mesh colliders, an
 - A missing mesh in **Meshes** or **Colliders** disables the deformation of that list, with a Console warning.
 - Disabling the component restores the original meshes, colliders and nodes.
 
-!!! example "Image: VehicleDamage Inspector"
-
-    The VehicleDamage Inspector of a shipped vehicle, with Meshes, Colliders and Nodes expanded.
-
-    `docs/img/components/vehicle-damage-inspector.png`
+![VehicleDamage Inspector of the Sport Coupe prefab, with Meshes, Colliders and Nodes expanded](../img/components/vehicle-damage-inspector.png)
 
 **Meshes** (`meshes`)
 :   `MeshFilter`s deformed on impacts: visible dents.

@@ -5,11 +5,7 @@ Gives one vehicle its own gravity, replacing the global `Physics.gravity`. Goes 
 - When enabled, it turns off **Use Gravity** of the `Rigidbody`, applies its gravity every physics step, and passes it to the `VehicleController` through [`useCustomGravity`](vehicle-controller.md#usecustomgravity) and [`customGravity`](vehicle-controller.md#customgravity).
 - When disabled, it turns **Use Gravity** back on, and the vehicle uses `Physics.gravity` again.
 
-!!! example "Image: CustomGravity Inspector"
-
-    The CustomGravity Inspector with its default values.
-
-    `docs/img/components/custom-gravity-inspector.png`
+![CustomGravity Inspector with its default values](../img/components/custom-gravity-inspector.png)
 
 **Gravity Accel** (`gravityAccel`)
 :   m/s². Gravity acceleration.

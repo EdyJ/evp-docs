@@ -4,11 +4,7 @@ Steers the vehicle toward a compass heading. Goes on the vehicle root, with `Veh
 
 Every physics step it adds to the vehicle's [`steerInput`](vehicle-controller.md#vehicle-controls) a steering proportional to the heading error, reaching full steering at the **Max Steer Angle** of the vehicle. It adds to the input, so the vehicle needs a component that writes `steerInput` every physics step before it, such as [VehicleInput](vehicle-input.md); `FollowHeading` adds its correction on top. Without one, the correction keeps accumulating.
 
-!!! example "Image: FollowHeading Inspector"
-
-    The FollowHeading Inspector with its default values.
-
-    `docs/img/components/follow-heading-inspector.png`
+![FollowHeading Inspector with its default values](../img/components/follow-heading-inspector.png)
 
 **Heading** (`heading`)
 :   Degrees, −180 – 180. Heading to follow. 0 is world +Z ("north"); positive values turn clockwise, seen from above.

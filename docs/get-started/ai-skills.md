@@ -2,6 +2,8 @@
 
 EVP includes skills for your coding agent: instructions and editor snippets that let the agent set up, create, tune and script EVP vehicles in your project. The skills are written for the agent; this documentation is written for you.
 
+![Project window with the eight skill folders in Assets/EVP6/Agents/Skills, and AGENTS.md and CLAUDE.md in Assets/EVP6](../img/get-started/ai-skills-project-window.png)
+
 ## The skills
 
 Each skill is a folder in `Assets/EVP6/Agents/Skills` with a `SKILL.md`:
@@ -16,12 +18,6 @@ Each skill is a folder in `Assets/EVP6/Agents/Skills` with a `SKILL.md`:
 | `evp-configure-camera` | Camera modes, onboard view, chase framing, camera collisions |
 | `evp-effects-and-surfaces` | Ground surfaces, tire marks and smoke, audio, damage, brake lights, nitro |
 | `evp-upgrade-from-evp5` | A project upgraded from EVP 5: script fixes for the breaking changes, input actions, telemetry font, camera values, tire effect shaders, project settings and checks |
-
-!!! example "Image: Skills in the Project window"
-
-    The Project window with `Assets/EVP6/Agents/Skills` expanded, showing the eight skill folders, one of them open with its `SKILL.md`, and the `AGENTS.md` and `CLAUDE.md` files of `Assets/EVP6`.
-
-    `docs/img/get-started/ai-skills-project-window.png`
 
 ## How agents find them
 

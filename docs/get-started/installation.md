@@ -17,11 +17,7 @@
 2. Import Edy's Vehicle Physics from the Unity Package Manager or the [Asset Store](https://assetstore.unity.com/packages/tools/physics/edy-s-vehicle-physics-403).
 3. The readme opens in the Inspector. If it doesn't, select `Edy's Vehicle Physics - Readme` in `Assets/EVP6`. Check its **Project Settings** section to make sure the project settings are optimal.
 
-!!! example "Image: Readme Project Settings"
-
-    The Inspector of Edy's Vehicle Physics - Readme, with the Project Settings section listing several settings, each with its Fix button.
-
-    `docs/img/get-started/readme-project-settings.png`
+![Project Settings section of the readme, listing three settings, each with its Fix button](../img/get-started/readme-project-settings.png)
 
 ## Next steps
 

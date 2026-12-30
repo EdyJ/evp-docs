@@ -6,11 +6,7 @@ Reads the player's input from Input System actions and writes it to the [Vehicle
 - Requires the Input System package, with **Active Input Handling** set to **Input System Package (New)** or **Both**.
 - Disabling the component sets the inputs of the vehicle to zero and releases the nitro.
 
-!!! example "Image: VehicleInput Inspector"
-
-    The VehicleInput Inspector of the `Sport Coupe` prefab, with Auto Reverse expanded and all input actions assigned.
-
-    `docs/img/components/vehicle-input-inspector.png`
+![VehicleInput Inspector of the Sport Coupe prefab, with Auto Reverse expanded and all input actions assigned](../img/components/vehicle-input-inspector.png)
 
 **Target** (`target`)
 :   The `VehicleController` to drive. Empty: the one in this GameObject, taken when the component is enabled. Changing it at runtime resets the [Auto Reverse](#auto-reverse) and [Brake Hold](#brake-hold) states.

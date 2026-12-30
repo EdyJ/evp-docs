@@ -32,11 +32,7 @@ graph LR
 
 Only the selected vehicle responds to the controls, and the camera follows it. <kbd>Tab</kbd> or <kbd>Page Down</kbd> selects the next vehicle, <kbd>Page Up</kbd> the previous one. The other vehicles stay braked.
 
-!!! example "Image: VehicleManager Inspector"
-
-    The Inspector of a Vehicle Manager GameObject: VehicleManager with three vehicles in Vehicles, the Camera Controller assigned and both input actions set, and a VehicleTelemetry below it.
-
-    `docs/img/get-started/vehicle-manager-inspector.png`
+![Inspector of a Vehicle Manager GameObject: VehicleManager with three vehicles and the Camera Controller, and VehicleTelemetry below it](../img/get-started/vehicle-manager-inspector.png)
 
 Your scripts can select a vehicle too: see the [VehicleManager API](../components/vehicle-manager.md#api).
 

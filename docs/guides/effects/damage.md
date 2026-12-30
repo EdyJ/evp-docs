@@ -16,11 +16,7 @@
 - **Colliders**: the body `MeshCollider`s. Each one adds time to every impact: see [Impacts cause lag](#impacts-cause-lag).
 - **Nodes**: the `WheelCollider` transforms, for damage that changes the handling, and parts such as the steering wheel, as in `Sport Coupe`.
 
-!!! example "Image: VehicleDamage Inspector"
-
-    The VehicleDamage Inspector of the Sport Coupe: one mesh, two colliders, and the four wheel colliders and the steering wheel in Nodes.
-
-    `docs/img/guides/vehicle-damage-inspector.png`
+![VehicleDamage Inspector of the Sport Coupe: one mesh, two colliders, and the four wheel colliders and the steering wheel in Nodes](../../img/components/vehicle-damage-inspector.png)
 
 ## Set up damage
 

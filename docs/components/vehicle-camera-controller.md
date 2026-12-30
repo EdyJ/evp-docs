@@ -11,11 +11,7 @@ Moves a camera rig around a target in one of five modes: Onboard, Chase, Orbit, 
 
     The controller moves the rig, never the `Camera` transform. With the `Camera` in a child, as in the prefab, virtual reality (VR) head tracking moves the camera inside the rig without fighting the controller.
 
-!!! example "Image: VehicleCameraController Inspector"
-
-    The VehicleCameraController Inspector of the `Camera Controller` prefab, with Chase and Input Actions expanded.
-
-    `docs/img/components/vehicle-camera-controller-inspector.png`
+![VehicleCameraController Inspector of the Camera Controller prefab, with Chase expanded](../img/components/vehicle-camera-controller-inspector.png)
 
 **Mode** (`mode`)
 :   Active camera mode. See [`Mode`](#mode). A change takes effect in the controller's next `LateUpdate`, in the same frame when set from `Update`: the previous mode is left, and the new one starts from a reset.

@@ -157,3 +157,15 @@
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+.md-typeset p:has(> a.glightbox) {
+  text-align: center;
+}
+
+/* Twice as fast as the lightbox's 0.5s. The lightbox stylesheet loads after this one. */
+.glightbox-container .gzoomIn,
+.glightbox-container .gzoomOut,
+.glightbox-container .gfadeIn,
+.glightbox-container .gfadeOut {
+  animation-duration: 0.25s;
+}

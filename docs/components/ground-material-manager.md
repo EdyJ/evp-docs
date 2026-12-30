@@ -7,11 +7,7 @@ Defines the ground surfaces of the scene. Each entry maps a `PhysicsMaterial` to
 - The vehicle body's impacts and drags against a collider use the **Surface Type** of its entry.
 - Vehicles find the manager when they are enabled: it must be in the scene before them.
 
-!!! example "Image: GroundMaterialManager Inspector"
-
-    The GroundMaterialManager Inspector of the `Ground Materials` prefab, with Ground Materials and one entry expanded.
-
-    `docs/img/components/ground-material-manager-inspector.png`
+![GroundMaterialManager Inspector of the Ground Materials prefab, with the Sand entry expanded](../img/components/ground-material-manager-inspector.png)
 
 ## Ground Materials
 

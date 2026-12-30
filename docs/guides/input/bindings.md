@@ -6,11 +6,7 @@ EVP reads player input through the Input System. Each component has action field
 - The `Tools` map holds the demo and debug helpers: vehicle switching, pause, telemetry.
 - The bindings are listed in [Demo scenes and controls](../../get-started/demo-scenes.md#controls).
 
-!!! example "Image: EVP Input Actions editor"
-
-    The Input Actions editor with `EVP Input Actions` open, the `Vehicle` map selected and the bindings of Steer expanded.
-
-    `docs/img/guides/evp-input-actions-editor.png`
+![Input Actions editor with EVP Input Actions open, the Vehicle map selected and the bindings of Steer expanded](../../img/guides/evp-input-actions-editor.png)
 
 ## Gamepads
 

@@ -2,11 +2,7 @@
 
 Gives a rigidbody an instant velocity change each time an action is pressed. Goes on the GameObject with the `Rigidbody`. In the demo scene `The City - Multiple vehicles`, the `BigStone` GameObject has it.
 
-!!! example "Image: RigidbodyImpulse Inspector"
-
-    The RigidbodyImpulse Inspector of `BigStone` in `The City - Multiple vehicles`.
-
-    `docs/img/components/rigidbody-impulse-inspector.png`
+![RigidbodyImpulse Inspector of BigStone in The City - Multiple vehicles](../img/components/rigidbody-impulse-inspector.png)
 
 **Velocity** (`velocity`)
 :   m/s. Velocity added per press, regardless of the mass.

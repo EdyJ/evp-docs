@@ -7,11 +7,7 @@ Switches the player's control among several vehicles. The selected vehicle gets 
 - A deselected vehicle gets no throttle and full brake.
 - At start, every vehicle is deselected, then **Default Vehicle** is selected.
 
-!!! example "Image: VehicleManager Inspector"
-
-    The VehicleManager Inspector of the `:Vehicle Manager` GameObject in `The City - Multiple vehicles`, with Vehicles expanded.
-
-    `docs/img/components/vehicle-manager-inspector.png`
+![VehicleManager Inspector of the :Vehicle Manager GameObject in The City - Multiple vehicles](../img/components/vehicle-manager-inspector.png)
 
 **Vehicles** (`vehicles`)
 :   The vehicles to switch among, in selection order.

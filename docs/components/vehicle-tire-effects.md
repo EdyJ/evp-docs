@@ -5,11 +5,7 @@ Draws tire marks and emits tire particles (smoke, dust) from the wheels. Goes on
 - The [TireMarksRenderer](tire-marks-renderer.md) and the [TireParticleEmitter](tire-particle-emitter.md) of each wheel come from the entry of the ground material under it, in [GroundMaterialManager](ground-material-manager.md#ground-materials).
 - No marks are drawn on colliders that belong to a rigidbody.
 
-!!! example "Image: VehicleTireEffects Inspector"
-
-    The VehicleTireEffects Inspector of a shipped vehicle.
-
-    `docs/img/components/vehicle-tire-effects-inspector.png`
+![VehicleTireEffects Inspector of the Sport Coupe prefab](../img/components/vehicle-tire-effects-inspector.png)
 
 **Tire Width** (`tireWidth`)
 :   m. Width of the marks. The particles are emitted at half this height above the contact, spread at random within this radius.

@@ -8,11 +8,7 @@ Plays the sounds of the vehicle: engine with simulated gears, turbo and transmis
 - It enables [`processContacts`](vehicle-controller.md#processcontacts) on the `VehicleController` to receive its impacts.
 - Hard and soft surfaces are told apart by the **Surface Type** of their entry in [GroundMaterialManager](ground-material-manager.md#ground-materials). Surfaces without a ground material are hard.
 
-!!! example "Image: VehicleAudio Inspector"
-
-    The VehicleAudio Inspector of a shipped vehicle, with Engine expanded and the other groups collapsed.
-
-    `docs/img/components/vehicle-audio-inspector.png`
+![VehicleAudio Inspector of the Sport Coupe prefab, with Engine expanded](../img/components/vehicle-audio-inspector.png)
 
 **Audio Clip Template** (`audioClipTemplate`)
 :   `AudioSource` copied for the one-shot sounds, placed next to it. Empty: plain 3D sources are created under the vehicle.

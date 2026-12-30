@@ -15,11 +15,7 @@ graph LR
 
 The `Ground Materials` prefab (`Assets/EVP6/Prefabs`) has the manager, with entries for asphalt, off-road track, sand, grass and car bodies, and the renderers and emitters they use as children.
 
-!!! example "Image: Ground Materials Inspector"
-
-    The Ground Materials prefab selected: its children in the hierarchy, and the GroundMaterialManager Inspector with the Sand entry expanded.
-
-    `docs/img/guides/ground-materials-inspector.png`
+![Ground Materials selected with its children in the Hierarchy, and the GroundMaterialManager Inspector with the Sand entry expanded](../../img/guides/ground-materials-inspector.png)
 
 ## Add surfaces to a scene
 

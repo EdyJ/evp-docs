@@ -47,11 +47,7 @@ Add a **Configurable Joint** to the trailer:
 
 Leave **Axis** and **Secondary Axis** at their defaults.
 
-!!! example "Image: ConfigurableJoint Inspector"
-
-    The trailer's Configurable Joint Inspector with Connected Body, Anchor, the motion settings and Enable Collision above.
-
-    `docs/img/guides/trailer-configurable-joint.png`
+![Configurable Joint Inspector of the Bus Trailer, connected to the Bus](../../img/guides/trailer-configurable-joint.png)
 
 ## Brake the trailer
 

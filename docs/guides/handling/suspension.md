@@ -12,11 +12,7 @@ Set **Suspension Distance**, and **Spring** and **Damper** under **Suspension Sp
 
 `VehicleController` overrides **Target Position** and the friction curves, and raises **Spring** at runtime to at least an even share of the vehicle's weight (mass × 9.81 ÷ number of wheels) divided by **Suspension Distance**.
 
-!!! example "Image: WheelCollider suspension"
-
-    The WheelCollider Inspector of a Sport Coupe front wheel, with Suspension Distance and the Suspension Spring fields highlighted.
-
-    `docs/img/guides/wheel-collider-suspension.png`
+![WheelCollider Inspector of a Sport Coupe front wheel, from Suspension Distance to the Suspension Spring fields](../../img/guides/wheel-collider-suspension.png)
 
 ## Ride height and stiffness
 

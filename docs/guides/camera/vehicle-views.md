@@ -19,11 +19,7 @@ Without it, the camera takes the settings from the **Vehicle Defaults** group of
 4. Drag it onto **Onboard View**, one of the fields at the top of [VehicleCameraSetup](../../components/vehicle-camera-setup.md).
 5. Enter Play mode and press <kbd>F1</kbd>.
 
-!!! example "Image: Onboard view in the hierarchy"
-
-    The Sport Coupe hierarchy with its `Onboard View` child selected, its gizmo at the driver's head in the Scene view, and the VehicleCameraSetup Inspector with Onboard View assigned.
-
-    `docs/img/guides/onboard-view-transform.png`
+![Onboard View selected in the Sport Coupe hierarchy, its handle at the driver's head in the Scene view, and the VehicleCameraSetup Inspector with Onboard View assigned](../../img/guides/onboard-view-transform.png)
 
 If the view shows the inside of the body, move **Onboard View** or lower the near clipping plane of the camera in the `Camera Controller`.
 

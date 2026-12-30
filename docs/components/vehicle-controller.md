@@ -7,11 +7,7 @@ Simulates the vehicle: tire forces, steering, motor, brakes, driving aids and ae
 - When enabled, it sets the `maxAngularVelocity` (14 rad/s) and `maxDepenetrationVelocity` (8 m/s) of the `Rigidbody`. It also sets the center of mass, and overrides some `WheelCollider` settings: see [WheelCollider settings](#wheelcollider-settings).
 - Disables itself with a Console message when **Wheels** is empty or an element has no **Wheel Collider**.
 
-!!! example "Image: VehicleController Inspector"
-
-    The full VehicleController Inspector of the `Sport Coupe` prefab, with Advanced Settings expanded.
-
-    `docs/img/components/vehicle-controller-inspector.png`
+![VehicleController Inspector of the Sport Coupe prefab, with Advanced Settings expanded](../img/components/vehicle-controller-inspector.png)
 
 The vehicle gizmo in the Scene view shows the most relevant settings:
 
@@ -20,11 +16,7 @@ The vehicle gizmo in the Scene view shows the most relevant settings:
 - White cross: the parametric center of mass.
 - Cyan cross: the application point of the aerodynamic forces, sized by **Aerodynamic Drag** and **Aerodynamic Downforce**.
 
-!!! example "Image: Vehicle gizmo"
-
-    The `Sport Coupe` in the Scene view with Gizmos on, showing the axle frame, balance marks, center of mass cross and aerodynamics cross.
-
-    `docs/img/components/vehicle-controller-gizmo.png`
+![Sport Coupe in the Scene view with the vehicle gizmo: axle frame, balance marks, center of mass cross and aerodynamics cross](../img/components/vehicle-controller-gizmo.png)
 
 ## Wheels
 
@@ -55,11 +47,7 @@ Wheels at or ahead of the average position of all wheels are front wheels; the o
 
 Disabling a `WheelCollider` or its GameObject hides its wheel and caliper meshes.
 
-!!! example "Image: Wheels element"
-
-    The Wheels array of the VehicleController Inspector with one element expanded, showing Wheel Collider, Wheel Transform, Caliper Transform and the four flags.
-
-    `docs/img/components/vehicle-controller-wheels.png`
+![Wheels array of the VehicleController Inspector with the first element expanded](../img/components/vehicle-controller-wheels.png)
 
 ## Center of Mass
 

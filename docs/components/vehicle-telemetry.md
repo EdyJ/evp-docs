@@ -25,11 +25,7 @@ The wheel lines start with the wheel name and label their columns:
 | `Slip` | Combined tire slip, m/s |
 | `Grip`, `Drag` | Grip and drag of the ground material, followed by its physics material, or "no mat" for the entry without one |
 
-!!! example "Image: VehicleTelemetry Inspector"
-
-    The VehicleTelemetry Inspector with the font and the input actions assigned.
-
-    `docs/img/components/vehicle-telemetry-inspector.png`
+![VehicleTelemetry Inspector with the font and the input actions assigned](../img/components/vehicle-telemetry-inspector.png)
 
 **Target** (`target`)
 :   Vehicle to show. Empty: the `VehicleController` on the same GameObject, taken when the component is enabled.

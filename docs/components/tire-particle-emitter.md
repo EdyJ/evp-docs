@@ -5,11 +5,7 @@ Emits tire particles, such as smoke or dust, through the `ParticleSystem` on its
 - Requires a `ParticleSystem` on the same GameObject. Adding the component adds one.
 - The component stops the particle system when enabled, and emits each particle itself, setting its position, velocity, lifetime, size, rotation and color. Longer-lived particles are larger.
 
-!!! example "Image: TireParticleEmitter Inspector"
-
-    The TireParticleEmitter Inspector of `Smoke Emitter` in the `Ground Materials` prefab, with its ParticleSystem collapsed.
-
-    `docs/img/components/tire-particle-emitter-inspector.png`
+![TireParticleEmitter Inspector of Smoke Emitter in the Ground Materials prefab](../img/components/tire-particle-emitter-inspector.png)
 
 **Mode** (`mode`)
 :   What the lifetime of the particles depends on. See [`Mode`](#mode).

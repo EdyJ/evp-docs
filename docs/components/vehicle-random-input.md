@@ -8,11 +8,7 @@ Drives the vehicle at random, writing its steering, throttle and brake inputs. G
 - A front or rear collision brings the next throttle decision forward by half **Throttle Interval**; a side collision brings the next steering decision forward by half **Steer Interval**.
 - Its source, `Assets/EVP6/Scripts/VehicleRandomInput.cs`, is a short template for a custom input or AI script.
 
-!!! example "Image: VehicleRandomInput Inspector"
-
-    The VehicleRandomInput Inspector with its default values.
-
-    `docs/img/components/vehicle-random-input-inspector.png`
+![VehicleRandomInput Inspector with its default values](../img/components/vehicle-random-input-inspector.png)
 
 **Steer Interval** (`steerInterval`)
 :   s. Mean time between steering decisions.

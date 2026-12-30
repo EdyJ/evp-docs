@@ -2,11 +2,7 @@
 
 `VehicleInput` on the vehicle root reads the `Vehicle` actions, smooths each input and writes the inputs of the `VehicleController`. Its options decide how the pedals turn into throttle, brake and reverse. The options are the fields at the top of [VehicleInput](../../components/vehicle-input.md) and its [Auto Reverse](../../components/vehicle-input.md#auto-reverse) foldout.
 
-!!! example "Image: VehicleInput Inspector"
-
-    The VehicleInput Inspector of the Sport Coupe, with Auto Reverse expanded and the smoothing rates and action fields visible.
-
-    `docs/img/guides/vehicle-input-inspector.png`
+![VehicleInput Inspector of the Sport Coupe, with Auto Reverse expanded, the smoothing rates and the action fields](../../img/components/vehicle-input-inspector.png)
 
 ## Auto Reverse
 
@@ -53,11 +49,7 @@ An empty action field logs no error: its control just does nothing. This happens
 
 While any action field is empty, the Inspector shows an Info message below the action fields, with an **Assign default actions** button. The button fills only the empty fields, with the actions of `EVP Input Actions`, and keeps the ones you assigned. It works with several components selected, and is undoable.
 
-!!! example "Image: Empty actions Info message"
-
-    The bottom of the VehicleInput Inspector with two empty action fields, the Info message "Some input actions are empty. Their controls do nothing." and the Assign default actions button.
-
-    `docs/img/guides/empty-actions-info.png`
+![Input actions of a VehicleInput with two empty fields, the Info message and the Assign default actions button](../../img/guides/empty-actions-info.png)
 
 Every component with action fields shows it: `VehicleInput`, `VehicleCameraController`, `VehicleManager`, `VehicleTelemetry`, `RigidbodyPause` and `RigidbodyImpulse`.
 
