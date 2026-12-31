@@ -114,6 +114,7 @@ The `redirects` plugin maps the paths of the previous site to their new pages:
 - `.dockerignore` admits only `requirements.txt`, `zensical.toml` and `docs`. Update it when the Dockerfile copies other paths.
 - `.github/workflows/docker.yml` publishes `ghcr.io/<repository>` on pushes to `master`, `v*` tags and manual dispatch, tagged `latest` (default branch), `sha-<commit>` and the git tag.
 - The host serves the `latest` image and polls the registry for new ones: a push to `master` goes live without further steps. The host setup is outside this repo.
+- Edit and review on a `dev/<topic>` branch. Merge into `master` with `--no-ff` and push only when the change is ready to be published.
 
 ## Versioning and localization
 
