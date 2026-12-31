@@ -4,6 +4,25 @@
 
     See [Upgrading from EVP 5](../faq/index.md#upgrading-from-evp-5) in the FAQ.
 
+## 6.0.1
+
+### Features
+
+- New AI Skill `evp-upgrade-from-evp5` for your coding agent: updates the scripts, scenes and prefabs of a project from EVP 5.
+
+### Improvements
+
+- Components with input actions show a message in the Inspector when any of them is empty, with a button that assigns the default actions.
+- `VehicleInput`: several components can be edited at once in the Inspector.
+- AI Skills: corrected and extended instructions.
+
+### Fixes
+
+- Fixed `ResetVehicle` putting the vehicle upright relative to the world vertical instead of the gravity
+- Fixed exception in `VehicleManager.SelectVehicle` when the index is equal to the number of vehicles
+- Fixed wrong percent sign in the ground material mode of `VehicleTelemetry`
+- Fixed wrong tooltips of Brake Balance in `VehicleController` and Max Node Rotation in `VehicleDamage`
+
 ## 6.0
 
 **Upgrading from 5.5.3 or earlier:** the package folder is now `EVP6`. Delete the old `EVP5` folder before importing this version. If you keep files of your own in `EVP5`, move them out first. References from your scenes and prefabs to the assets of the package are preserved, except where noted in Breaking changes. Then run the AI Skill `evp-upgrade-from-evp5` in your coding agent: it updates your scripts, scenes and prefabs for the Breaking changes.
@@ -30,7 +49,7 @@
 - `VehicleNitro`: new field `nitroInput` to control the nitro from scripts.
 - Every shader and material works in the Built-In, Universal and HD render pipelines. The vehicle and city materials use the new `EVP Lit` Shader Graphs instead of the Built-In Standard shader.
 - In-Editor readme: selected once per Editor session until it's dismissed for the current version. Its Project Settings section reports the settings that differ from the recommended ones, with a Fix for each.
-- AI Skills for your coding agent in `Agents/Skills`: project setup, adding and creating vehicles, handling, scripting, cameras, effects and surfaces, and upgrading from EVP 5. The files `AGENTS.md` and `CLAUDE.md` in the package folder direct the agents to them.
+- AI Skills for your coding agent in `Agents/Skills`: project setup, adding and creating vehicles, handling, scripting, cameras, effects and surfaces. The files `AGENTS.md` and `CLAUDE.md` in the package folder direct the agents to them.
 - Assembly definitions: the scripts compile into the assemblies `EVP` and `EVP.Editor`. Scripts in your own assembly definitions can use EVP by adding `EVP` to their references. Scripts outside assembly definitions see EVP as before.
 
 ### Improvements
@@ -60,7 +79,6 @@
 - Fixed the camera turning in the wrong direction on fast rotations in the Orbit and Free modes
 - Fixed the starting angle of the Orbit and Free modes when the camera is looking up
 - Fixed the Chase camera when the time scale is zero and `useUnscaledTime` is disabled
-- Fixed `ResetVehicle` putting the vehicle upright relative to the world vertical instead of the gravity
 
 ### Breaking changes
 
